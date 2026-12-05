@@ -68,25 +68,56 @@
         .stylized-underline::after {
             content: '';
             position: absolute;
-            left: 2%;
-            width: 96%;
-            height: clamp(2px, 0.045em, 2.5px);
-            bottom: -0.12em;
+            left: 1%;
+            width: 98%;
+            height: clamp(2px, 0.05em, 3px);
+            bottom: -0.05em;
             border-radius: 9999px;
             pointer-events: none;
             background: linear-gradient(
                 90deg,
                 rgba(147, 197, 253, 0) 0%,
-                rgba(147, 197, 253, 0.8) 22%,
+                rgba(147, 197, 253, 0.85) 20%,
                 rgba(96, 165, 250, 0.95) 55%,
-                rgba(59, 130, 246, 0.55) 85%,
+                rgba(59, 130, 246, 0.6) 85%,
                 rgba(59, 130, 246, 0) 100%
             );
-            box-shadow: 0 2px 12px rgba(96, 165, 250, 0.35);
+            box-shadow: 0 2px 12px rgba(96, 165, 250, 0.38);
             z-index: -1;
         }
 
 
+
+        .hero-headline {
+            font-size: clamp(1.52rem, 7.8vw, 2.5rem);
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        @media (min-width: 640px) {
+            .hero-headline {
+                font-size: clamp(2.625rem, 6.2vw, 3.125rem);
+                line-height: 1.09;
+                margin-bottom: 1.25rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-headline {
+                font-size: clamp(2.45rem, 3.85vw, 3.125rem);
+                line-height: 1.08;
+            }
+        }
+        .hero-headline-serif {
+            font-family: "Playfair Display", Georgia, serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 1.03em;
+            letter-spacing: -0.01em;
+            color: #FF6441;
+            padding-right: 0.06em;
+        }
 
         .gradient-text {
             background: linear-gradient(90deg, #ff5700, #ff7e33);
@@ -278,12 +309,12 @@ RedGrowth
 <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[950px] h-[500px] glow-mesh-hero pointer-events-none -z-10" aria-hidden="true"></div>
 <div class="absolute top-1/3 right-10 w-[450px] h-[400px] glow-mesh-blue pointer-events-none -z-10" aria-hidden="true"></div>
 <!-- Main Hero Section -->
-<main class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-16 flex-1 flex items-center" id="hero">
-<div class="flex flex-col lg:flex-row items-center w-full justify-between">
-<!-- Left Column: Content Area (approx 55%) -->
-<div class="w-full lg:w-[55%] xl:w-[50%] pr-0 lg:pr-8 flex flex-col items-start">
+<main class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 lg:py-8 xl:py-10 flex-1 flex items-center overflow-x-clip" id="hero">
+<div class="flex flex-col lg:flex-row items-center w-full justify-between gap-8 lg:gap-8 xl:gap-10">
+<!-- Left Column: Content Area -->
+<div class="w-full lg:w-[54%] xl:w-[53%] flex flex-col items-start">
 <!-- Operational Trust Kicker -->
-<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-3 sm:mb-5 select-none">
+<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-3 sm:mb-4 select-none">
     <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.13em] text-coral whitespace-nowrap leading-none">
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"></path></svg>
         <span><span class="tabular-nums">100%</span> Manual &amp; Human-Written</span>
@@ -292,27 +323,27 @@ RedGrowth
     <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Built for B2B SaaS &amp; SEO Agencies</span>
 </div>
 <!-- Headline -->
-<h1 class="text-[clamp(1.65rem,8vw,2.35rem)] sm:text-[42px] md:text-[50px] lg:text-[43px] xl:text-[51px] leading-[1.15] sm:leading-[1.1] font-bold text-white tracking-[-0.025em] mb-4 sm:mb-6">
+<h1 class="hero-headline">
     Reddit is the <br/>
-    <span class="whitespace-nowrap"><span class="font-serif italic font-semibold tracking-[-0.01em] text-coral pr-[0.06em]">Foundational</span> Data Layer</span> <br/>
+    <span class="whitespace-nowrap"><span class="hero-headline-serif">Foundational</span> Data Layer</span> <br/>
     for <span class="stylized-underline">AI Search</span>.
 </h1>
 <!-- Subheadline -->
-<p class="text-[16px] sm:text-[17px] lg:text-[17px] xl:text-[18px] text-slate-300/95 leading-[1.65] max-w-[54ch] mb-4 sm:mb-6 font-normal text-pretty">
+<p class="text-[15.5px] sm:text-[16.5px] xl:text-[17.5px] text-slate-300/95 leading-[1.6] max-w-[54ch] mb-4 sm:mb-5 font-normal text-pretty">
     We help B2B SaaS brands and SEO agencies earn authentic, human-written Reddit mentions that drive qualified buyers and surface in Google Organic Search, Google AI Overviews, and ChatGPT Search.
 </p>
 <!-- Plain-English Operating Note -->
-<div class="w-full max-w-[560px] flex items-start gap-3 mb-5 sm:mb-7 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-xl bg-gradient-to-b from-[#131F38]/95 to-[#0D1629]/95 border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_-8px_rgba(0,0,0,0.45)]">
+<div class="w-full max-w-[560px] flex items-start gap-3 mb-5 sm:mb-6 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-gradient-to-b from-[#131F38]/95 to-[#0D1629]/95 border border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_-8px_rgba(0,0,0,0.45)]">
     <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-blue-400/10 border border-blue-400/20 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
         <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
     </div>
-    <p class="text-[13px] sm:text-[13.5px] leading-[1.55] text-slate-300 font-normal text-pretty">
+    <p class="text-[13px] sm:text-[13.5px] leading-[1.52] text-slate-300 font-normal text-pretty">
         <strong class="text-white font-semibold tracking-[-0.01em]">How we work:</strong> Every angle is pre-approved by your team, every reply follows our 90/10 value-to-mention rule, and every live link is logged in a shared Google Sheet.
     </p>
 </div>
 <!-- Action Buttons -->
-<div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-6 sm:mb-10 w-full sm:w-auto">
-<a class="group w-full sm:w-auto btn-conic-glow-container btn-interactive hover:-translate-y-0.5 touch-manipulation" href="#audit"><span class="btn-conic-glow-content min-h-[46px] sm:min-h-[51px] py-3 sm:py-3.5 px-6 sm:px-7 text-[15px] sm:text-[16px] leading-none gap-2.5">
+<div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-5 sm:mb-6 w-full sm:w-auto">
+<a class="group w-full sm:w-auto btn-conic-glow-container btn-interactive hover:-translate-y-0.5 touch-manipulation" href="#audit"><span class="btn-conic-glow-content min-h-[46px] sm:min-h-[50px] py-3 sm:py-3.5 px-6 sm:px-7 text-[15px] sm:text-[15.5px] leading-none gap-2.5">
 <!-- Radiant Shimmer on Hover -->
 <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none" aria-hidden="true"></span>
 <!-- Sparkle Icon -->
@@ -321,51 +352,139 @@ RedGrowth
 <!-- Geometric Arrow Icon -->
 <svg class="w-4 h-4 text-[#0B1120] group-hover:translate-x-0.5 transition-transform duration-200 shrink-0 relative z-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
 </span></a>
-<a class="group w-full sm:w-auto shrink-0 min-h-[49px] sm:min-h-[54px] py-3 sm:py-3.5 px-6 sm:px-7 rounded-full bg-gradient-to-b from-white/[0.09] to-white/[0.03] hover:from-white/[0.14] hover:to-white/[0.06] text-slate-100 hover:text-white text-[15px] sm:text-[16px] font-semibold tracking-[-0.01em] leading-none whitespace-nowrap border border-white/25 hover:border-white/45 inline-flex items-center justify-center gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_20px_-6px_rgba(0,0,0,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_28px_-6px_rgba(0,0,0,0.55)] btn-interactive hover:-translate-y-0.5 touch-manipulation" href="#roadmap">
+<a class="group w-full sm:w-auto shrink-0 min-h-[48px] sm:min-h-[53px] py-3 sm:py-3.5 px-6 sm:px-7 rounded-full bg-gradient-to-b from-white/[0.09] to-white/[0.03] hover:from-white/[0.14] hover:to-white/[0.06] text-slate-100 hover:text-white text-[15px] sm:text-[15.5px] font-semibold tracking-[-0.01em] leading-none whitespace-nowrap border border-white/25 hover:border-white/45 inline-flex items-center justify-center gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_20px_-6px_rgba(0,0,0,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_28px_-6px_rgba(0,0,0,0.55)] btn-interactive hover:-translate-y-0.5 touch-manipulation" href="#roadmap">
 <!-- Calendar / Plan Icon -->
 <svg class="w-4 h-4 text-blue-300 group-hover:text-blue-200 transition-colors duration-200 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
 <span>View 30-Day Plan</span>
 </a>
 </div>
 <!-- Grounded Trust Badges (Bottom Left) -->
-<div class="grid grid-cols-3 divide-x divide-white/[0.08] rounded-xl bg-gradient-to-b from-white/[0.05] to-white/[0.02] border border-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:bg-none sm:bg-transparent sm:border-0 sm:shadow-none sm:rounded-none sm:divide-x-0 sm:flex sm:flex-wrap items-center sm:gap-x-3.5 xl:gap-x-4 sm:gap-y-2.5 text-[13px] font-medium text-slate-300 w-full sm:w-auto">
-<div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 py-2 px-1.5 sm:p-0 text-center sm:text-left whitespace-normal sm:whitespace-nowrap">
-<svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 xl:w-4 xl:h-4 text-coral shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-<span class="text-[11px] sm:text-[12px] xl:text-[13px] text-slate-200 sm:text-slate-300 leading-[1.28] tracking-[-0.005em]">100% Manual &amp; Human-Written</span>
+<div class="grid grid-cols-3 divide-x divide-white/[0.08] rounded-xl bg-gradient-to-b from-white/[0.05] to-white/[0.02] border border-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:bg-none sm:bg-transparent sm:border-0 sm:shadow-none sm:rounded-none sm:divide-x-0 sm:flex sm:flex-wrap items-center sm:gap-x-4 xl:gap-x-5 sm:gap-y-2 text-[12px] font-medium text-slate-300 w-full sm:w-auto">
+<div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-1.5 py-2 px-1.5 sm:p-0 text-center sm:text-left whitespace-normal sm:whitespace-nowrap">
+<svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-coral shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+<span class="text-[11px] sm:text-[12px] text-slate-200 sm:text-slate-300 leading-[1.28] tracking-[-0.005em]">100% Manual &amp; Human-Written</span>
 </div>
-<div class="hidden xl:block w-px h-3.5 bg-white/15 shrink-0" aria-hidden="true"></div>
-<div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 py-2 px-1.5 sm:p-0 text-center sm:text-left whitespace-normal sm:whitespace-nowrap">
-<svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 xl:w-4 xl:h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-<span class="text-[11px] sm:text-[12px] xl:text-[13px] text-slate-200 sm:text-slate-300 leading-[1.28] tracking-[-0.005em]">Live Google Sheet Tracking</span>
+<div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-1.5 py-2 px-1.5 sm:p-0 text-center sm:text-left whitespace-normal sm:whitespace-nowrap">
+<svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+<span class="text-[11px] sm:text-[12px] text-slate-200 sm:text-slate-300 leading-[1.28] tracking-[-0.005em]">Live Google Sheet Tracking</span>
 </div>
-<div class="hidden xl:block w-px h-3.5 bg-white/15 shrink-0" aria-hidden="true"></div>
-<div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 py-2 px-1.5 sm:p-0 text-center sm:text-left whitespace-normal sm:whitespace-nowrap">
-<svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 xl:w-4 xl:h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-<span class="text-[11px] sm:text-[12px] xl:text-[13px] text-slate-200 sm:text-slate-300 leading-[1.28] tracking-[-0.005em]">Built for B2B SaaS &amp; SEO Agencies</span>
+<div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-1.5 py-2 px-1.5 sm:p-0 text-center sm:text-left whitespace-normal sm:whitespace-nowrap">
+<svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+<span class="text-[11px] sm:text-[12px] text-slate-200 sm:text-slate-300 leading-[1.28] tracking-[-0.005em]">Built for B2B SaaS &amp; SEO Agencies</span>
 </div>
 </div>
 <!-- Data Grounding Sub-Ticker -->
-<div class="mt-3.5 sm:mt-4 sm:pt-3.5 sm:border-t sm:border-white/[0.07] flex items-start gap-2 text-[11.5px] sm:text-[12px] leading-[1.5] tracking-[-0.01em] text-slate-400 max-w-[610px] px-0.5 sm:px-0">
+<div class="mt-3 sm:mt-3.5 sm:pt-3 sm:border-t sm:border-white/[0.07] flex items-start gap-2 text-[11.5px] sm:text-[12px] leading-[1.45] tracking-[-0.01em] text-slate-400 max-w-[640px] px-0.5 sm:px-0">
   <span class="w-4 h-4 rounded-full bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center shrink-0 mt-[1px]" aria-hidden="true">
     <svg class="w-2.5 h-2.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
   </span>
   <p>
-    Grounded in <span class="text-slate-300 font-medium">Google ($60M/yr)</span> &amp; <span class="text-slate-300 font-medium">OpenAI ($70M/yr)</span> Reddit Data Licensing <span class="text-slate-600 mx-0.5" aria-hidden="true">·</span> <span class="text-slate-300 font-medium whitespace-nowrap">GEO Citation Research</span>
+    Grounded in <span class="text-slate-300 font-medium">Google ($60M/yr)</span> &amp; <span class="text-slate-300 font-medium">OpenAI ($70M/yr)</span> Reddit Data Licensing <span class="text-slate-600 mx-0.5" aria-hidden="true">&middot;</span> <span class="text-slate-300 font-medium whitespace-nowrap">GEO Citation Research</span>
   </p>
 </div>
 </div>
-<!-- Right Column: Visual Foundation (Floating UI Cards) -->
-<!-- Takes up roughly 45% on large screens -->
-<div class="w-full lg:w-[45%] relative mt-8 sm:mt-10 lg:mt-0 perspective-1000 flex flex-col items-center lg:items-end justify-center">
-<!-- Soft Ambient Glow behind Dashboard -->
-<div class="absolute -inset-6 sm:-inset-10 glow-mesh-dashboard rounded-3xl -z-10 pointer-events-none opacity-95" aria-hidden="true"></div>
-<div class="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-none">
-<img alt="AI Visibility Dashboard UI" class="w-full h-auto max-h-[300px] sm:max-h-[400px] lg:max-h-[550px] object-contain lg:object-right shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72)] rounded-2xl transition-transform duration-500 hover:scale-[1.01]" decoding="async" fetchpriority="high" height="1082" src="assets/images/ai-visibility-dashboard.webp" width="1454"/>
-<!-- Floating Citation Preview Pill -->
-<div class="absolute -bottom-2.5 sm:-bottom-3 right-2 sm:right-4 bg-[#15213A]/95 border border-white/15 px-3 py-1 rounded-full flex items-center gap-1.5 shadow-2xl text-[11px] font-medium text-slate-200">
-<svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-<span class="tracking-tight font-medium">Tracked Across AI Search</span>
-</div>
+<!-- Right Column: Native Dark-Mode Reddit-to-AI Search Citation Preview -->
+<div class="w-full lg:w-[46%] xl:w-[45%] relative flex flex-col items-center lg:items-end justify-center">
+<!-- Contained Ambient Glow behind Card -->
+<div class="absolute inset-0 glow-mesh-dashboard rounded-3xl -z-10 pointer-events-none opacity-85" aria-hidden="true"></div>
+<div class="relative w-full max-w-[520px] rounded-2xl overflow-hidden bg-[#0C1322]/95 border border-white/[0.1] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.72)]">
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <!-- Card Header -->
+  <div class="bg-[#080D1A]/95 border-b border-white/[0.08] px-4 sm:px-5 py-3 flex items-center justify-between gap-2.5">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="w-2 h-2 rounded-full bg-coral shrink-0" aria-hidden="true"></span>
+      <span class="text-xs font-semibold text-slate-100 tracking-tight truncate">Reddit &rarr; AI Search<span class="hidden sm:inline"> Citation</span> Flow</span>
+    </div>
+    <span class="text-[10px] sm:text-[10.5px] font-mono text-slate-400 uppercase tracking-[0.08em] shrink-0 whitespace-nowrap">3 Core Channels</span>
+  </div>
+
+  <!-- Card Body -->
+  <div class="p-4 sm:p-5 space-y-3.5">
+    <!-- Source Layer: Authentic Reddit Discussion -->
+    <div class="rounded-xl bg-[#080D1A]/90 border border-white/[0.08] p-3.5 sm:p-4">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded bg-coral/15 border border-coral/30 text-[10.5px] font-mono font-semibold text-coral-light whitespace-nowrap">r/SaaS</span>
+          <span class="text-[11px] font-mono text-slate-400 truncate">Comparison Thread</span>
+        </div>
+        <span class="text-[10px] font-mono font-semibold uppercase tracking-[0.08em] text-emerald-400 shrink-0 whitespace-nowrap">Human-Written</span>
+      </div>
+      <p class="text-[13px] sm:text-[13.5px] font-semibold text-white leading-snug mb-1.5">
+        &ldquo;What are lean B2B teams switching to instead of bloated legacy software?&rdquo;
+      </p>
+      <p class="text-[11.5px] sm:text-[12px] text-slate-400 leading-[1.5]">
+        Plainspoken operator answer addressing the real workflow trade-off first, with an unlinked contextual mention.
+      </p>
+      <div class="mt-2.5 pt-2.5 border-t border-white/[0.07] flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1 text-[10px] sm:text-[10.5px] font-mono text-slate-400 tabular-nums">
+        <span class="text-slate-300 whitespace-nowrap">90/10 Ratio</span>
+        <span class="text-white/20" aria-hidden="true">&middot;</span>
+        <span class="text-slate-300 whitespace-nowrap">80% Unlinked</span>
+        <span class="text-white/20" aria-hidden="true">&middot;</span>
+        <span class="text-emerald-400 whitespace-nowrap">Pre-Approved</span>
+      </div>
+    </div>
+
+    <!-- Flow Connector -->
+    <div class="flex items-center justify-center gap-2.5 py-0.5" aria-hidden="true">
+      <span class="h-px flex-1 bg-gradient-to-r from-transparent to-white/[0.12]"></span>
+      <span class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.09em] text-slate-400 whitespace-nowrap">
+        <svg class="w-3 h-3 text-coral" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        Indexed Across Buyer Search
+      </span>
+      <span class="h-px flex-1 bg-gradient-to-l from-transparent to-white/[0.12]"></span>
+    </div>
+
+    <!-- Destination Layer: 3 Durable Search Surfaces -->
+    <div class="rounded-xl bg-[#080D1A]/90 border border-white/[0.08] divide-y divide-white/[0.07]">
+      <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-6 h-6 rounded-lg bg-blue-500/10 border border-blue-400/25 flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-3.5 h-3.5 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-semibold text-white leading-tight">Google AI Overviews</div>
+            <div class="text-[11px] text-slate-400 leading-snug">Synthesizes trusted Reddit threads above ads</div>
+          </div>
+        </div>
+        <span class="hidden sm:inline text-[10px] font-mono uppercase tracking-[0.08em] text-blue-300 shrink-0 whitespace-nowrap">AI Overview</span>
+      </div>
+
+      <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-6 h-6 rounded-lg bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-semibold text-white leading-tight">Google Organic Search</div>
+            <div class="text-[11px] text-slate-400 leading-snug">Ranks peer comparison threads on Page 1</div>
+          </div>
+        </div>
+        <span class="hidden sm:inline text-[10px] font-mono uppercase tracking-[0.08em] text-emerald-400 shrink-0 whitespace-nowrap">Organic SERP</span>
+      </div>
+
+      <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-6 h-6 rounded-lg bg-coral/10 border border-coral/25 flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-3.5 h-3.5 text-coral-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m7-2a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-semibold text-white leading-tight">ChatGPT Search</div>
+            <div class="text-[11px] text-slate-400 leading-snug">Quotes active operators &amp; filters spam accounts</div>
+          </div>
+        </div>
+        <span class="hidden sm:inline text-[10px] font-mono uppercase tracking-[0.08em] text-coral-light shrink-0 whitespace-nowrap">Live Citation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Footer: Live Accountability -->
+  <div class="bg-[#080D1A]/95 border-t border-white/[0.08] px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3 text-[11px] font-mono">
+    <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium truncate">
+      <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      Shared Google Sheet Log
+    </span>
+    <span class="text-slate-400 shrink-0 whitespace-nowrap">Every Live URL Tracked</span>
+  </div>
 </div>
 </div>
 </div>
@@ -958,14 +1077,12 @@ RedGrowth
   <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent" aria-hidden="true"></div>
   <!-- Card Top Bar: Simulated Browser / Citation Inspector -->
   <div class="bg-[#080D1A]/95 border-b border-white/[0.08] px-4 sm:px-5 pt-3.5 pb-3 flex flex-col gap-3">
-    <div class="flex items-center justify-between gap-3">
+    <div class="flex items-center justify-between gap-2.5 sm:gap-3">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-red-400/85 shrink-0" aria-hidden="true"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-400/85 shrink-0" aria-hidden="true"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/85 shrink-0" aria-hidden="true"></span>
-        <span class="ml-1.5 text-xs font-semibold text-slate-200 tracking-tight truncate">AEO Framework Proof</span>
+        <svg class="w-3.5 h-3.5 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-xs font-semibold text-slate-100 tracking-tight truncate">AEO Framework Proof</span>
       </div>
-      <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider shrink-0">3 Evidence Modes</span>
+      <span class="text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase tracking-[0.08em] tabular-nums shrink-0 whitespace-nowrap">3 Evidence Modes</span>
     </div>
     <!-- Interactive Tab Switcher -->
     <div class="grid grid-cols-3 gap-1 p-1 bg-[#0B1120] border border-white/[0.08] rounded-xl" role="tablist" aria-label="Citation Proof Switcher">
@@ -1710,7 +1827,7 @@ RedGrowth
               </div>
               <div class="flex items-center justify-between gap-3">
                 <dt class="text-slate-400">Guardrails</dt>
-                <dd class="text-emerald-400 font-semibold whitespace-nowrap">90/10 Ratio &middot; 80% Unlinked</dd>
+                <dd class="text-emerald-400 font-semibold text-right inline-flex flex-col items-end min-[400px]:flex-row min-[400px]:items-center min-[400px]:justify-end gap-x-1.5 gap-y-0.5 leading-snug"><span class="whitespace-nowrap">90/10 Ratio</span><span class="hidden min-[400px]:inline text-white/25" aria-hidden="true">&middot;</span><span class="whitespace-nowrap">80% Unlinked</span></dd>
               </div>
             </dl>
           </div>
@@ -1778,17 +1895,17 @@ RedGrowth
             </div>
 
             <dl class="mt-3 pt-4 border-t border-white/[0.08] space-y-2.5 text-[11.5px] xl:text-xs font-mono tabular-nums">
-              <div class="flex items-center justify-between gap-3">
-                <dt class="text-slate-400">Client Time Investment</dt>
-                <dd class="text-white font-semibold text-right whitespace-nowrap">20-min review or Loom</dd>
+              <div class="flex items-baseline justify-between gap-3">
+                <dt class="text-slate-400 leading-snug">Client Time Investment</dt>
+                <dd class="text-white font-semibold text-right leading-snug sm:whitespace-nowrap">20-min review or Loom</dd>
               </div>
-              <div class="flex items-center justify-between gap-3">
-                <dt class="text-slate-400">Contract Term</dt>
-                <dd class="text-white font-semibold text-right sm:whitespace-nowrap">Rolling 30-day (cancel anytime)</dd>
+              <div class="flex items-baseline justify-between gap-3">
+                <dt class="text-slate-400 leading-snug">Contract Term</dt>
+                <dd class="text-white font-semibold text-right leading-snug sm:whitespace-nowrap">Rolling 30-day (cancel anytime)</dd>
               </div>
-              <div class="flex items-center justify-between gap-3">
-                <dt class="text-slate-400">Reporting</dt>
-                <dd class="text-emerald-400 font-semibold text-right whitespace-nowrap">White-Label Option Available</dd>
+              <div class="flex items-baseline justify-between gap-3">
+                <dt class="text-slate-400 leading-snug">Reporting</dt>
+                <dd class="text-emerald-400 font-semibold text-right leading-snug sm:whitespace-nowrap">White-Label Option Available</dd>
               </div>
             </dl>
           </div>
