@@ -2,12 +2,56 @@ const express = require('express');
 const compression = require('compression');
 const path = require('path');
 const fs = require('fs');
+const { execFileSync } = require('child_process');
 
 const app = express();
 const PORT = Number(process.env.APP_PORT) || 3000;
 const HOST = '0.0.0.0';
 
 const rootDir = __dirname;
+
+function ensureFreshTailwindCss() {
+  const inputCss = path.join(rootDir, 'assets/css/input.css');
+  const outputCss = path.join(rootDir, 'assets/css/style.css');
+  const indexHtml = path.join(rootDir, 'index.html');
+  const tailwindBin = path.join(rootDir, 'node_modules/.bin/tailwindcss');
+
+  if (!fs.existsSync(inputCss) || !fs.existsSync(tailwindBin)) {
+    return;
+  }
+
+  let needsRebuild = !fs.existsSync(outputCss);
+  if (!needsRebuild) {
+    try {
+      const outStat = fs.statSync(outputCss);
+      const inMtime = fs.statSync(inputCss).mtimeMs;
+      const htmlMtime = fs.existsSync(indexHtml) ? fs.statSync(indexHtml).mtimeMs : 0;
+      const cssContent = fs.readFileSync(outputCss, 'utf8');
+      if (
+        outStat.mtimeMs < Math.max(inMtime, htmlMtime) ||
+        !cssContent.includes('.sr-only') ||
+        !cssContent.includes('min-\\[400px\\]')
+      ) {
+        needsRebuild = true;
+      }
+    } catch (_) {
+      needsRebuild = true;
+    }
+  }
+
+  if (needsRebuild) {
+    try {
+      execFileSync(tailwindBin, ['-i', inputCss, '-o', outputCss, '--minify'], {
+        cwd: rootDir,
+        stdio: 'pipe',
+      });
+    } catch (err) {
+      console.error('Failed to rebuild Tailwind CSS:', err.message);
+    }
+  }
+}
+
+ensureFreshTailwindCss();
 
 // Compress HTML, CSS, JS, JSON, and SVG payloads over the wire
 app.use(compression({ threshold: 1024 }));

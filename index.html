@@ -124,15 +124,68 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
+        /* Permanent layout & utility safeguards independent of external stylesheet cache */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        .site-header {
+            background-color: rgba(11, 17, 32, 0.94);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+        @media (min-width: 640px) {
+            .hero-trust-row {
+                column-gap: 1rem;
+                row-gap: 0.5rem;
+            }
+        }
+        @media (min-width: 1280px) {
+            .hero-trust-row {
+                column-gap: 1.25rem;
+            }
+        }
+        .sprint3-guardrails {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-end;
+            column-gap: 0.375rem;
+            row-gap: 0.125rem;
+        }
+        .sprint3-guardrails-sep {
+            display: none;
+        }
+        @media (min-width: 400px) {
+            .sprint3-guardrails {
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-end;
+            }
+            .sprint3-guardrails-sep {
+                display: inline;
+            }
+        }
+        .mobile-bottom-nav {
+            background-color: rgba(8, 13, 26, 0.96);
+            padding-top: 0.25rem;
+            padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 6px));
+        }
     </style>
 </head>
-<body class="font-sans bg-[#0B1120] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-coral selection:text-[#0B1120] pb-20 md:pb-0">
+<body class="font-sans bg-[#0B1120] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-coral selection:text-[#0B1120] pb-16 md:pb-0">
 <!-- Top Navigation Bar -->
-<!-- Top Navigation Bar -->
-<header class="sticky top-0 z-50 bg-[#0B1120]/92 backdrop-blur-md border-b border-white/[0.08] transition-colors relative">
-<div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-5 xl:px-8 h-16 lg:h-[70px] flex items-center justify-between gap-2 xl:gap-4">
+<header class="site-header sticky top-0 z-50 bg-[#0B1120]/95 backdrop-blur-md border-b border-white/[0.08] transition-colors relative">
+<div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-5 xl:px-6 h-14 sm:h-16 lg:h-[70px] flex items-center justify-between gap-2 xl:gap-3">
 <!-- Left: Logo -->
-<a aria-label="RedGrowth.partners Home" class="flex items-center gap-2 xl:gap-3 cursor-pointer shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-xl py-1 select-none" href="/">
+<a aria-label="RedGrowth.partners Home" class="flex items-center gap-2 xl:gap-2.5 cursor-pointer shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-xl py-1 select-none" href="/">
 <div class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-coral/50 group-hover:bg-coral/10 transition-all duration-300 shadow-sm">
 <svg class="w-5 h-5 sm:w-5.5 sm:h-5.5 shrink-0 transition-transform duration-300 group-hover:scale-110" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M4.5 20L10.5 4H15L9 20H4.5Z" fill="#FF6441"></path>
@@ -140,10 +193,10 @@
 </svg>
 </div>
 <div class="flex items-baseline leading-none">
-<span class="text-[18px] sm:text-[19px] lg:text-[18.5px] xl:text-[20px] tracking-tight text-white font-extrabold">
+<span class="text-[17.5px] sm:text-[19px] lg:text-[18.5px] xl:text-[19px] tracking-tight text-white font-extrabold">
 RedGrowth
 </span>
-<span class="text-[14px] sm:text-[15px] lg:text-[14.5px] xl:text-[16px] tracking-tight font-medium text-slate-400 group-hover:text-coral transition-colors duration-200">
+<span class="text-[13.5px] sm:text-[15px] lg:text-[14.5px] xl:text-[15px] tracking-tight font-medium text-slate-400 group-hover:text-coral transition-colors duration-200">
 .partners
 </span>
 </div>
@@ -151,22 +204,18 @@ RedGrowth
 
 <!-- Center: Desktop Clean Unboxed Navigation Links -->
 <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-0.5 xl:gap-1" id="desktopNav">
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#framework">AEO Framework</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#clients">Who It's For</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#roadmap">30-Day Plan</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#results">Live Breakdowns</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#pricing">Pricing &amp; ROI</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#faq">FAQ</a>
+<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#framework">AEO Framework</a>
+<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#clients">Who It's For</a>
+<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#roadmap">30-Day Plan</a>
+<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#results">Live Breakdowns</a>
+<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#pricing">Pricing &amp; ROI</a>
+<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#faq">FAQ</a>
 </nav>
 
 <!-- Right: High-Conversion CTA & Mobile Controls -->
-<div class="flex items-center gap-2 xl:gap-4 shrink-0">
+<div class="flex items-center gap-2 xl:gap-2.5 shrink-0">
 <!-- Secondary Desktop Action: Strategy Session (Desktop xl+) -->
-<a href="https://calendly.com/dmericcoleman/30min" data-booking-link target="_blank" rel="noopener noreferrer" aria-label="Schedule 30-Minute Strategy Session with the RedGrowth Partners Team (opens in new tab)" class="group hidden xl:inline-flex items-center gap-2 px-3.5 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 text-xs lg:text-[13px] font-semibold text-slate-200 hover:text-white transition-all duration-200 active:scale-[0.98] shadow-sm select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
-  <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-  </span>
+<a href="https://calendly.com/dmericcoleman/30min" data-booking-link target="_blank" rel="noopener noreferrer" aria-label="Schedule 30-Minute Strategy Session with the RedGrowth Partners Team (opens in new tab)" class="group hidden xl:inline-flex items-center gap-1.5 px-3 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 text-xs xl:text-[12.5px] font-semibold text-slate-200 hover:text-white transition-all duration-200 active:scale-[0.98] shadow-sm select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
   <span class="font-medium">Schedule Call</span>
   <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-coral group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -174,7 +223,7 @@ RedGrowth
 </a>
 
 <!-- Desktop & Tablet CTA Button -->
-<a class="relative overflow-hidden hidden sm:inline-flex items-center gap-2 px-4 lg:px-3.5 xl:px-4 h-9 rounded-xl bg-gradient-to-r from-[#FF6441] via-[#FF6E48] to-[#FF5530] hover:from-[#FF7352] hover:via-[#FF7D59] hover:to-[#FF6441] text-[#0B1120] font-bold text-xs xl:text-[13px] tracking-tight border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_14px_rgba(255,100,65,0.35)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_22px_rgba(255,100,65,0.5)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] group cursor-pointer select-none" href="#audit" aria-label="Get a Free AI Visibility Check">
+<a class="relative overflow-hidden hidden sm:inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-gradient-to-r from-[#FF6441] via-[#FF6E48] to-[#FF5530] hover:from-[#FF7352] hover:via-[#FF7D59] hover:to-[#FF6441] text-[#0B1120] font-bold text-xs xl:text-[12.5px] tracking-tight border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_14px_rgba(255,100,65,0.35)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_22px_rgba(255,100,65,0.5)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] group cursor-pointer select-none" href="#audit" aria-label="Get a Free AI Visibility Check">
   <!-- Subtle Radiant Shimmer on Hover -->
   <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none" aria-hidden="true"></span>
 
@@ -293,7 +342,6 @@ RedGrowth
     </a>
 
     <a href="https://calendly.com/dmericcoleman/30min" data-booking-link target="_blank" rel="noopener noreferrer" class="group w-full min-h-[46px] py-2.5 px-5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] hover:border-white/[0.22] text-slate-200 hover:text-white font-semibold text-[13.5px] flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
-      <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
       <span>Schedule 30-Min Strategy Call</span>
       <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-coral group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
     </a>
@@ -359,7 +407,7 @@ RedGrowth
 </a>
 </div>
 <!-- Grounded Trust Badges (Bottom Left) -->
-<div class="grid grid-cols-3 divide-x divide-white/[0.08] rounded-xl bg-gradient-to-b from-white/[0.05] to-white/[0.02] border border-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:bg-none sm:bg-transparent sm:border-0 sm:shadow-none sm:rounded-none sm:divide-x-0 sm:flex sm:flex-wrap items-center sm:gap-x-4 xl:gap-x-5 sm:gap-y-2 text-[12px] font-medium text-slate-300 w-full sm:w-auto">
+<div class="hero-trust-row grid grid-cols-3 divide-x divide-white/[0.08] rounded-xl bg-gradient-to-b from-white/[0.05] to-white/[0.02] border border-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:bg-none sm:bg-transparent sm:border-0 sm:shadow-none sm:rounded-none sm:divide-x-0 sm:flex sm:flex-wrap items-center sm:gap-x-4 xl:gap-x-5 sm:gap-y-2 text-[12px] font-medium text-slate-300 w-full sm:w-auto">
 <div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-1.5 py-2 px-1.5 sm:p-0 text-center sm:text-left whitespace-normal sm:whitespace-nowrap">
 <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-coral shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
 <span class="text-[11px] sm:text-[12px] text-slate-200 sm:text-slate-300 leading-[1.28] tracking-[-0.005em]">100% Manual &amp; Human-Written</span>
@@ -392,7 +440,6 @@ RedGrowth
   <!-- Card Header -->
   <div class="bg-[#080D1A]/95 border-b border-white/[0.08] px-4 sm:px-5 py-3 flex items-center justify-between gap-2.5">
     <div class="flex items-center gap-2 min-w-0">
-      <span class="w-2 h-2 rounded-full bg-coral shrink-0" aria-hidden="true"></span>
       <span class="text-xs font-semibold text-slate-100 tracking-tight truncate">Reddit &rarr; AI Search<span class="hidden sm:inline"> Citation</span> Flow</span>
     </div>
     <span class="text-[10px] sm:text-[10.5px] font-mono text-slate-400 uppercase tracking-[0.08em] shrink-0 whitespace-nowrap">3 Core Channels</span>
@@ -500,10 +547,8 @@ RedGrowth
 <div class="relative py-2 sm:py-3 max-w-7xl w-full mx-auto sm:px-6 lg:px-8">
 <!-- Eyebrow Header -->
 <div class="px-4 sm:px-0 mb-6 sm:mb-7 flex flex-col items-center">
-  <div class="flex items-center justify-center gap-3 w-full max-w-2xl mb-3">
-    <div class="h-px flex-1 max-w-[56px] sm:max-w-[104px] bg-gradient-to-r from-transparent via-white/20 to-blue-400/45"></div>
-    <span class="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-blue-400 to-coral shrink-0 shadow-[0_0_8px_rgba(255,100,65,0.45)]"></span>
-    <div class="h-px flex-1 max-w-[56px] sm:max-w-[104px] bg-gradient-to-l from-transparent via-white/20 to-coral/45"></div>
+  <div class="flex items-center justify-center w-full max-w-2xl mb-3" aria-hidden="true">
+    <div class="h-px w-28 sm:w-48 bg-gradient-to-r from-transparent via-white/25 to-transparent"></div>
   </div>
   <p class="text-[11px] sm:text-xs font-semibold text-center tracking-[0.14em] sm:tracking-[0.16em] text-slate-400 uppercase leading-relaxed max-w-xl sm:max-w-none text-balance">
     Operational Standards Built for <span class="text-blue-400">B2B SaaS Founders</span> &amp; <span class="text-coral-light">White-Label SEO Agencies</span>
@@ -519,25 +564,21 @@ RedGrowth
   <div class="flex w-max marquee-track animate-marquee-left hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none mb-3.5 sm:mb-4">
     <div class="flex gap-3 sm:gap-5 items-center pr-3 sm:pr-5">
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">100% Human-Written Replies</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-blue-300 tracking-tight">Manual Execution</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-coral shadow-[0_0_8px_rgba(255,100,65,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">90/10 Value-to-Mention Ratio</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-coral-light tracking-tight tabular-nums">9 Value : 1 Mention</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">80% Unlinked Brand Mentions</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-purple-300 tracking-tight tabular-nums">Natural Mix</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">Pre-Approved Angles</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-emerald-300 tracking-tight">Client Sign-Off First</span>
@@ -546,25 +587,21 @@ RedGrowth
     <!-- Track 2: Identical clone -->
     <div class="flex gap-3 sm:gap-5 items-center pr-3 sm:pr-5" aria-hidden="true">
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">100% Human-Written Replies</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-blue-300 tracking-tight">Manual Execution</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-coral shadow-[0_0_8px_rgba(255,100,65,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">90/10 Value-to-Mention Ratio</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-coral-light tracking-tight tabular-nums">9 Value : 1 Mention</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">80% Unlinked Brand Mentions</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-purple-300 tracking-tight tabular-nums">Natural Mix</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">Pre-Approved Angles</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-emerald-300 tracking-tight">Client Sign-Off First</span>
@@ -576,31 +613,26 @@ RedGrowth
   <div class="flex w-max marquee-track animate-marquee-right hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none">
     <div class="flex gap-3 sm:gap-5 items-center pr-3 sm:pr-5">
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">Live Permalink Tracker</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-emerald-300 tracking-tight">Shared Google Sheet</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-coral shadow-[0_0_8px_rgba(255,100,65,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">Zero Bots or AI Spam</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-coral-light tracking-tight">No Automated Upvoting</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">AI Search Monitoring</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-blue-300 tracking-tight">Google AIO &amp; ChatGPT</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">White-Label Agency Ready</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-purple-300 tracking-tight">NDA &amp; Non-Compete</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">Rolling Month-to-Month</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-amber-300 tracking-tight">No 12-Mo Lock-In</span>
@@ -609,31 +641,26 @@ RedGrowth
     <!-- Track 2: Identical clone -->
     <div class="flex gap-3 sm:gap-5 items-center pr-3 sm:pr-5" aria-hidden="true">
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">Live Permalink Tracker</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-emerald-300 tracking-tight">Shared Google Sheet</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-coral shadow-[0_0_8px_rgba(255,100,65,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">Zero Bots or AI Spam</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-coral-light tracking-tight">No Automated Upvoting</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">AI Search Monitoring</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-blue-300 tracking-tight">Google AIO &amp; ChatGPT</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">White-Label Agency Ready</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-purple-300 tracking-tight">NDA &amp; Non-Compete</span>
       </div>
       <div class="px-3 py-2 sm:px-4 sm:py-3 rounded-xl bg-[#111C33]/90 border border-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_6px_18px_rgba(0,0,0,0.3)] hover:border-white/20 hover:bg-[#15223D] transition-colors duration-200 flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.65)] shrink-0"></span>
         <span class="text-[12px] sm:text-[13.5px] font-semibold text-slate-100 tracking-[-0.01em]">Rolling Month-to-Month</span>
         <span class="h-3.5 w-px bg-white/15 shrink-0"></span>
         <span class="text-[10.5px] sm:text-xs font-mono font-semibold text-amber-300 tracking-tight">No 12-Mo Lock-In</span>
@@ -679,8 +706,7 @@ RedGrowth
         <div class="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full glow-mesh-blue-soft" aria-hidden="true"></div>
         <div>
           <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/[0.07]">
-            <span class="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-blue-300 whitespace-nowrap">
-              <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.75)] shrink-0" aria-hidden="true"></span>
+            <span class="inline-flex items-center text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-blue-300 whitespace-nowrap">
               Bootstrapped to Series A
             </span>
             <div class="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-400/25 flex items-center justify-center text-blue-400 shrink-0" aria-hidden="true">
@@ -698,9 +724,8 @@ RedGrowth
 
         <div class="mt-auto">
           <div class="bg-[#080E1B]/95 rounded-xl p-3.5 sm:p-4 border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] mb-4">
-            <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-slate-400 mb-2 flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" aria-hidden="true"></span>
-              <span>Buyer Search Behavior</span>
+            <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-slate-400 mb-2">
+              Buyer Search Behavior
             </div>
             <p class="text-slate-100/95 text-[12.5px] leading-[1.55] border-l-2 border-blue-400/50 pl-3 lg:min-h-[3.75rem]">
               "What are lean B2B teams actually switching to instead of bloated legacy software?"
@@ -724,8 +749,7 @@ RedGrowth
         <div class="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full glow-mesh-coral-soft" aria-hidden="true"></div>
         <div>
           <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-coral/15">
-            <span class="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-coral-light whitespace-nowrap">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral shadow-[0_0_8px_rgba(255,100,65,0.85)] shrink-0" aria-hidden="true"></span>
+            <span class="inline-flex items-center text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-coral-light whitespace-nowrap">
               White-Label Partner
             </span>
             <div class="w-8 h-8 rounded-lg bg-coral/10 border border-coral/25 flex items-center justify-center text-coral shrink-0" aria-hidden="true">
@@ -743,9 +767,8 @@ RedGrowth
 
         <div class="mt-auto">
           <div class="bg-[#080E1B]/95 rounded-xl p-3.5 sm:p-4 border border-coral/25 shadow-[inset_0_1px_0_0_rgba(255,161,116,0.06)] mb-4">
-            <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-slate-400 mb-2 flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral shrink-0" aria-hidden="true"></span>
-              <span>Agency Client Question</span>
+            <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-slate-400 mb-2">
+              Agency Client Question
             </div>
             <p class="text-slate-100/95 text-[12.5px] leading-[1.55] border-l-2 border-coral/55 pl-3 lg:min-h-[3.75rem]">
               "Can your agency help us show up in Google AI Overviews and ChatGPT without risking our brand on Reddit?"
@@ -769,8 +792,7 @@ RedGrowth
         <div class="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full glow-mesh-purple" aria-hidden="true"></div>
         <div>
           <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/[0.07]">
-            <span class="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-purple-300 whitespace-nowrap">
-              <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.75)] shrink-0" aria-hidden="true"></span>
+            <span class="inline-flex items-center text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-purple-300 whitespace-nowrap">
               Considered B2B Offers
             </span>
             <div class="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-400/25 flex items-center justify-center text-purple-400 shrink-0" aria-hidden="true">
@@ -788,9 +810,8 @@ RedGrowth
 
         <div class="mt-auto">
           <div class="bg-[#080E1B]/95 rounded-xl p-3.5 sm:p-4 border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] mb-4">
-            <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-slate-400 mb-2 flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" aria-hidden="true"></span>
-              <span>Buyer Due Diligence</span>
+            <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-slate-400 mb-2">
+              Buyer Due Diligence
             </div>
             <p class="text-slate-100/95 text-[12.5px] leading-[1.55] border-l-2 border-purple-400/50 pl-3 lg:min-h-[3.75rem]">
               "Has anyone compared vendors in this space? Looking for real pros/cons before signing."
@@ -881,8 +902,7 @@ RedGrowth
         <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center bg-gradient-to-b from-blue-500/25 to-blue-600/15 border border-blue-400/35 text-blue-300 shadow-[0_8px_20px_-6px_rgba(59,130,246,0.35),inset_0_1px_0_0_rgba(255,255,255,0.2)]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
         </div>
-        <span class="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-blue-300 whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)] shrink-0"></span>
+        <span class="inline-flex items-center text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-blue-300 whitespace-nowrap">
           Pillar 01 &middot; Discovery
         </span>
       </div>
@@ -932,8 +952,7 @@ RedGrowth
         <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center bg-gradient-to-b from-orange-500/25 to-orange-600/15 border border-orange-400/35 text-coral-light shadow-[0_8px_20px_-6px_rgba(249,115,22,0.35),inset_0_1px_0_0_rgba(255,255,255,0.2)]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
         </div>
-        <span class="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-coral-light whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-coral shadow-[0_0_8px_rgba(255,107,74,0.8)] shrink-0"></span>
+        <span class="inline-flex items-center text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-coral-light whitespace-nowrap">
           Pillar 02 &middot; Execution
         </span>
       </div>
@@ -983,8 +1002,7 @@ RedGrowth
         <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center bg-gradient-to-b from-emerald-500/25 to-emerald-600/15 border border-emerald-400/35 text-emerald-300 shadow-[0_8px_20px_-6px_rgba(16,185,129,0.35),inset_0_1px_0_0_rgba(255,255,255,0.2)]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l5-5 4 4 5-5"></path></svg>
         </div>
-        <span class="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-emerald-300 whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] shrink-0"></span>
+        <span class="inline-flex items-center text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-emerald-300 whitespace-nowrap">
           Pillar 03 &middot; Measurement
         </span>
       </div>
@@ -1282,8 +1300,7 @@ RedGrowth
   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-white/[0.08]">
     <div>
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono uppercase tracking-[0.12em] mb-2.5">
-        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+        <span class="inline-flex items-center text-emerald-400 font-semibold whitespace-nowrap">
           <span>Brand Safety Guardrails</span>
         </span>
         <span class="text-slate-500" aria-hidden="true">&middot;</span>
@@ -1827,7 +1844,7 @@ RedGrowth
               </div>
               <div class="flex items-center justify-between gap-3">
                 <dt class="text-slate-400">Guardrails</dt>
-                <dd class="text-emerald-400 font-semibold text-right inline-flex flex-col items-end min-[400px]:flex-row min-[400px]:items-center min-[400px]:justify-end gap-x-1.5 gap-y-0.5 leading-snug"><span class="whitespace-nowrap">90/10 Ratio</span><span class="hidden min-[400px]:inline text-white/25" aria-hidden="true">&middot;</span><span class="whitespace-nowrap">80% Unlinked</span></dd>
+                <dd class="sprint3-guardrails text-emerald-400 font-semibold text-right inline-flex flex-col items-end min-[400px]:flex-row min-[400px]:items-center min-[400px]:justify-end gap-x-1.5 gap-y-0.5 leading-snug"><span class="whitespace-nowrap">90/10 Ratio</span><span class="sprint3-guardrails-sep hidden min-[400px]:inline text-white/25" aria-hidden="true">&middot;</span><span class="whitespace-nowrap">80% Unlinked</span></dd>
               </div>
             </dl>
           </div>
@@ -2264,8 +2281,7 @@ RedGrowth
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-2.5 select-none">
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-emerald-400">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+          <span class="inline-flex items-center text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-emerald-400">
             <span>What You Actually Receive</span>
           </span>
           <span class="text-white/25" aria-hidden="true">&middot;</span>
@@ -2460,8 +2476,7 @@ RedGrowth
   <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/55 to-transparent" aria-hidden="true"></span>
   <div>
     <div class="flex items-center justify-between gap-3 mb-4">
-      <span class="inline-flex items-center gap-2 text-[10.5px] font-mono font-semibold uppercase tracking-[0.09em] text-blue-300 whitespace-nowrap">
-        <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.8)] shrink-0" aria-hidden="true"></span>
+      <span class="inline-flex items-center text-[10.5px] font-mono font-semibold uppercase tracking-[0.09em] text-blue-300 whitespace-nowrap">
         <span>01 &middot; Test the Channel</span>
       </span>
       <span class="text-[10px] font-mono text-slate-400 uppercase tracking-[0.08em] whitespace-nowrap">One-Time</span>
@@ -2502,15 +2517,13 @@ RedGrowth
 </div>
 <!-- Tier 2: Monthly Growth Retainer (Featured) -->
 <div data-tier-id="growth" class="relative mt-2 lg:mt-0 bg-[#111C33] bg-gradient-to-b from-[#19294A] to-[#0C1324] text-white p-7 sm:p-8 rounded-2xl shadow-[0_24px_60px_-12px_rgba(37,99,235,0.35),inset_0_1px_0_0_rgba(147,197,253,0.22)] flex flex-col justify-between transform lg:-translate-y-3 border border-blue-400/55 hover:border-blue-300/75 transition-all duration-200">
-  <div class="z-10 absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#0D182F] text-blue-200 text-[10.5px] font-mono font-bold uppercase tracking-[0.14em] py-1 px-3.5 rounded-full shadow-[0_4px_16px_rgba(37,99,235,0.45)] border border-blue-400/65 inline-flex items-center gap-1.5 whitespace-nowrap">
-    <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.9)] shrink-0" aria-hidden="true"></span>
+  <div class="z-10 absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#0D182F] text-blue-200 text-[10.5px] font-mono font-bold uppercase tracking-[0.14em] py-1 px-3.5 rounded-full shadow-[0_4px_16px_rgba(37,99,235,0.45)] border border-blue-400/65 inline-flex items-center whitespace-nowrap">
     <span>Most Popular</span>
   </div>
   <span class="pointer-events-none z-0 absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/85 to-transparent" aria-hidden="true"></span>
   <div>
     <div class="flex items-center justify-between gap-3 mb-4 pt-1">
-      <span class="inline-flex items-center gap-2 text-[10.5px] font-mono font-semibold uppercase tracking-[0.09em] text-blue-300 whitespace-nowrap">
-        <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.85)] shrink-0" aria-hidden="true"></span>
+      <span class="inline-flex items-center text-[10.5px] font-mono font-semibold uppercase tracking-[0.09em] text-blue-300 whitespace-nowrap">
         <span>02 &middot; Ongoing Visibility</span>
       </span>
       <span class="text-[10px] font-mono text-blue-200/80 uppercase tracking-[0.08em] whitespace-nowrap">30-Day Rolling</span>
@@ -2554,8 +2567,7 @@ RedGrowth
   <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></span>
   <div>
     <div class="flex items-center justify-between gap-3 mb-4">
-      <span class="inline-flex items-center gap-2 text-[10.5px] font-mono font-semibold uppercase tracking-[0.09em] text-coral-light whitespace-nowrap">
-        <span class="w-1.5 h-1.5 rounded-full bg-coral shadow-[0_0_8px_rgba(255,100,65,0.85)] shrink-0" aria-hidden="true"></span>
+      <span class="inline-flex items-center text-[10.5px] font-mono font-semibold uppercase tracking-[0.09em] text-coral-light whitespace-nowrap">
         <span>03 &middot; For SEO Agencies</span>
       </span>
       <span class="text-[10px] font-mono text-slate-400 uppercase tracking-[0.08em] whitespace-nowrap">White-Label</span>
@@ -2732,8 +2744,7 @@ RedGrowth
             <span class="text-[10px] sm:text-[10.5px] font-mono px-2 sm:px-2.5 py-0.5 rounded-full bg-coral/15 border border-coral/30 text-coral-light font-semibold whitespace-nowrap">Illustrative Model</span>
           </div>
           <div id="outAnnualValue" class="text-[26px] sm:text-[36px] font-extrabold text-coral tracking-[-0.025em] leading-none tabular-nums my-3">$38,400 / yr</div>
-          <div class="pt-3 border-t border-white/[0.07] flex items-center gap-2 text-xs text-slate-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.85)] shrink-0" aria-hidden="true"></span>
+          <div class="pt-3 border-t border-white/[0.07] text-xs text-slate-300">
             <span id="outAnnualSub">Based on 8 new customers/yr at $4,800 ACV</span>
           </div>
         </div>
@@ -2807,9 +2818,7 @@ RedGrowth
             <div class="text-slate-300 font-medium leading-snug">Generic blog posts &amp; guest links</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-white font-bold leading-snug">Human-Written Reddit &amp; AI Visibility</div>
           </div>
         </div>
@@ -2824,9 +2833,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">Keyword rank reports only</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-emerald-400 font-bold leading-snug">Google SERP, AIO &amp; ChatGPT Re-Checks</div>
           </div>
         </div>
@@ -2841,9 +2848,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">N/A (No community presence)</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-emerald-400 font-bold leading-snug">90/10 Mix &middot; 80% Unlinked &middot; Pre-Approved</div>
           </div>
         </div>
@@ -2858,9 +2863,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">Monthly PDF slides</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-white font-bold leading-snug">Live Shared Google Sheet Permalinks</div>
           </div>
         </div>
@@ -2875,9 +2878,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">6–12 Month Lock-In</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-white font-bold leading-snug">30-Day Pilot &bull; Rolling Mo/Mo</div>
           </div>
         </div>
@@ -2892,9 +2893,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">6–12 Months</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-emerald-400 font-bold leading-snug">30–60 Days (Compounding)</div>
           </div>
         </div>
@@ -2909,9 +2908,7 @@ RedGrowth
             <div class="text-slate-300 font-semibold leading-snug">$5,000 – $12,000</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/15 border border-coral/40">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-coral-light font-extrabold leading-snug">$750 Pilot &middot; $1,200/mo</div>
           </div>
         </div>
@@ -2929,9 +2926,7 @@ RedGrowth
             <div class="text-red-300 font-medium leading-snug">AI comment blasts &amp; fake upvotes</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-white font-bold leading-snug">Human-Written Reddit &amp; AI Visibility</div>
           </div>
         </div>
@@ -2946,9 +2941,7 @@ RedGrowth
             <div class="text-red-300 font-medium leading-snug">Filtered out or excluded by AI</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-emerald-400 font-bold leading-snug">Google SERP, AIO &amp; ChatGPT Re-Checks</div>
           </div>
         </div>
@@ -2963,9 +2956,7 @@ RedGrowth
             <div class="text-red-300 font-medium leading-snug">High Risk (Spam &amp; domain bans)</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-emerald-400 font-bold leading-snug">90/10 Mix &middot; 80% Unlinked &middot; Pre-Approved</div>
           </div>
         </div>
@@ -2980,9 +2971,7 @@ RedGrowth
             <div class="text-red-300 font-medium leading-snug">None (deleted links)</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-white font-bold leading-snug">Live Shared Google Sheet Permalinks</div>
           </div>
         </div>
@@ -2997,9 +2986,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">Pay-per-post (No accountability)</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-white font-bold leading-snug">30-Day Pilot &bull; Rolling Mo/Mo</div>
           </div>
         </div>
@@ -3014,9 +3001,7 @@ RedGrowth
             <div class="text-red-300 font-medium leading-snug">Rapid Mod Removal</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-emerald-400 font-bold leading-snug">30–60 Days (Compounding)</div>
           </div>
         </div>
@@ -3031,9 +3016,7 @@ RedGrowth
             <div class="text-red-300 font-semibold leading-snug">$500 – $1,500 (Burned)</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/15 border border-coral/40">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-coral-light font-extrabold leading-snug">$750 Pilot &middot; $1,200/mo</div>
           </div>
         </div>
@@ -3051,9 +3034,7 @@ RedGrowth
             <div class="text-slate-300 font-medium leading-snug">Divided across all channels</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-white font-bold leading-snug">Human-Written Reddit &amp; AI Visibility</div>
           </div>
         </div>
@@ -3068,9 +3049,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">Ad-hoc manual spot checks</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-emerald-400 font-bold leading-snug">Google SERP, AIO &amp; ChatGPT Re-Checks</div>
           </div>
         </div>
@@ -3085,9 +3064,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">Ad-hoc (Unstructured)</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-emerald-400 font-bold leading-snug">90/10 Mix &middot; 80% Unlinked &middot; Pre-Approved</div>
           </div>
         </div>
@@ -3102,9 +3079,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">Manual spreadsheets</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-white font-bold leading-snug">Live Shared Google Sheet Permalinks</div>
           </div>
         </div>
@@ -3119,9 +3094,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">Full-time W2 + onboarding</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-white font-bold leading-snug">30-Day Pilot &bull; Rolling Mo/Mo</div>
           </div>
         </div>
@@ -3136,9 +3109,7 @@ RedGrowth
             <div class="text-slate-400 font-medium leading-snug">3–6 Months</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-emerald-400 font-bold leading-snug">30–60 Days (Compounding)</div>
           </div>
         </div>
@@ -3153,9 +3124,7 @@ RedGrowth
             <div class="text-slate-300 font-semibold leading-snug">$8,000+ salary + tools</div>
           </div>
           <div class="p-2.5 rounded-lg bg-coral/15 border border-coral/40">
-            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>RedGrowth
-            </div>
+            <div class="text-[9px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div>
             <div class="text-coral-light font-extrabold leading-snug">$750 Pilot &middot; $1,200/mo</div>
           </div>
         </div>
@@ -3658,8 +3627,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 <div class="pt-7 border-t border-white/[0.09] max-w-xl">
   <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
     <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Direct Access</p>
-    <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-emerald-400">
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+    <span class="inline-flex items-center font-mono text-[11px] font-medium text-emerald-400">
       <span>Replies within 24h</span>
     </span>
   </div>
@@ -3680,8 +3648,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-coral/55 to-transparent" aria-hidden="true"></span>
 <div class="flex items-center justify-between gap-3 pb-4 mb-6 border-b border-white/[0.08]">
   <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-300">Audit &amp; Agency Intake</span>
-  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-400/25 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-emerald-400 shrink-0">
-    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+  <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-400/25 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-emerald-400 shrink-0">
     <span>Complimentary</span>
   </span>
 </div>
@@ -3797,51 +3764,51 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 </div>
 </footer>
 
-<!-- Mobile Bottom Thumb Dock (< 768px - Snippet F) -->
-<nav aria-label="Mobile Bottom Navigation" 
-     class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#080D1A]/95 bg-gradient-to-b from-[#111B30]/95 to-[#060A14]/98 backdrop-blur-md border-t border-white/[0.12] px-2 sm:px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom,16px))] shadow-[0_-16px_38px_-10px_rgba(0,0,0,0.82),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+<!-- Mobile Bottom Thumb Dock (< 768px) -->
+<nav aria-label="Mobile Bottom Navigation"
+     class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#080D1A]/95 bg-gradient-to-b from-[#111B30]/95 to-[#060A14]/98 backdrop-blur-md border-t border-white/[0.12] px-2 sm:px-4 pt-1 pb-[max(0.375rem,env(safe-area-inset-bottom,6px))] shadow-[0_-12px_28px_-10px_rgba(0,0,0,0.82),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
   <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-coral/50 to-transparent" aria-hidden="true"></span>
-  <div class="grid grid-cols-5 items-end max-w-md mx-auto">
+  <div class="grid grid-cols-5 items-center max-w-md mx-auto">
     <!-- Framework -->
-    <a href="#framework" class="flex flex-col items-center justify-end w-full min-h-[46px] pb-0.5 gap-1.5 text-slate-400 hover:text-white active:text-coral active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg touch-manipulation">
-      <svg class="w-[19px] h-[19px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <a href="#framework" class="flex flex-col items-center justify-center w-full min-h-[44px] py-1 gap-1 text-slate-400 hover:text-white active:text-coral active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg touch-manipulation">
+      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
       </svg>
-      <span class="text-[10.5px] font-medium tracking-[0.01em] leading-none">Framework</span>
-    </a>
-    
-    <!-- Search Proof -->
-    <a href="#search" class="flex flex-col items-center justify-end w-full min-h-[46px] pb-0.5 gap-1.5 text-slate-400 hover:text-white active:text-coral active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg touch-manipulation">
-      <svg class="w-[19px] h-[19px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-      </svg>
-      <span class="text-[10.5px] font-medium tracking-[0.01em] leading-none">Proof</span>
+      <span class="text-[10px] font-medium tracking-[0.01em] leading-none">Framework</span>
     </a>
 
-    <!-- Central Elevated Action CTA -->
-    <a href="#audit" class="group flex flex-col items-center justify-end w-full min-h-[46px] pb-0.5 gap-1.5 -mt-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-2xl active:scale-95 transition-transform duration-150 touch-manipulation">
-      <span class="w-12 h-12 rounded-full bg-gradient-to-br from-coral via-[#FF5E3A] to-[#FF4A1C] text-white flex items-center justify-center shadow-[0_8px_22px_-3px_rgba(255,100,65,0.65),inset_0_1px_0_rgba(255,255,255,0.35)] border border-white/25 ring-[3px] ring-[#080D1A] group-hover:brightness-110 transition-all">
-        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+    <!-- Search Proof -->
+    <a href="#search" class="flex flex-col items-center justify-center w-full min-h-[44px] py-1 gap-1 text-slate-400 hover:text-white active:text-coral active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg touch-manipulation">
+      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <span class="text-[10px] font-medium tracking-[0.01em] leading-none">Proof</span>
+    </a>
+
+    <!-- Central Action CTA (Flush within dock to stay under 15% sticky chrome cap) -->
+    <a href="#audit" class="group flex flex-col items-center justify-center w-full min-h-[44px] py-1 gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg active:scale-95 transition-transform duration-150 touch-manipulation">
+      <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-coral via-[#FF5E3A] to-[#FF4A1C] text-white flex items-center justify-center shadow-[0_3px_12px_-2px_rgba(255,100,65,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] border border-white/20 group-hover:brightness-110 transition-all">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M13 10V3L4 14h7v7l9-11h-7z"/>
         </svg>
       </span>
-      <span class="text-[10.5px] font-bold text-coral-light tracking-[0.01em] leading-none">Audit</span>
+      <span class="text-[10px] font-bold text-coral-light tracking-[0.01em] leading-none">Audit</span>
     </a>
 
     <!-- 30-Day Plan -->
-    <a href="#roadmap" class="flex flex-col items-center justify-end w-full min-h-[46px] pb-0.5 gap-1.5 text-slate-400 hover:text-white active:text-coral active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg touch-manipulation">
-      <svg class="w-[19px] h-[19px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <a href="#roadmap" class="flex flex-col items-center justify-center w-full min-h-[44px] py-1 gap-1 text-slate-400 hover:text-white active:text-coral active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg touch-manipulation">
+      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
       </svg>
-      <span class="text-[10.5px] font-medium tracking-[0.01em] leading-none">30-Day</span>
+      <span class="text-[10px] font-medium tracking-[0.01em] leading-none">30-Day</span>
     </a>
 
     <!-- Pricing & ROI -->
-    <a href="#pricing" class="flex flex-col items-center justify-end w-full min-h-[46px] pb-0.5 gap-1.5 text-slate-400 hover:text-white active:text-coral active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg touch-manipulation">
-      <svg class="w-[19px] h-[19px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <a href="#pricing" class="flex flex-col items-center justify-center w-full min-h-[44px] py-1 gap-1 text-slate-400 hover:text-white active:text-coral active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-lg touch-manipulation">
+      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
-      <span class="text-[10.5px] font-medium tracking-[0.01em] leading-none">Pricing</span>
+      <span class="text-[10px] font-medium tracking-[0.01em] leading-none">Pricing</span>
     </a>
   </div>
 </nav>
