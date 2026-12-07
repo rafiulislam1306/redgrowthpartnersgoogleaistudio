@@ -89,8 +89,8 @@
 
 
         .hero-headline {
-            font-size: clamp(1.52rem, 7.8vw, 2.5rem);
-            line-height: 1.12;
+            font-size: clamp(2rem, 8.2vw, 2.5rem);
+            line-height: 1.15;
             letter-spacing: -0.025em;
             font-weight: 700;
             color: #ffffff;
@@ -98,15 +98,15 @@
         }
         @media (min-width: 640px) {
             .hero-headline {
-                font-size: clamp(2.625rem, 6.2vw, 3.125rem);
-                line-height: 1.09;
+                font-size: clamp(2.35rem, 5.6vw, 3.25rem);
+                line-height: 1.12;
                 margin-bottom: 1.25rem;
             }
         }
         @media (min-width: 1024px) {
             .hero-headline {
-                font-size: clamp(2.45rem, 3.85vw, 3.125rem);
-                line-height: 1.08;
+                font-size: clamp(2.5rem, 3.9vw, 3.55rem);
+                line-height: 1.1;
             }
         }
         .hero-headline-serif {
@@ -173,137 +173,192 @@
                 display: inline;
             }
         }
+        /* RedGrowth Bespoke Mobile Floating Command Island (< 768px) */
         .mobile-bottom-nav {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+            left: 12px;
+            right: 12px;
             z-index: 50;
-            background: transparent;
             pointer-events: none;
-            filter: drop-shadow(0 -10px 24px rgba(0, 0, 0, 0.72));
+            display: flex;
+            justify-content: center;
+        }
+        @media (min-width: 768px) {
+            .mobile-bottom-nav {
+                display: none;
+            }
         }
         .mobile-dock-shell {
             position: relative;
             width: 100%;
-            height: 68px;
+            max-width: 432px;
+            padding: 5px;
+            border-radius: 20px;
             pointer-events: auto;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(16, 26, 48, 0.92) 0%, rgba(9, 15, 30, 0.96) 100%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow:
+                0 16px 36px -8px rgba(2, 6, 18, 0.85),
+                0 4px 14px -2px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
-        .mobile-dock-safe-pad {
-            width: 100%;
-            height: env(safe-area-inset-bottom, 0px);
-            background-color: #090F1E;
-            pointer-events: auto;
-        }
-        .mobile-dock-svg {
+        .mobile-dock-progress-track {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 18px;
+            right: 18px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 9999px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .mobile-dock-progress-fill {
             width: 100%;
             height: 100%;
-            display: block;
-            pointer-events: none;
-            overflow: visible;
+            background: linear-gradient(90deg, #FF6441 0%, #FF8E6B 55%, #93C5FD 100%);
+            transform-origin: left center;
+            transform: scaleX(0);
+            will-change: transform;
         }
         .mobile-dock-grid {
             position: relative;
             z-index: 10;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 86px minmax(0, 1fr) minmax(0, 1fr);
-            align-items: end;
-            height: 100%;
-            max-width: 520px;
-            margin: 0 auto;
-            padding: 0 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
         }
-        @media (max-width: 359px) {
-            .mobile-dock-grid {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 82px minmax(0, 1fr) minmax(0, 1fr);
-                padding: 0 4px;
-            }
+        .mobile-dock-rail {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            align-items: center;
+            flex: 1 1 auto;
+            min-width: 0;
+            gap: 2px;
         }
         .mobile-dock-link {
             position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-end;
-            height: 100%;
-            min-height: 54px;
-            padding-bottom: 9px;
-            gap: 5px;
+            justify-content: center;
+            min-height: 48px;
+            min-width: 44px;
+            padding: 5px 2px 9px;
+            gap: 3.5px;
+            border-radius: 14px;
             color: #94A3B8;
-            transition: color 180ms ease, transform 150ms ease;
+            text-decoration: none;
+            transition: color 160ms ease, background-color 160ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
         }
         .mobile-dock-link:hover {
             color: #F8FAFC;
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+        .mobile-dock-link:active {
+            transform: scale(0.95);
         }
         .mobile-dock-link.dock-active {
             color: #FFFFFF;
+            background-color: rgba(255, 255, 255, 0.085);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
         .mobile-dock-link.dock-active svg {
             color: #FF7854;
         }
         .mobile-dock-link .dock-active-bar {
             position: absolute;
-            top: 0;
+            bottom: 3px;
             left: 50%;
-            width: 20px;
-            height: 2.5px;
-            border-radius: 0 0 4px 4px;
-            background: linear-gradient(90deg, #FF8A6B, #FF5A33);
-            box-shadow: 0 2px 10px rgba(255, 100, 65, 0.85);
+            width: 16px;
+            height: 2px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #FF7854, #FF5A33);
             transform: translateX(-50%) scaleX(0);
             opacity: 0;
-            transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+            transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
         }
         .mobile-dock-link.dock-active .dock-active-bar {
             transform: translateX(-50%) scaleX(1);
             opacity: 1;
         }
-        .mobile-dock-center-link {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            height: 100%;
-            padding-bottom: 9px;
-            color: #FF8A6B;
-            transition: transform 150ms ease, color 180ms ease;
+        .mobile-dock-slash-seam {
+            flex: 0 0 auto;
+            width: 2px;
+            height: 28px;
+            margin: 0 1px;
+            border-radius: 9999px;
+            transform: skewX(-16deg);
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.04) 0%,
+                rgba(255, 100, 65, 0.55) 45%,
+                rgba(147, 197, 253, 0.35) 100%
+            );
+            pointer-events: none;
         }
-        .mobile-dock-center-btn {
-            position: absolute;
-            top: -22px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 54px;
-            height: 54px;
-            border-radius: 16px;
-            display: flex;
+        .mobile-dock-cta {
+            position: relative;
+            flex: 0 0 auto;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(145deg, #FF7A55 0%, #FF5C35 55%, #E0401A 100%);
-            border: 1px solid rgba(255, 255, 255, 0.32);
+            gap: 5px;
+            min-height: 48px;
+            padding: 0 13px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #FF764F 0%, #FF5E36 55%, #E3441D 100%);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             color: #0B1120;
+            font-weight: 800;
+            font-size: 12.5px;
+            letter-spacing: -0.015em;
+            line-height: 1;
+            white-space: nowrap;
+            text-decoration: none;
             box-shadow:
-                0 10px 26px -4px rgba(255, 100, 65, 0.58),
-                0 4px 12px rgba(0, 0, 0, 0.55),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
-            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, filter 180ms ease;
+                0 6px 18px -4px rgba(255, 100, 65, 0.52),
+                inset 0 1px 0 rgba(255, 255, 255, 0.42);
+            transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 180ms ease;
         }
-        .mobile-dock-center-link:hover .mobile-dock-center-btn {
+        .mobile-dock-cta:hover {
             filter: brightness(1.06);
-            transform: translateX(-50%) translateY(-1px);
         }
-        .mobile-dock-center-link:active .mobile-dock-center-btn {
-            transform: translateX(-50%) scale(0.95);
+        .mobile-dock-cta:active {
+            transform: scale(0.96);
         }
-        .mobile-dock-center-link.dock-active .mobile-dock-center-btn {
+        .mobile-dock-cta.dock-active {
             box-shadow:
-                0 0 0 2px rgba(255, 148, 120, 0.58),
-                0 10px 26px -4px rgba(255, 100, 65, 0.68),
-                0 4px 12px rgba(0, 0, 0, 0.55),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.52);
+                0 0 0 1.5px rgba(255, 255, 255, 0.72),
+                0 6px 20px -4px rgba(255, 100, 65, 0.62),
+                inset 0 1px 0 rgba(255, 255, 255, 0.52);
+        }
+        @media (max-width: 359px) {
+            .mobile-bottom-nav {
+                left: 8px;
+                right: 8px;
+            }
+            .mobile-dock-grid {
+                gap: 4px;
+            }
+            .mobile-dock-cta {
+                padding: 0 10px;
+                font-size: 12px;
+                gap: 4px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mobile-dock-link,
+            .mobile-dock-link .dock-active-bar,
+            .mobile-dock-cta {
+                transition: none;
+            }
         }
     </style>
 </head>
@@ -331,12 +386,12 @@ RedGrowth
 
 <!-- Center: Desktop Clean Unboxed Navigation Links -->
 <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-0.5 xl:gap-1" id="desktopNav">
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#framework">AEO Framework</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#clients">Who It's For</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#roadmap">30-Day Plan</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#results">Live Breakdowns</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#pricing">Pricing &amp; ROI</a>
-<a class="nav-item whitespace-nowrap text-[12.5px] xl:text-[13px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#faq">FAQ</a>
+<a class="nav-item whitespace-nowrap text-[13.5px] xl:text-[14.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#framework">AEO Framework</a>
+<a class="nav-item whitespace-nowrap text-[13.5px] xl:text-[14.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#clients">Who It's For</a>
+<a class="nav-item whitespace-nowrap text-[13.5px] xl:text-[14.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#roadmap">30-Day Plan</a>
+<a class="nav-item whitespace-nowrap text-[13.5px] xl:text-[14.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#results">Live Breakdowns</a>
+<a class="nav-item whitespace-nowrap text-[13.5px] xl:text-[14.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#pricing">Pricing &amp; ROI</a>
+<a class="nav-item whitespace-nowrap text-[13.5px] xl:text-[14.5px] font-medium text-slate-300 hover:text-white px-1.5 xl:px-2.5 py-1.5 rounded-lg hover:bg-white/[0.08] transition-all duration-150 relative select-none" href="#faq">FAQ</a>
 </nav>
 
 <!-- Right: High-Conversion CTA & Mobile Controls -->
@@ -487,7 +542,7 @@ RedGrowth
 <main class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 lg:py-8 xl:py-10 flex-1 flex items-center overflow-x-clip" id="hero">
 <div class="flex flex-col lg:flex-row items-center w-full justify-between gap-8 lg:gap-8 xl:gap-10">
 <!-- Left Column: Content Area -->
-<div class="w-full lg:w-[54%] xl:w-[53%] flex flex-col items-start">
+<div class="w-full lg:w-[55%] xl:w-[55%] flex flex-col items-start">
 <!-- Operational Trust Kicker -->
 <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-3 sm:mb-4 select-none">
     <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.13em] text-coral whitespace-nowrap leading-none">
@@ -500,11 +555,11 @@ RedGrowth
 <!-- Headline -->
 <h1 class="hero-headline">
     Reddit is the <br/>
-    <span class="whitespace-nowrap"><span class="hero-headline-serif">Foundational</span> Data Layer</span> <br/>
+    <span class="sm:whitespace-nowrap"><span class="hero-headline-serif">Foundational</span> <span class="whitespace-nowrap">Data Layer</span></span> <br/>
     for <span class="stylized-underline">AI Search</span>.
 </h1>
 <!-- Subheadline -->
-<p class="text-[15.5px] sm:text-[16.5px] xl:text-[17.5px] text-slate-300/95 leading-[1.6] max-w-[54ch] mb-4 sm:mb-5 font-normal text-pretty">
+<p class="text-[16px] sm:text-[18px] text-slate-300/95 leading-[1.6] max-w-[54ch] mb-4 sm:mb-5 font-normal text-pretty">
     We help B2B SaaS brands and SEO agencies earn authentic, human-written Reddit mentions that drive qualified buyers and surface in Google Organic Search, Google AI Overviews, and ChatGPT Search.
 </p>
 <!-- Plain-English Operating Note -->
@@ -512,13 +567,13 @@ RedGrowth
     <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-blue-400/10 border border-blue-400/20 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
         <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
     </div>
-    <p class="text-[13px] sm:text-[13.5px] leading-[1.52] text-slate-300 font-normal text-pretty">
+    <p class="text-[14px] sm:text-[15px] leading-[1.55] text-slate-300 font-normal text-pretty">
         <strong class="text-white font-semibold tracking-[-0.01em]">How we work:</strong> Every angle is pre-approved by your team, every reply follows our 90/10 value-to-mention rule, and every live link is logged in a shared Google Sheet.
     </p>
 </div>
 <!-- Action Buttons -->
 <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-5 sm:mb-6 w-full sm:w-auto">
-<a class="group w-full sm:w-auto btn-conic-glow-container btn-interactive hover:-translate-y-0.5 touch-manipulation" href="#audit"><span class="btn-conic-glow-content min-h-[46px] sm:min-h-[50px] py-3 sm:py-3.5 px-6 sm:px-7 text-[15px] sm:text-[15.5px] leading-none gap-2.5">
+<a class="group w-full sm:w-auto btn-conic-glow-container btn-interactive hover:-translate-y-0.5 touch-manipulation" href="#audit"><span class="btn-conic-glow-content min-h-[46px] sm:min-h-[50px] py-3 sm:py-3.5 px-6 sm:px-7 text-[15px] sm:text-[16px] leading-none gap-2.5">
 <!-- Radiant Shimmer on Hover -->
 <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none" aria-hidden="true"></span>
 <!-- Sparkle Icon -->
@@ -527,7 +582,7 @@ RedGrowth
 <!-- Geometric Arrow Icon -->
 <svg class="w-4 h-4 text-[#0B1120] group-hover:translate-x-0.5 transition-transform duration-200 shrink-0 relative z-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
 </span></a>
-<a class="group w-full sm:w-auto shrink-0 min-h-[48px] sm:min-h-[53px] py-3 sm:py-3.5 px-6 sm:px-7 rounded-full bg-gradient-to-b from-white/[0.09] to-white/[0.03] hover:from-white/[0.14] hover:to-white/[0.06] text-slate-100 hover:text-white text-[15px] sm:text-[15.5px] font-semibold tracking-[-0.01em] leading-none whitespace-nowrap border border-white/25 hover:border-white/45 inline-flex items-center justify-center gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_20px_-6px_rgba(0,0,0,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_28px_-6px_rgba(0,0,0,0.55)] btn-interactive hover:-translate-y-0.5 touch-manipulation" href="#roadmap">
+<a class="group w-full sm:w-auto shrink-0 min-h-[48px] sm:min-h-[53px] py-3 sm:py-3.5 px-6 sm:px-7 rounded-full bg-gradient-to-b from-white/[0.09] to-white/[0.03] hover:from-white/[0.14] hover:to-white/[0.06] text-slate-100 hover:text-white text-[15px] sm:text-[16px] font-semibold tracking-[-0.01em] leading-none whitespace-nowrap border border-white/25 hover:border-white/45 inline-flex items-center justify-center gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_20px_-6px_rgba(0,0,0,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_28px_-6px_rgba(0,0,0,0.55)] btn-interactive hover:-translate-y-0.5 touch-manipulation" href="#roadmap">
 <!-- Calendar / Plan Icon -->
 <svg class="w-4 h-4 text-blue-300 group-hover:text-blue-200 transition-colors duration-200 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
 <span>View 30-Day Plan</span>
@@ -559,7 +614,7 @@ RedGrowth
 </div>
 </div>
 <!-- Right Column: Native Dark-Mode Reddit-to-AI Search Citation Preview -->
-<div class="w-full lg:w-[46%] xl:w-[45%] relative flex flex-col items-center lg:items-end justify-center">
+<div class="w-full lg:w-[44%] xl:w-[43%] relative flex flex-col items-center lg:items-end justify-center">
 <!-- Contained Ambient Glow behind Card -->
 <div class="absolute inset-0 glow-mesh-dashboard rounded-3xl -z-10 pointer-events-none opacity-85" aria-hidden="true"></div>
 <div class="relative w-full max-w-[520px] rounded-2xl overflow-hidden bg-[#0C1322]/95 border border-white/[0.1] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.72)]">
@@ -815,9 +870,9 @@ RedGrowth
         <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
         <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Who We Work With</span>
       </div>
-      <h2 class="text-2xl sm:text-4xl md:text-[46px] font-bold text-white tracking-tight leading-tight sm:leading-tight mb-4 text-balance">
+      <h2 class="text-[28px] sm:text-[38px] lg:text-[48px] font-bold text-white tracking-tight leading-[1.18] mb-4 text-balance">
         <span class="block sm:inline">Built for</span>
-        <span class="font-serif italic font-normal text-coral whitespace-nowrap block sm:inline">B2B SaaS Founders</span>
+        <span class="font-serif italic font-normal text-coral sm:whitespace-nowrap block sm:inline">B2B SaaS Founders</span>
         <span class="block sm:inline">&amp; White-Label Agencies.</span>
       </h2>
       <p class="text-[16px] sm:text-[18px] text-slate-300 max-w-3xl leading-relaxed">
@@ -840,12 +895,12 @@ RedGrowth
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
             </div>
           </div>
-          <h3 class="text-[18px] sm:text-[19px] font-bold text-white tracking-[-0.015em] leading-[1.28] mb-1.5 group-hover:text-blue-200 transition-colors">B2B SaaS &amp; AI Startups</h3>
+          <h3 class="text-[20px] sm:text-[22px] lg:text-[24px] font-bold text-white tracking-[-0.015em] leading-[1.22] mb-1.5 group-hover:text-blue-200 transition-colors">B2B SaaS &amp; AI Startups</h3>
           <p class="text-[11px] font-semibold text-blue-400/95 uppercase tracking-[0.06em] mb-3.5 leading-relaxed">
             SaaS Tools · AI Workflows · DevTools · Vertical B2B
           </p>
-          <p class="text-slate-300/95 text-[14px] leading-[1.65] mb-5">
-            Founders who want organic buyer visibility in <code class="text-[11.5px] leading-none font-mono bg-blue-500/[0.1] text-blue-200 border border-blue-400/25 px-1.5 py-[2px] rounded whitespace-nowrap">r/SaaS</code>, <code class="text-[11.5px] leading-none font-mono bg-blue-500/[0.1] text-blue-200 border border-blue-400/25 px-1.5 py-[2px] rounded whitespace-nowrap">r/startups</code>, and niche buyer subs—surfacing in Google and ChatGPT without burning runway on expensive PPC clicks.
+          <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6] mb-5">
+            Founders who want organic buyer visibility in <code class="text-[12px] leading-none font-mono bg-blue-500/[0.1] text-blue-200 border border-blue-400/25 px-1.5 py-[2px] rounded whitespace-nowrap">r/SaaS</code>, <code class="text-[12px] leading-none font-mono bg-blue-500/[0.1] text-blue-200 border border-blue-400/25 px-1.5 py-[2px] rounded whitespace-nowrap">r/startups</code>, and niche buyer subs—surfacing in Google and ChatGPT without burning runway on expensive PPC clicks.
           </p>
         </div>
 
@@ -854,7 +909,7 @@ RedGrowth
             <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-slate-400 mb-2">
               Buyer Search Behavior
             </div>
-            <p class="text-slate-100/95 text-[12.5px] leading-[1.55] border-l-2 border-blue-400/50 pl-3 lg:min-h-[3.75rem]">
+            <p class="text-slate-100/95 text-[14px] leading-[1.55] border-l-2 border-blue-400/50 pl-3 lg:min-h-[4rem]">
               "What are lean B2B teams actually switching to instead of bloated legacy software?"
             </p>
             <div class="mt-2.5 pt-2.5 border-t border-white/[0.06] text-emerald-300 flex items-start xl:items-center gap-1.5 font-medium text-[11.5px] leading-snug lg:min-h-[2.5rem] xl:min-h-0">
@@ -883,11 +938,11 @@ RedGrowth
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
             </div>
           </div>
-          <h3 class="text-[18px] sm:text-[19px] font-bold text-white tracking-[-0.015em] leading-[1.28] mb-1.5 group-hover:text-coral-light transition-colors">SEO &amp; Growth Agencies</h3>
+          <h3 class="text-[20px] sm:text-[22px] lg:text-[24px] font-bold text-white tracking-[-0.015em] leading-[1.22] mb-1.5 group-hover:text-coral-light transition-colors">SEO &amp; Growth Agencies</h3>
           <p class="text-[11px] font-semibold text-coral-light/95 uppercase tracking-[0.06em] mb-3.5 leading-relaxed">
             SEO Firms · Content Agencies · Fractional CMOs
           </p>
-          <p class="text-slate-300/95 text-[14px] leading-[1.65] mb-5">
+          <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6] mb-5">
             Agencies whose clients are asking about AI Search and Reddit visibility and need a reliable, behind-the-scenes fulfillment partner delivering human-written execution under your brand.
           </p>
         </div>
@@ -897,7 +952,7 @@ RedGrowth
             <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-slate-400 mb-2">
               Agency Client Question
             </div>
-            <p class="text-slate-100/95 text-[12.5px] leading-[1.55] border-l-2 border-coral/55 pl-3 lg:min-h-[3.75rem]">
+            <p class="text-slate-100/95 text-[14px] leading-[1.55] border-l-2 border-coral/55 pl-3 lg:min-h-[4rem]">
               "Can your agency help us show up in Google AI Overviews and ChatGPT without risking our brand on Reddit?"
             </p>
             <div class="mt-2.5 pt-2.5 border-t border-white/[0.06] text-emerald-300 flex items-start xl:items-center gap-1.5 font-medium text-[11.5px] leading-snug lg:min-h-[2.5rem] xl:min-h-0">
@@ -926,11 +981,11 @@ RedGrowth
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
             </div>
           </div>
-          <h3 class="text-[18px] sm:text-[19px] font-bold text-white tracking-[-0.015em] leading-[1.28] mb-1.5 group-hover:text-purple-200 transition-colors">Service &amp; Productized B2B Brands</h3>
+          <h3 class="text-[20px] sm:text-[22px] lg:text-[24px] font-bold text-white tracking-[-0.015em] leading-[1.22] mb-1.5 group-hover:text-purple-200 transition-colors">Service &amp; Productized B2B Brands</h3>
           <p class="text-[11px] font-semibold text-purple-300/95 uppercase tracking-[0.06em] mb-3.5 leading-relaxed">
             Productized Services · B2B Ops · Specialist Consultancies
           </p>
-          <p class="text-slate-300/95 text-[14px] leading-[1.65] mb-5">
+          <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6] mb-5">
             Teams selling considered software or services where prospects search Reddit for honest peer reviews and vendor trade-offs before ever booking a discovery call.
           </p>
         </div>
@@ -940,7 +995,7 @@ RedGrowth
             <div class="text-[11px] font-mono uppercase tracking-[0.06em] text-slate-400 mb-2">
               Buyer Due Diligence
             </div>
-            <p class="text-slate-100/95 text-[12.5px] leading-[1.55] border-l-2 border-purple-400/50 pl-3 lg:min-h-[3.75rem]">
+            <p class="text-slate-100/95 text-[14px] leading-[1.55] border-l-2 border-purple-400/50 pl-3 lg:min-h-[4rem]">
               "Has anyone compared vendors in this space? Looking for real pros/cons before signing."
             </p>
             <div class="mt-2.5 pt-2.5 border-t border-white/[0.06] text-emerald-300 flex items-start xl:items-center gap-1.5 font-medium text-[11.5px] leading-snug lg:min-h-[2.5rem] xl:min-h-0">
@@ -967,8 +1022,8 @@ RedGrowth
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
           </div>
           <div>
-            <h4 class="text-[15px] font-bold text-white tracking-[-0.01em] leading-snug mb-1">Considered B2B Offer</h4>
-            <p class="text-[13.5px] text-slate-300/95 leading-[1.6]">Your buyers compare alternatives and check peer opinions before booking a demo.</p>
+            <h4 class="text-[16px] lg:text-[18px] font-bold text-white tracking-[-0.01em] leading-snug mb-1">Considered B2B Offer</h4>
+            <p class="text-[14px] sm:text-[15px] text-slate-300/95 leading-[1.6]">Your buyers compare alternatives and check peer opinions before booking a demo.</p>
           </div>
         </div>
         <div class="p-5 sm:p-6 xl:px-7 xl:py-6 flex items-start gap-3.5 transition-colors duration-200 hover:bg-white/[0.02]">
@@ -976,8 +1031,8 @@ RedGrowth
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
           </div>
           <div>
-            <h4 class="text-[15px] font-bold text-white tracking-[-0.01em] leading-snug mb-1">Real Product or Service Value</h4>
-            <p class="text-[13.5px] text-slate-300/95 leading-[1.6]">You have happy customers and clear differentiation that holds up under honest peer scrutiny.</p>
+            <h4 class="text-[16px] lg:text-[18px] font-bold text-white tracking-[-0.01em] leading-snug mb-1">Real Product or Service Value</h4>
+            <p class="text-[14px] sm:text-[15px] text-slate-300/95 leading-[1.6]">You have happy customers and clear differentiation that holds up under honest peer scrutiny.</p>
           </div>
         </div>
         <div class="p-5 sm:p-6 xl:px-7 xl:py-6 flex items-start gap-3.5 transition-colors duration-200 hover:bg-white/[0.02]">
@@ -985,8 +1040,8 @@ RedGrowth
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
           </div>
           <div>
-            <h4 class="text-[15px] font-bold text-white tracking-[-0.01em] leading-snug mb-1">Brand Safety Non-Negotiable</h4>
-            <p class="text-[13.5px] text-slate-300/95 leading-[1.6]">You want 100% manual, human-written participation, upfront angle sign-off, and live link tracking.</p>
+            <h4 class="text-[16px] lg:text-[18px] font-bold text-white tracking-[-0.01em] leading-snug mb-1">Brand Safety Non-Negotiable</h4>
+            <p class="text-[14px] sm:text-[15px] text-slate-300/95 leading-[1.6]">You want 100% manual, human-written participation, upfront angle sign-off, and live link tracking.</p>
           </div>
         </div>
       </div>
@@ -1010,10 +1065,10 @@ RedGrowth
     <span class="hidden sm:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
     <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">3 Practical Pillars</span>
   </div>
-  <h2 class="text-[30px] sm:text-[40px] md:text-[46px] lg:text-[48px] font-bold text-center mb-4 text-white tracking-[-0.02em] leading-[1.12] text-balance">
+  <h2 class="text-[28px] sm:text-[38px] lg:text-[48px] font-bold text-center mb-4 text-white tracking-[-0.02em] leading-[1.16] text-balance">
     How We Build <span class="inline-block ml-0.5 pr-1.5 font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-300 to-indigo-300 whitespace-nowrap">AI Visibility</span>
   </h2>
-  <p class="text-center text-slate-300/95 text-[15.5px] sm:text-[17px] md:text-[18px] max-w-3xl leading-[1.65] text-balance">
+  <p class="text-center text-slate-300/95 text-[16px] sm:text-[18px] max-w-3xl leading-[1.6] text-balance">
     No buzzwords or black-box software. We earn authentic, human-written Reddit mentions in the buyer threads that Google Organic Search, Google AI Overviews, and ChatGPT Search already pull from.
   </p>
 </div>
@@ -1033,8 +1088,8 @@ RedGrowth
           Pillar 01 &middot; Discovery
         </span>
       </div>
-      <h3 class="text-xl font-bold mb-2.5 text-white tracking-[-0.015em] group-hover:text-blue-200 transition-colors">High-Intent Subreddit Mapping</h3>
-      <p class="text-slate-300/95 text-[14px] sm:text-[14.5px] leading-relaxed mb-6">
+      <h3 class="text-[20px] lg:text-[24px] font-bold mb-2.5 text-white tracking-[-0.015em] leading-[1.22] group-hover:text-blue-200 transition-colors">High-Intent Subreddit Mapping</h3>
+      <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6] mb-6">
         We identify the exact subreddits and comparison threads where buyers evaluate alternatives in your niche&mdash;checking moderator rules, self-promo limits, and which threads already rank on Google.
       </p>
     </div>
@@ -1083,8 +1138,8 @@ RedGrowth
           Pillar 02 &middot; Execution
         </span>
       </div>
-      <h3 class="text-xl font-bold mb-2.5 text-white tracking-[-0.015em] group-hover:text-orange-200 transition-colors">Human-First Community Participation</h3>
-      <p class="text-slate-300/95 text-[14px] sm:text-[14.5px] leading-relaxed mb-6">
+      <h3 class="text-[20px] lg:text-[24px] font-bold mb-2.5 text-white tracking-[-0.015em] leading-[1.22] group-hover:text-orange-200 transition-colors">Human-First Community Participation</h3>
+      <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6] mb-6">
         Every reply is written manually by a real strategist to fit each subreddit&rsquo;s tone and rules. We lead with genuinely useful advice, use pre-approved talking points, and never touch bots or AI-generated spam.
       </p>
     </div>
@@ -1133,8 +1188,8 @@ RedGrowth
           Pillar 03 &middot; Measurement
         </span>
       </div>
-      <h3 class="text-xl font-bold mb-2.5 text-white tracking-[-0.015em] group-hover:text-emerald-200 transition-colors">AI Search &amp; Attribution Tracking</h3>
-      <p class="text-slate-300/95 text-[14px] sm:text-[14.5px] leading-relaxed mb-6">
+      <h3 class="text-[20px] lg:text-[24px] font-bold mb-2.5 text-white tracking-[-0.015em] leading-[1.22] group-hover:text-emerald-200 transition-colors">AI Search &amp; Attribution Tracking</h3>
+      <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6] mb-6">
         Every live Reddit permalink is logged in a shared Google Sheet. Each month we re-check your buyer prompts in Google Organic Search, Google AI Overviews, and ChatGPT Search, alongside referral traffic and &ldquo;How did you hear about us?&rdquo; attribution.
       </p>
     </div>
@@ -1190,11 +1245,11 @@ RedGrowth
   <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
   <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">AEO Framework Proof</span>
 </div>
-<h2 class="text-[32px] sm:text-[42px] lg:text-[40px] xl:text-[48px] leading-[1.08] font-extrabold text-white tracking-tight mb-6 text-balance">
+<h2 class="text-[28px] sm:text-[38px] lg:text-[42px] xl:text-[48px] leading-[1.15] font-extrabold text-white tracking-tight mb-6 text-balance">
   AI is the New Search Engine.
   <span class="block mt-1.5 text-coral">Are You <span class="font-serif italic font-normal pr-1">Visible?</span></span>
 </h2>
-<div class="space-y-4 text-slate-300 text-[15.5px] sm:text-[16.5px] leading-[1.68] mb-7 max-w-[60ch]">
+<div class="space-y-4 text-slate-300 text-[16px] sm:text-[17px] leading-[1.65] mb-7 max-w-[60ch]">
   <p>
     Buyers are bypassing traditional search ads, turning to Google AI Overviews, Google Organic Search, and ChatGPT Search to evaluate category software. To power these answers with authentic human consensus, both <span class="text-white font-semibold tabular-nums">Google ($60M/year)</span> and <span class="text-white font-semibold tabular-nums">OpenAI ($70M/year)</span> established landmark real-time licensing partnerships with Reddit.
   </p>
@@ -1211,7 +1266,7 @@ RedGrowth
       <circle cx="12" cy="13.5" fill="currentColor" r="1.45"></circle>
     </svg>
   </div>
-  <p class="font-medium text-slate-100 text-[14.5px] sm:text-[15px] leading-[1.52]">
+  <p class="font-medium text-slate-100 text-[15px] sm:text-[16px] leading-[1.55]">
     If your brand isn't anchored in the <span class="text-white font-semibold">Reddit consensus</span>, you are effectively invisible to the AI-mediated buyer journey.
   </p>
 </div>
@@ -1338,11 +1393,11 @@ RedGrowth
   <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Human-Only Execution</span>
 </div>
 <!-- Heading -->
-<h2 class="text-[40px] md:text-[48px] lg:text-[52px] font-extrabold text-white mb-6 tracking-tight leading-tight">
+<h2 class="text-[28px] sm:text-[38px] lg:text-[48px] font-extrabold text-white mb-6 tracking-tight leading-[1.16]">
             Built for Practical <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-orange-400">Brand Safety</span>
 </h2>
 <!-- Subheading -->
-<p class="text-slate-300 max-w-3xl mx-auto mb-16 text-[16px] md:text-[17px] leading-[1.65]">
+<p class="text-slate-300 max-w-3xl mx-auto mb-16 text-[16px] sm:text-[18px] leading-[1.6]">
     Most agencies burn brands on Reddit within a week using spam bots, AI-generated filler, and unapproved claims. RedGrowth protects your reputation with practical guardrails: <span class="text-white font-semibold">100% human-written replies</span>, a strict <span class="text-white font-semibold">90/10 value-to-mention ratio</span>, <span class="text-white font-semibold">80% unlinked mentions</span>, and <span class="text-white font-semibold">client pre-approval</span> on every narrative angle.
 </p>
 <!-- Cards Grid -->
@@ -1360,8 +1415,8 @@ RedGrowth
       </div>
       <span class="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 whitespace-nowrap">01 · Value Cadence</span>
     </div>
-    <h3 class="text-[19px] md:text-[18px] xl:text-[20px] font-bold text-white mb-2.5 tracking-tight leading-snug">90/10 Value-to-Mention Ratio</h3>
-    <p class="text-slate-300/95 text-[14.5px] xl:text-[15px] leading-[1.65]">
+    <h3 class="text-[20px] lg:text-[24px] font-bold text-white mb-2.5 tracking-tight leading-[1.22]">90/10 Value-to-Mention Ratio</h3>
+    <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6]">
       We enforce a strict 90/10 value-to-mention ratio: 9 genuinely helpful, non-branded category answers for every 1 contextual brand mention. Earn trust in the thread first, mention second.
     </p>
   </div>
@@ -1383,8 +1438,8 @@ RedGrowth
       </div>
       <span class="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 whitespace-nowrap">02 · Link Hygiene</span>
     </div>
-    <h3 class="text-[19px] md:text-[18px] xl:text-[20px] font-bold text-white mb-2.5 tracking-tight leading-snug">80/20 Unlinked Mention Mix</h3>
-    <p class="text-slate-300/95 text-[14.5px] xl:text-[15px] leading-[1.65]">
+    <h3 class="text-[20px] lg:text-[24px] font-bold text-white mb-2.5 tracking-tight leading-[1.22]">80/20 Unlinked Mention Mix</h3>
+    <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6]">
       At least 80% of brand mentions are unlinked plain text and at most 20% include contextual links when genuinely requested&mdash;matching natural Reddit behavior and avoiding AutoModerator spam filters.
     </p>
   </div>
@@ -1407,8 +1462,8 @@ RedGrowth
       </div>
       <span class="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 whitespace-nowrap">03 · Transparency</span>
     </div>
-    <h3 class="text-[19px] md:text-[18px] xl:text-[20px] font-bold text-white mb-2.5 tracking-tight leading-snug">100% Human &amp; Logged Live</h3>
-    <p class="text-slate-300/95 text-[14.5px] xl:text-[15px] leading-[1.65]">
+    <h3 class="text-[20px] lg:text-[24px] font-bold text-white mb-2.5 tracking-tight leading-[1.22]">100% Human &amp; Logged Live</h3>
+    <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6]">
       Every reply is written manually by a human strategist using your pre-approved angles and &ldquo;no-go&rdquo; brand rules, then logged with its live Reddit permalink in your shared Google Sheet.
     </p>
   </div>
@@ -1433,8 +1488,8 @@ RedGrowth
         <span class="text-slate-500" aria-hidden="true">&middot;</span>
         <span class="text-slate-400 whitespace-nowrap">Operational Scorecard</span>
       </div>
-      <h3 class="text-xl sm:text-2xl font-bold text-white tracking-[-0.015em] leading-snug">The 90/10 Ratio &amp; Brand Safety Scorecard</h3>
-      <p class="text-slate-300/95 text-[14.5px] sm:text-[15px] leading-[1.6] mt-1.5 max-w-2xl">Our contribution discipline keeps every thread natural, helpful, and aligned with subreddit culture and moderator standards.</p>
+      <h3 class="text-[20px] sm:text-[24px] font-bold text-white tracking-[-0.015em] leading-[1.22]">The 90/10 Ratio &amp; Brand Safety Scorecard</h3>
+      <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6] mt-1.5 max-w-2xl">Our contribution discipline keeps every thread natural, helpful, and aligned with subreddit culture and moderator standards.</p>
     </div>
     <div class="shrink-0 rounded-xl bg-emerald-500/[0.06] border border-emerald-400/20 px-4 py-3 lg:text-right">
       <div class="text-[11px] uppercase font-mono tracking-[0.12em] text-slate-400 mb-1 whitespace-nowrap">Editorial Control</div>
@@ -1546,10 +1601,10 @@ RedGrowth
   <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
   <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap tabular-nums leading-none">3-Step Growth Engine</span>
 </div>
-<h2 class="text-[32px] sm:text-[40px] md:text-[48px] font-extrabold text-white mb-3.5 tracking-[-0.02em] leading-[1.12] text-balance">
+<h2 class="text-[28px] sm:text-[38px] lg:text-[48px] font-extrabold text-white mb-3.5 tracking-[-0.02em] leading-[1.16] text-balance">
   The Growth <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-orange-400">Engine</span>
 </h2>
-<p class="text-slate-300/95 text-[15.5px] sm:text-[17px] md:text-[18px] leading-[1.6] max-w-2xl mx-auto text-balance">A practical, transparent workflow for earning authentic Reddit and AI search visibility.</p>
+<p class="text-slate-300/95 text-[16px] sm:text-[18px] leading-[1.6] max-w-2xl mx-auto text-balance">A practical, transparent workflow for earning authentic Reddit and AI search visibility.</p>
 </div>
 <div class="relative pt-1 pb-2 max-w-6xl mx-auto">
   <!-- Center Vertical Spine (Desktop/Tablet) -->
@@ -1573,8 +1628,8 @@ RedGrowth
             </div>
             <span class="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 whitespace-nowrap">Step 01 · Discovery</span>
           </div>
-          <h3 class="text-[19px] lg:text-[20px] font-bold text-white mb-2 tracking-tight leading-snug">Subreddit &amp; Thread Mapping</h3>
-          <p class="text-slate-300/95 text-[14.5px] leading-[1.6]">
+          <h3 class="text-[20px] lg:text-[24px] font-bold text-white mb-2 tracking-tight leading-[1.22]">Subreddit &amp; Thread Mapping</h3>
+          <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6]">
             We audit relevant B2B subreddits and Google-ranking threads to pinpoint where buyers actively compare alternatives&mdash;logging mod rules and self-promo limits first.
           </p>
           <div class="mt-4 pt-3.5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
@@ -1616,8 +1671,8 @@ RedGrowth
             </div>
             <span class="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 whitespace-nowrap">Step 02 · Approval</span>
           </div>
-          <h3 class="text-[19px] lg:text-[20px] font-bold text-white mb-2 tracking-tight leading-snug">Angle &amp; Brand Voice Sign-Off</h3>
-          <p class="text-slate-300/95 text-[14.5px] leading-[1.6]">
+          <h3 class="text-[20px] lg:text-[24px] font-bold text-white mb-2 tracking-tight leading-[1.22]">Angle &amp; Brand Voice Sign-Off</h3>
+          <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6]">
             We draft helpful, non-promotional talking points and &ldquo;no-go&rdquo; brand guardrails for your approval before anything goes live&mdash;zero sales pitches, zero AI filler.
           </p>
           <div class="mt-4 pt-3.5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
@@ -1643,8 +1698,8 @@ RedGrowth
             </div>
             <span class="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 whitespace-nowrap">Step 03 · Execution &amp; Tracking</span>
           </div>
-          <h3 class="text-[19px] lg:text-[20px] font-bold text-white mb-2 tracking-tight leading-snug">Manual Participation &amp; Live Logging</h3>
-          <p class="text-slate-300/95 text-[14.5px] leading-[1.6]">
+          <h3 class="text-[20px] lg:text-[24px] font-bold text-white mb-2 tracking-tight leading-[1.22]">Manual Participation &amp; Live Logging</h3>
+          <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.6]">
             Our strategists contribute manually in active buyer threads, log every live permalink in your shared Google Sheet, and re-check AI search visibility each month.
           </p>
           <div class="mt-4 pt-3.5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
@@ -1684,10 +1739,10 @@ RedGrowth
         <span class="hidden min-[420px]:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
         <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Fulfillment Playbook</span>
       </div>
-      <h2 class="text-[32px] sm:text-[40px] md:text-[46px] font-bold text-white tracking-[-0.02em] leading-[1.12] mb-3.5 text-balance tabular-nums">
+      <h2 class="text-[28px] sm:text-[38px] lg:text-[48px] font-bold text-white tracking-[-0.02em] leading-[1.16] mb-3.5 text-balance tabular-nums">
         The 30-Day <span class="font-serif italic font-normal text-coral pr-0.5">Deliverables</span> Roadmap.
       </h2>
-      <p class="text-[15.5px] sm:text-[17px] text-slate-300/95 max-w-3xl leading-[1.65] text-balance">
+      <p class="text-[16px] sm:text-[18px] text-slate-300/95 max-w-3xl leading-[1.6] text-balance">
         Zero black-box agency promises. Here is the exact week-by-week operational breakdown: what we build, what your team reviews, and the tangible assets you own in your first 30 days.
       </p>
     </div>
@@ -1754,10 +1809,10 @@ RedGrowth
               <span class="text-white/25" aria-hidden="true">·</span>
               <span class="text-slate-400">Days 1–7</span>
             </div>
-            <h3 class="text-[22px] sm:text-[26px] lg:text-[28px] font-bold text-white tracking-tight leading-[1.2] mb-3 text-balance">
+            <h3 class="text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-white tracking-tight leading-[1.2] mb-3 text-balance">
               Subreddit &amp; Query Reconnaissance
             </h3>
-            <p class="text-slate-300/95 text-[14.5px] sm:text-[15.5px] leading-[1.65] mb-6 max-w-[60ch]">
+            <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.62] mb-6 max-w-[60ch]">
               Before a single word is posted, we map your category across Reddit, Google Organic Search, Google AI Overviews, and ChatGPT Search. We document subreddit rules and run a baseline check across 15&ndash;20 buyer-intent prompts.
             </p>
             <ul class="divide-y divide-white/[0.07] border-t border-white/[0.07]">
@@ -1832,10 +1887,10 @@ RedGrowth
               <span class="text-white/25" aria-hidden="true">·</span>
               <span class="text-slate-400">Days 8–14</span>
             </div>
-            <h3 class="text-[22px] sm:text-[26px] lg:text-[28px] font-bold text-white tracking-tight leading-[1.2] mb-3 text-balance">
+            <h3 class="text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-white tracking-tight leading-[1.2] mb-3 text-balance">
               Brand Voice &amp; Narrative Approval
             </h3>
-            <p class="text-slate-300/95 text-[14.5px] sm:text-[15.5px] leading-[1.65] mb-6 max-w-[60ch]">
+            <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.62] mb-6 max-w-[60ch]">
               You always know what is being said on your behalf. We compile your approved talking points, comparison angles, and &ldquo;no-go&rdquo; brand rules into a review deck and set up your shared live Google Sheet tracker.
             </p>
             <ul class="divide-y divide-white/[0.07] border-t border-white/[0.07]">
@@ -1910,10 +1965,10 @@ RedGrowth
               <span class="text-white/25" aria-hidden="true">·</span>
               <span class="text-slate-400">Days 15–24</span>
             </div>
-            <h3 class="text-[22px] sm:text-[26px] lg:text-[28px] font-bold text-white tracking-tight leading-[1.2] mb-3 text-balance">
+            <h3 class="text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-white tracking-tight leading-[1.2] mb-3 text-balance">
               Manual Community Execution &amp; Live Logging
             </h3>
-            <p class="text-slate-300/95 text-[14.5px] sm:text-[15.5px] leading-[1.65] mb-6 max-w-[60ch]">
+            <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.62] mb-6 max-w-[60ch]">
               Our strategists participate manually in active buyer threads and Google-ranking discussions using your approved angles. Every single live comment URL is logged in your shared Google Sheet as it goes live.
             </p>
             <ul class="divide-y divide-white/[0.07] border-t border-white/[0.07]">
@@ -1988,10 +2043,10 @@ RedGrowth
               <span class="text-white/25" aria-hidden="true">·</span>
               <span class="text-slate-400">Days 25–30</span>
             </div>
-            <h3 class="text-[22px] sm:text-[26px] lg:text-[28px] font-bold text-white tracking-tight leading-[1.2] mb-3 text-balance">
+            <h3 class="text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-white tracking-tight leading-[1.2] mb-3 text-balance">
               AI Search Re-Check &amp; Attribution Review
             </h3>
-            <p class="text-slate-300/95 text-[14.5px] sm:text-[15.5px] leading-[1.65] mb-6 max-w-[60ch]">
+            <p class="text-slate-300/95 text-[15px] sm:text-[16px] leading-[1.62] mb-6 max-w-[60ch]">
               At the end of the month, we re-test your 15&ndash;20 benchmark prompts across Google Organic Search, Google AI Overviews, and ChatGPT Search, review referral traffic and self-reported attribution, and outline next month&rsquo;s priorities.
             </p>
             <ul class="divide-y divide-white/[0.07] border-t border-white/[0.07]">
@@ -2119,10 +2174,10 @@ RedGrowth
       <span class="hidden sm:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
       <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Independent Category Teardowns</span>
     </div>
-    <h2 class="text-[30px] sm:text-[40px] md:text-[46px] font-bold text-white tracking-[-0.02em] leading-[1.12] mb-4 text-balance">
+    <h2 class="text-[28px] sm:text-[38px] lg:text-[48px] font-bold text-white tracking-[-0.02em] leading-[1.16] mb-4 text-balance">
       Live Market Breakdowns: <span class="font-serif italic font-normal text-coral pr-0.5">How Reddit Drives <span class="whitespace-nowrap">AI Citations.</span></span>
     </h2>
-    <p class="text-[15.5px] sm:text-[17px] text-slate-300/95 max-w-2xl leading-[1.65] text-balance">
+    <p class="text-[16px] sm:text-[18px] text-slate-300/95 max-w-2xl leading-[1.6] text-balance">
       Two unedited live market teardowns—one from ChatGPT Search, one from Google AI Overviews and #1 Organic Search—traced directly back to the exact Reddit threads each engine cited and why those threads won.
     </p>
   </div>
@@ -2142,7 +2197,7 @@ RedGrowth
             <span class="text-white/25" aria-hidden="true">&middot;</span>
             <span class="text-slate-400">B2B Cold Email SaaS</span>
           </div>
-          <h3 class="text-[21px] sm:text-[25px] lg:text-[27px] font-bold text-white tracking-[-0.015em] leading-[1.2]">
+          <h3 class="text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-white tracking-[-0.015em] leading-[1.2]">
             Why Sentiment Quality &amp; Account History Beat Raw Volume
           </h3>
         </div>
@@ -2229,7 +2284,7 @@ RedGrowth
               <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.11em] text-blue-300">Exact Buyer Prompt Tested</span>
               <span class="font-mono text-[10.5px] text-slate-400">ChatGPT Search</span>
             </div>
-            <p class="text-[14px] sm:text-[14.5px] text-white font-medium leading-[1.55] border-l-2 border-blue-400/60 pl-3.5">
+            <p class="text-[15px] sm:text-[16px] text-white font-medium leading-[1.55] border-l-2 border-blue-400/60 pl-3.5">
               &ldquo;Smartlead vs Instantly vs Bison for B2B cold email in 2026 &mdash; what do real agency owners on Reddit actually recommend?&rdquo;
             </p>
           </div>
@@ -2239,19 +2294,19 @@ RedGrowth
             <div class="pb-4">
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="font-mono text-[11px] font-semibold text-blue-300 tabular-nums">01</span>
-                <h4 class="text-[14.5px] sm:text-[15px] font-bold text-white tracking-tight">Subreddit Authority</h4>
+                <h4 class="text-[16px] sm:text-[18px] font-bold text-white tracking-tight">Subreddit Authority</h4>
               </div>
-              <p class="text-[13.5px] text-slate-300/95 leading-[1.62]">
-                <code class="font-mono text-[12px] text-blue-200 bg-blue-500/10 border border-blue-400/20 px-1.5 py-0.5 rounded">r/SaaSMarketing</code> strictly enforces &ldquo;No Direct Sales / Self-Promotion&rdquo; and &ldquo;No AI Slop&rdquo; rules (moderators actively removed promotional replies in this exact thread). Even smaller specialist subs like <code class="font-mono text-[12px] text-blue-200 bg-blue-500/10 border border-blue-400/20 px-1.5 py-0.5 rounded">r/leadgeninsiders</code> get cited when posts contain concrete operator math.
+              <p class="text-[14px] sm:text-[15px] text-slate-300/95 leading-[1.6]">
+                <code class="font-mono text-[12.5px] text-blue-200 bg-blue-500/10 border border-blue-400/20 px-1.5 py-0.5 rounded">r/SaaSMarketing</code> strictly enforces &ldquo;No Direct Sales / Self-Promotion&rdquo; and &ldquo;No AI Slop&rdquo; rules (moderators actively removed promotional replies in this exact thread). Even smaller specialist subs like <code class="font-mono text-[12.5px] text-blue-200 bg-blue-500/10 border border-blue-400/20 px-1.5 py-0.5 rounded">r/leadgeninsiders</code> get cited when posts contain concrete operator math.
               </p>
             </div>
 
             <div class="py-4">
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="font-mono text-[11px] font-semibold text-blue-300 tabular-nums">02</span>
-                <h4 class="text-[14.5px] sm:text-[15px] font-bold text-white tracking-tight">Thread Structure</h4>
+                <h4 class="text-[16px] sm:text-[18px] font-bold text-white tracking-tight">Thread Structure</h4>
               </div>
-              <p class="text-[13.5px] text-slate-300/95 leading-[1.62]">
+              <p class="text-[14px] sm:text-[15px] text-slate-300/95 leading-[1.6]">
                 High-intent comparison framing (&ldquo;instantly vs smartlead vs lemlist &ndash; settle this for me&rdquo;) paired with structured contact-based pricing breakdowns gives AI models direct, extractable pros and cons.
               </p>
             </div>
@@ -2259,9 +2314,9 @@ RedGrowth
             <div class="pt-4">
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="font-mono text-[11px] font-semibold text-blue-300 tabular-nums">03</span>
-                <h4 class="text-[14.5px] sm:text-[15px] font-bold text-white tracking-tight">Comment Phrasing &amp; Account Trust</h4>
+                <h4 class="text-[16px] sm:text-[18px] font-bold text-white tracking-tight">Comment Phrasing &amp; Account Trust</h4>
               </div>
-              <p class="text-[13.5px] text-slate-300/95 leading-[1.62]">
+              <p class="text-[14px] sm:text-[15px] text-slate-300/95 leading-[1.6]">
                 ChatGPT explicitly excluded Email Bison from its ranking due to <span class="text-white font-medium">&ldquo;suspiciously low-activity recommending accounts,&rdquo;</span> while quoting unlinked, plainspoken replies from active operators verbatim. Sentiment quality beat raw volume&mdash;Smartlead won #1 over Instantly with fewer complaints (<span class="text-emerald-300 font-mono font-semibold tabular-nums">16 vs. 44</span>).
               </p>
             </div>
@@ -2284,7 +2339,7 @@ RedGrowth
             <span class="text-white/25" aria-hidden="true">&middot;</span>
             <span class="text-slate-400">B2B CRM SaaS</span>
           </div>
-          <h3 class="text-[21px] sm:text-[25px] lg:text-[27px] font-bold text-white tracking-[-0.015em] leading-[1.2]">
+          <h3 class="text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-white tracking-[-0.015em] leading-[1.2]">
             Unprompted Google Query: How Competitors Surface Inside a Brand Search
           </h3>
         </div>
@@ -2350,7 +2405,7 @@ RedGrowth
               <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.11em] text-coral-light">Unprompted Google Query</span>
               <span class="font-mono text-[10.5px] text-slate-400">No &ldquo;Reddit&rdquo; Typed</span>
             </div>
-            <p class="text-[14px] sm:text-[14.5px] text-white font-medium leading-[1.55] border-l-2 border-coral/60 pl-3.5">
+            <p class="text-[15px] sm:text-[16px] text-white font-medium leading-[1.55] border-l-2 border-coral/60 pl-3.5">
               &ldquo;is HubSpot worth it for an early stage B2B startup&rdquo;
             </p>
           </div>
@@ -2360,19 +2415,19 @@ RedGrowth
             <div class="pb-4">
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="font-mono text-[11px] font-semibold text-coral-light tabular-nums">01</span>
-                <h4 class="text-[14.5px] sm:text-[15px] font-bold text-white tracking-tight">Subreddit Authority</h4>
+                <h4 class="text-[16px] sm:text-[18px] font-bold text-white tracking-tight">Subreddit Authority</h4>
               </div>
-              <p class="text-[13.5px] text-slate-300/95 leading-[1.62]">
-                Even without typing &ldquo;Reddit&rdquo; in Google, a 2-year-old thread in <code class="font-mono text-[12px] text-orange-200 bg-orange-500/10 border border-orange-400/20 px-1.5 py-0.5 rounded">r/hubspot</code> (a strictly moderated sub with a verified HubSpot mod) captured both the <span class="text-white font-medium">#1 AI Overview source slot</span> and <span class="text-white font-medium">#1 organic Google ranking</span>&mdash;proving evergreen compounding visibility.
+              <p class="text-[14px] sm:text-[15px] text-slate-300/95 leading-[1.6]">
+                Even without typing &ldquo;Reddit&rdquo; in Google, a 2-year-old thread in <code class="font-mono text-[12.5px] text-orange-200 bg-orange-500/10 border border-orange-400/20 px-1.5 py-0.5 rounded">r/hubspot</code> (a strictly moderated sub with a verified HubSpot mod) captured both the <span class="text-white font-medium">#1 AI Overview source slot</span> and <span class="text-white font-medium">#1 organic Google ranking</span>&mdash;proving evergreen compounding visibility.
               </p>
             </div>
 
             <div class="py-4">
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="font-mono text-[11px] font-semibold text-coral-light tabular-nums">02</span>
-                <h4 class="text-[14.5px] sm:text-[15px] font-bold text-white tracking-tight">Thread Structure</h4>
+                <h4 class="text-[16px] sm:text-[18px] font-bold text-white tracking-tight">Thread Structure</h4>
               </div>
-              <p class="text-[13.5px] text-slate-300/95 leading-[1.62]">
+              <p class="text-[14px] sm:text-[15px] text-slate-300/95 leading-[1.6]">
                 Real founder buying-stage friction (&ldquo;or are we overpaying?&rdquo;) matches exact bottom-of-funnel commercial queries that Google AI Overviews prioritize over generic software listicles.
               </p>
             </div>
@@ -2380,9 +2435,9 @@ RedGrowth
             <div class="pt-4">
               <div class="flex items-center gap-2 mb-1.5">
                 <span class="font-mono text-[11px] font-semibold text-coral-light tabular-nums">03</span>
-                <h4 class="text-[14.5px] sm:text-[15px] font-bold text-white tracking-tight">Comment Phrasing (Competitor Visibility)</h4>
+                <h4 class="text-[16px] sm:text-[18px] font-bold text-white tracking-tight">Comment Phrasing (Competitor Visibility)</h4>
               </div>
-              <p class="text-[13.5px] text-slate-300/95 leading-[1.62]">
+              <p class="text-[14px] sm:text-[15px] text-slate-300/95 leading-[1.6]">
                 Google AI Overview explicitly recommended lighter alternatives <span class="text-white font-medium">&ldquo;Pipedrive or Attio&rdquo;</span> inside a HubSpot query&mdash;lifted straight from a balanced, unlinked practitioner reply breaking down real post-discount pricing (<span class="text-emerald-300 font-mono font-semibold tabular-nums">$450&ndash;$1,200/mo</span> vs. <span class="text-emerald-300 font-mono font-semibold tabular-nums">$14&ndash;$34/seat</span>).
               </p>
             </div>
@@ -2394,10 +2449,10 @@ RedGrowth
 
   <!-- Independent Teardown Transparency Strip -->
   <div class="mt-8 rounded-2xl bg-[#0C1322]/85 border border-white/[0.08] px-5 py-4 sm:px-6 sm:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-    <p class="text-[12.5px] sm:text-[13px] text-slate-400 leading-[1.6] max-w-3xl">
+    <p class="text-[14px] text-slate-400 leading-[1.6] max-w-3xl">
       <strong class="text-slate-200 font-semibold">Independent Category Teardowns:</strong> These live market breakdowns illustrate how Google AI Overviews, Google Organic Search, and ChatGPT Search select and cite Reddit threads today. Smartlead, Instantly, Email Bison, HubSpot, Pipedrive, and Attio are not RedGrowth clients.
     </p>
-    <a href="#audit" class="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-coral-light hover:text-white transition-colors whitespace-nowrap shrink-0">
+    <a href="#audit" class="inline-flex items-center gap-1.5 text-sm font-semibold text-coral-light hover:text-white transition-colors whitespace-nowrap shrink-0">
       <span>Audit Your Category</span>
       <span aria-hidden="true">&rarr;</span>
     </a>
@@ -2414,11 +2469,11 @@ RedGrowth
           <span class="text-white/25" aria-hidden="true">&middot;</span>
           <span class="text-[11.5px] font-medium text-slate-400">Zero Black-Box Reporting</span>
         </div>
-        <h3 class="text-[22px] sm:text-[28px] font-bold text-white tracking-[-0.015em] leading-[1.2]">
+        <h3 class="text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-white tracking-[-0.015em] leading-[1.2]">
           Sample Client Deliverables
         </h3>
       </div>
-      <p class="text-[13.5px] sm:text-sm text-slate-300/90 max-w-md leading-[1.6]">
+      <p class="text-[14px] sm:text-[15px] text-slate-300/90 max-w-md leading-[1.6]">
         Every engagement runs inside shared, transparent sheets—so you or your agency clients can verify every subreddit rule check and live Reddit URL in real time.
       </p>
     </div>
@@ -2435,8 +2490,8 @@ RedGrowth
             </span>
             <span class="px-2.5 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.12] font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-slate-300">Example Deliverable</span>
           </div>
-          <h4 class="text-[18px] sm:text-[19px] font-bold text-white tracking-[-0.01em] mb-1.5">Live Shared Google Sheet Permalink Tracker</h4>
-          <p class="text-[13px] text-slate-300/90 leading-[1.55] mb-4">
+          <h4 class="text-[18px] sm:text-[20px] font-bold text-white tracking-[-0.01em] mb-1.5">Live Shared Google Sheet Permalink Tracker</h4>
+          <p class="text-[14px] sm:text-[15px] text-slate-300/90 leading-[1.58] mb-4">
             Every human-written reply is logged with its live permalink, value-to-mention mix, moderation status, and engagement—white-label ready for SEO agencies.
           </p>
 
@@ -2512,8 +2567,8 @@ RedGrowth
             </span>
             <span class="px-2.5 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.12] font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-slate-300">Example Deliverable</span>
           </div>
-          <h4 class="text-[18px] sm:text-[19px] font-bold text-white tracking-[-0.01em] mb-1.5">Subreddit Rule &amp; Opportunity Audit Matrix</h4>
-          <p class="text-[13px] text-slate-300/90 leading-[1.55] mb-4">
+          <h4 class="text-[18px] sm:text-[20px] font-bold text-white tracking-[-0.01em] mb-1.5">Subreddit Rule &amp; Opportunity Audit Matrix</h4>
+          <p class="text-[14px] sm:text-[15px] text-slate-300/90 leading-[1.58] mb-4">
             Before a single comment is written, we map your buyer communities, document moderator rules, and flag where links are banned vs. permitted.
           </p>
 
@@ -2590,10 +2645,10 @@ RedGrowth
     <span class="hidden min-[420px]:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
     <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap tabular-nums leading-none">No Long-Term Contracts</span>
   </div>
-  <h2 class="text-[30px] sm:text-[40px] md:text-[46px] font-bold text-white tracking-[-0.02em] leading-[1.12] mb-3.5 text-balance">
+  <h2 class="text-[28px] sm:text-[38px] lg:text-[48px] font-bold text-white tracking-[-0.02em] leading-[1.16] mb-3.5 text-balance">
     Simple, Transparent Pricing. <span class="font-serif italic font-normal text-coral pr-0.5">No Long-Term <span class="whitespace-nowrap">Lock-In.</span></span>
   </h2>
-  <p class="text-[15.5px] sm:text-[17px] text-slate-300/95 max-w-2xl leading-[1.65] text-balance">
+  <p class="text-[16px] sm:text-[18px] text-slate-300/95 max-w-2xl leading-[1.6] text-balance">
     Start with a low-risk 30-day pilot sprint, move to a rolling monthly retainer, or plug us in as your white-label fulfillment partner. Every link and reply is logged live in a shared Google Sheet.
   </p>
 </div>
@@ -2608,13 +2663,13 @@ RedGrowth
       </span>
       <span class="text-[10px] font-mono text-slate-400 uppercase tracking-[0.08em] whitespace-nowrap">One-Time</span>
     </div>
-    <h3 class="text-2xl font-bold text-white tracking-[-0.015em] mb-1.5">30-Day Pilot Sprint</h3>
-    <p class="text-[13.5px] text-slate-300/85 leading-[1.55] mb-6">Low-risk first month to map your subreddits, approve your voice, and ship initial human-written mentions.</p>
+    <h3 class="text-[20px] sm:text-[24px] font-bold text-white tracking-[-0.015em] leading-[1.22] mb-1.5">30-Day Pilot Sprint</h3>
+    <p class="text-[15px] sm:text-[16px] text-slate-300/85 leading-[1.58] mb-6">Low-risk first month to map your subreddits, approve your voice, and ship initial human-written mentions.</p>
     <div class="flex flex-wrap items-baseline gap-2 mb-6 border-b border-white/[0.08] pb-6">
       <span data-tier-price class="text-4xl sm:text-[44px] font-extrabold text-white tracking-tight tabular-nums leading-none">$750</span>
       <span data-tier-period class="text-slate-400 text-xs font-mono uppercase tracking-[0.06em]">/ one-time</span>
     </div>
-    <ul class="space-y-3.5 mb-8 text-[13.5px] sm:text-sm text-slate-200/95">
+    <ul class="space-y-3.5 mb-8 text-[14px] sm:text-[15px] text-slate-200/95">
       <li class="flex items-start gap-3">
         <svg class="w-4 h-4 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
         <span>Subreddit Rules &amp; Opportunity Audit Matrix</span>
@@ -2637,7 +2692,7 @@ RedGrowth
       </li>
     </ul>
   </div>
-  <a class="w-full py-3.5 px-6 rounded-full bg-white/[0.05] hover:bg-blue-500/15 border border-white/15 hover:border-blue-400/50 text-white font-semibold text-sm tracking-tight text-center inline-flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 btn-interactive" href="#audit" data-select-type="founder">
+  <a class="w-full py-3.5 px-6 rounded-full bg-white/[0.05] hover:bg-blue-500/15 border border-white/15 hover:border-blue-400/50 text-white font-semibold text-sm sm:text-[15px] tracking-tight text-center inline-flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 btn-interactive" href="#audit" data-select-type="founder">
     <span>Start 30-Day Pilot</span>
     <span aria-hidden="true">&rarr;</span>
   </a>
@@ -2655,13 +2710,13 @@ RedGrowth
       </span>
       <span class="text-[10px] font-mono text-blue-200/80 uppercase tracking-[0.08em] whitespace-nowrap">30-Day Rolling</span>
     </div>
-    <h3 class="text-2xl font-bold text-white tracking-[-0.015em] mb-1.5">Monthly Growth Retainer</h3>
-    <p class="text-[13.5px] text-slate-200/90 leading-[1.55] mb-6">Consistent human Reddit participation and AI search tracking for B2B SaaS &amp; AI startups.</p>
+    <h3 class="text-[20px] sm:text-[24px] font-bold text-white tracking-[-0.015em] leading-[1.22] mb-1.5">Monthly Growth Retainer</h3>
+    <p class="text-[15px] sm:text-[16px] text-slate-200/90 leading-[1.58] mb-6">Consistent human Reddit participation and AI search tracking for B2B SaaS &amp; AI startups.</p>
     <div class="flex flex-wrap items-baseline gap-2 mb-6 border-b border-blue-300/15 pb-6">
       <span data-tier-price class="text-4xl sm:text-[44px] font-extrabold text-white tracking-tight tabular-nums leading-none">$1,200</span>
       <span data-tier-period class="text-slate-300/85 text-xs font-mono uppercase tracking-[0.06em]">/ month</span>
     </div>
-    <ul class="space-y-3.5 mb-8 text-[13.5px] sm:text-sm text-slate-100">
+    <ul class="space-y-3.5 mb-8 text-[14px] sm:text-[15px] text-slate-100">
       <li class="flex items-start gap-3">
         <svg class="w-4 h-4 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
         <span class="font-semibold text-white">Rolling Month-to-Month (Cancel Anytime)</span>
@@ -2684,7 +2739,7 @@ RedGrowth
       </li>
     </ul>
   </div>
-  <a data-booking-link class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-400 hover:to-indigo-500 text-white font-bold text-sm tracking-tight text-center inline-flex items-center justify-center gap-2 border border-blue-300/35 shadow-[0_8px_24px_-4px_rgba(59,130,246,0.5),inset_0_1px_0_rgba(255,255,255,0.28)] btn-interactive hover:-translate-y-0.5" href="https://calendly.com/dmericcoleman/30min" rel="noopener" target="_blank">
+  <a data-booking-link class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-400 hover:to-indigo-500 text-white font-bold text-sm sm:text-[15px] tracking-tight text-center inline-flex items-center justify-center gap-2 border border-blue-300/35 shadow-[0_8px_24px_-4px_rgba(59,130,246,0.5),inset_0_1px_0_rgba(255,255,255,0.28)] btn-interactive hover:-translate-y-0.5" href="https://calendly.com/dmericcoleman/30min" rel="noopener" target="_blank">
     <span>Book Strategy Call</span>
     <span aria-hidden="true">&rarr;</span>
   </a>
@@ -2699,13 +2754,13 @@ RedGrowth
       </span>
       <span class="text-[10px] font-mono text-slate-400 uppercase tracking-[0.08em] whitespace-nowrap">White-Label</span>
     </div>
-    <h3 class="text-2xl font-bold text-white tracking-[-0.015em] mb-1.5">White-Label Agency Partner</h3>
-    <p class="text-[13.5px] text-slate-300/85 leading-[1.55] mb-6">Silent, client-safe Reddit &amp; AI Search fulfillment for SEO and growth agencies managing 3+ client accounts.</p>
+    <h3 class="text-[20px] sm:text-[24px] font-bold text-white tracking-[-0.015em] leading-[1.22] mb-1.5">White-Label Agency Partner</h3>
+    <p class="text-[15px] sm:text-[16px] text-slate-300/85 leading-[1.58] mb-6">Silent, client-safe Reddit &amp; AI Search fulfillment for SEO and growth agencies managing 3+ client accounts.</p>
     <div class="flex flex-wrap items-baseline gap-2 mb-6 border-b border-white/[0.08] pb-6">
       <span data-tier-price class="text-4xl sm:text-[44px] font-extrabold text-white tracking-tight tabular-nums leading-none">From $450</span>
       <span data-tier-period class="text-slate-400 text-xs font-mono uppercase tracking-[0.06em]">/ mo per client</span>
     </div>
-    <ul class="space-y-3.5 mb-8 text-[13.5px] sm:text-sm text-slate-200/95">
+    <ul class="space-y-3.5 mb-8 text-[14px] sm:text-[15px] text-slate-200/95">
       <li class="flex items-start gap-3">
         <svg class="w-4 h-4 text-coral shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
         <span class="font-semibold text-white">100% White-Labeled Google Sheets &amp; Reports</span>
@@ -2728,7 +2783,7 @@ RedGrowth
       </li>
     </ul>
   </div>
-  <a class="w-full py-3.5 px-6 rounded-full bg-coral/[0.1] hover:bg-coral/20 border border-coral/35 hover:border-coral/70 text-coral-light hover:text-white font-semibold text-sm tracking-tight text-center inline-flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 btn-interactive" href="#audit" data-select-type="agency">
+  <a class="w-full py-3.5 px-6 rounded-full bg-coral/[0.1] hover:bg-coral/20 border border-coral/35 hover:border-coral/70 text-coral-light hover:text-white font-semibold text-sm sm:text-[15px] tracking-tight text-center inline-flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 btn-interactive" href="#audit" data-select-type="agency">
     <span>Inquire for Agency Rates</span>
     <span aria-hidden="true">&rarr;</span>
   </a>
@@ -2736,10 +2791,10 @@ RedGrowth
 </div>
 <!-- Agency White-Label Callout -->
 <div class="mt-12 text-center">
-<p class="relative overflow-hidden max-w-4xl mx-auto px-5 py-4 sm:px-8 sm:py-5 rounded-2xl bg-[#0C1322]/90 bg-gradient-to-b from-[#131F36]/90 to-[#0A101E]/95 border border-white/[0.09] shadow-[0_14px_34px_-14px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.06)] text-center text-[13.5px] sm:text-[14.5px] leading-[1.6] text-slate-300/90">
+<p class="relative overflow-hidden max-w-4xl mx-auto px-5 py-4 sm:px-8 sm:py-5 rounded-2xl bg-[#0C1322]/90 bg-gradient-to-b from-[#131F36]/90 to-[#0A101E]/95 border border-white/[0.09] shadow-[0_14px_34px_-14px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.06)] text-center text-[14px] sm:text-[15px] leading-[1.6] text-slate-300/90">
   <span class="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" aria-hidden="true"></span>
   <span class="block text-balance font-semibold text-white">SEO &amp; Growth Agencies: Need Multi-Client White-Label Fulfillment?</span>
-  <span class="mt-3 sm:mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-2.5 text-[11.5px] sm:text-[13.5px]">
+  <span class="mt-3 sm:mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-2.5 text-[12.5px] sm:text-[14px]">
     <a href="#agency-partner" class="group w-full sm:w-auto inline-flex items-center justify-center gap-1 px-2.5 py-2.5 sm:p-0 min-h-[42px] sm:min-h-0 rounded-xl sm:rounded-none bg-white/[0.05] hover:bg-white/[0.09] sm:bg-transparent sm:hover:bg-transparent border border-white/[0.11] hover:border-white/25 sm:border-0 text-white font-semibold no-underline sm:underline decoration-white/30 underline-offset-4 hover:text-blue-300 hover:decoration-blue-400 transition-all leading-snug text-center whitespace-nowrap">
       <span>See white-label partner details below</span>
       <span class="text-slate-300 sm:text-slate-400 group-hover:text-blue-300 shrink-0 transition-colors" aria-hidden="true">&darr;</span>
@@ -2769,10 +2824,10 @@ RedGrowth
       <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
       <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Break-Even &amp; PPC Comparison</span>
     </div>
-    <h3 class="text-[26px] sm:text-[34px] lg:text-[38px] font-bold text-white tracking-[-0.02em] leading-[1.15] mb-3">
+    <h3 class="text-[24px] sm:text-[32px] lg:text-[36px] font-bold text-white tracking-[-0.02em] leading-[1.18] mb-3">
       Check Your <span class="font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">Break-Even</span> &amp; <span class="whitespace-nowrap">PPC Math.</span>
     </h3>
-    <p class="text-[14.5px] sm:text-base text-slate-300/90 leading-[1.6] max-w-xl mx-auto text-balance">
+    <p class="text-[15px] sm:text-[16px] text-slate-300/90 leading-[1.6] max-w-xl mx-auto text-balance">
       Compare our $1,200/mo growth retainer against what the same budget buys in B2B paid search clicks—and how few deals it takes to break even.
     </p>
   </div>
@@ -2908,10 +2963,10 @@ RedGrowth
       <span class="hidden sm:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
       <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Manual Execution vs. Alternatives</span>
     </div>
-    <h3 class="text-[26px] sm:text-[34px] lg:text-[38px] font-bold text-white tracking-[-0.02em] leading-[1.15] mb-3.5 text-balance max-w-4xl mx-auto">
+    <h3 class="text-[24px] sm:text-[32px] lg:text-[36px] font-bold text-white tracking-[-0.02em] leading-[1.18] mb-3.5 text-balance max-w-4xl mx-auto">
       How RedGrowth Compares to <span class="font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">Alternatives.</span>
     </h3>
-    <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+    <p class="text-slate-300 text-[15px] sm:text-[16px] leading-[1.6] max-w-2xl mx-auto">
       Why B2B SaaS founders and SEO agencies choose manual, transparent Reddit execution over generic blog retainers, risky spam bots, or full-time headcount.
     </p>
   </div>
@@ -3466,8 +3521,8 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 <section class="perf-section py-24 bg-[#0B1120] border-t border-white/10 scroll-mt-24" id="fit">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 <div>
-<h2 class="text-[28px] sm:text-[34px] lg:text-[38px] font-bold text-white tracking-[-0.02em] leading-[1.15] mb-4 sm:mb-5 text-balance">The <span class="font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">&ldquo;Anti-Agency&rdquo;</span> <span class="lg:block">Standard.</span></h2>
-<p class="text-slate-300 mb-10 leading-relaxed text-base sm:text-lg">We skip bloated retainers, opaque monthly PDFs, automated posting bots, and AI-generated comment spam. You get manual human execution, pre-approved angles, and every live Reddit URL logged in a shared Google Sheet.</p>
+<h2 class="text-[28px] sm:text-[36px] lg:text-[40px] font-bold text-white tracking-[-0.02em] leading-[1.18] mb-4 sm:mb-5 text-balance">The <span class="font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">&ldquo;Anti-Agency&rdquo;</span> <span class="lg:block">Standard.</span></h2>
+<p class="text-slate-300 mb-10 leading-relaxed text-[16px] sm:text-[18px]">We skip bloated retainers, opaque monthly PDFs, automated posting bots, and AI-generated comment spam. You get manual human execution, pre-approved angles, and every live Reddit URL logged in a shared Google Sheet.</p>
 <div class="relative overflow-hidden bg-[#0C1322]/90 bg-gradient-to-b from-[#131F36]/90 to-[#0A101E]/95 p-6 sm:p-8 rounded-3xl border border-white/[0.09] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.06)]">
 <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/50 to-transparent" aria-hidden="true"></span>
 <div class="flex items-center justify-between gap-2 pb-5 mb-6 border-b border-white/[0.08]">
@@ -3475,11 +3530,11 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     <div class="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center justify-center shrink-0">
       <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
     </div>
-    <h3 class="text-lg sm:text-[19px] font-bold text-white tracking-[-0.01em] leading-snug">Who We Are NOT A Fit For</h3>
+    <h3 class="text-[20px] sm:text-[24px] font-bold text-white tracking-[-0.01em] leading-[1.22]">Who We Are NOT A Fit For</h3>
   </div>
   <span class="hidden sm:inline-block text-[10.5px] font-mono uppercase tracking-[0.1em] text-rose-300/80 whitespace-nowrap shrink-0">Disqualifiers</span>
 </div>
-<ul class="space-y-4 text-[13.5px] sm:text-sm text-slate-300 leading-snug">
+<ul class="space-y-4 text-[14px] sm:text-[15px] text-slate-300 leading-snug">
 <li class="flex items-start gap-3">
   <span class="w-5 h-5 rounded-full bg-rose-500/10 border border-rose-400/25 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
     <svg class="w-3 h-3 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -3508,8 +3563,8 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 </div>
 </div>
 <div>
-<h2 class="text-[28px] sm:text-[34px] lg:text-[38px] font-bold text-white tracking-[-0.02em] leading-[1.15] mb-4 sm:mb-5 text-balance">Earn the Next Month, <span class="lg:block font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">Every Month.</span></h2>
-<p class="text-slate-300 mb-10 leading-relaxed text-base sm:text-lg">Locking clients into rigid 12-month retainers is a red flag. Start with a one-time 30-day pilot or a rolling month-to-month plan—and if you run an SEO agency, plug us in quietly behind your client roster.</p>
+<h2 class="text-[28px] sm:text-[36px] lg:text-[40px] font-bold text-white tracking-[-0.02em] leading-[1.18] mb-4 sm:mb-5 text-balance">Earn the Next Month, <span class="lg:block font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">Every Month.</span></h2>
+<p class="text-slate-300 mb-10 leading-relaxed text-[16px] sm:text-[18px]">Locking clients into rigid 12-month retainers is a red flag. Start with a one-time 30-day pilot or a rolling month-to-month plan—and if you run an SEO agency, plug us in quietly behind your client roster.</p>
 <div id="agency-partner" class="scroll-mt-24 relative overflow-hidden bg-[#0C1322]/95 bg-gradient-to-b from-[#131F36]/95 to-[#0A101E]/98 text-white p-6 sm:p-8 lg:p-9 rounded-3xl border border-blue-400/25 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
 <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/60 to-transparent" aria-hidden="true"></span>
 <div class="absolute -top-24 -right-24 w-64 h-64 glow-mesh-blue-soft pointer-events-none" aria-hidden="true"></div>
@@ -3518,8 +3573,8 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     <span class="text-[10.5px] font-mono font-semibold uppercase tracking-[0.12em] text-blue-400">White-Label Agency Partner</span>
     <span class="text-[10px] font-mono uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-full bg-blue-500/12 border border-blue-400/30 text-blue-300 font-semibold whitespace-nowrap">NDA &amp; Non-Compete</span>
   </div>
-  <h3 class="text-[22px] sm:text-2xl font-bold text-white tracking-[-0.015em] mb-1.5">SEO &amp; Growth Agencies: Need Multi-Client White-Label Fulfillment?</h3>
-  <p class="text-[13.5px] sm:text-sm text-slate-300/90 leading-relaxed mb-6 border-b border-white/[0.08] pb-5">Add safe, human-written Reddit &amp; AI Search visibility to your SEO retainers without hiring in-house community managers or risking client domains.</p>
+  <h3 class="text-[20px] sm:text-[24px] font-bold text-white tracking-[-0.015em] leading-[1.22] mb-1.5">SEO &amp; Growth Agencies: Need Multi-Client White-Label Fulfillment?</h3>
+  <p class="text-[15px] sm:text-[16px] text-slate-300/90 leading-[1.6] mb-6 border-b border-white/[0.08] pb-5">Add safe, human-written Reddit &amp; AI Search visibility to your SEO retainers without hiring in-house community managers or risking client domains.</p>
   <div class="mb-6">
     <div class="flex items-baseline gap-2">
       <span class="text-[36px] sm:text-[42px] font-extrabold text-white tracking-[-0.025em] leading-none tabular-nums">From $450</span>
@@ -3527,7 +3582,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     </div>
     <p class="mt-2 text-xs font-mono text-blue-300/85 tabular-nums">Volume tiers for 3+ client accounts &middot; Rolling month-to-month</p>
   </div>
-  <ul class="space-y-3.5 mb-8 text-[13.5px] sm:text-sm text-slate-300 leading-snug">
+  <ul class="space-y-3.5 mb-8 text-[14px] sm:text-[15px] text-slate-300 leading-snug">
     <li class="flex items-start gap-3">
       <span class="w-5 h-5 rounded-full bg-blue-500/12 border border-blue-400/25 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
         <svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -3575,10 +3630,10 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
             <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Methodology &amp; Brand Safety FAQ</span>
         </div>
-        <h2 class="text-[28px] sm:text-[36px] lg:text-[42px] font-bold text-white tracking-[-0.02em] leading-[1.15] text-balance mb-3.5">
+        <h2 class="text-[28px] sm:text-[38px] lg:text-[48px] font-bold text-white tracking-[-0.02em] leading-[1.16] text-balance mb-3.5">
             Frequently Asked <span class="font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">Questions.</span>
         </h2>
-        <p class="text-slate-300 text-base max-w-xl mx-auto mb-8">Everything you need to know about our Answer Engine Optimization methodology, Reddit brand safety, and editorial governance.</p>
+        <p class="text-slate-300 text-[16px] sm:text-[18px] leading-[1.6] max-w-xl mx-auto mb-8">Everything you need to know about our Answer Engine Optimization methodology, Reddit brand safety, and editorial governance.</p>
         
         <!-- Category Filter Tabs -->
         <div class="grid grid-cols-2 sm:inline-flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-[#0C1322]/95 bg-gradient-to-b from-[#111B30]/95 to-[#080D1A]/98 border border-white/[0.1] shadow-[0_14px_34px_-12px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.06)] w-full sm:w-auto max-w-md sm:max-w-none mx-auto" role="tablist" aria-label="FAQ Categories">
@@ -3595,13 +3650,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             <summary class="flex items-center justify-between gap-3.5 sm:gap-4 cursor-pointer list-none p-4 sm:p-6 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-2xl touch-manipulation">
                 <span class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
                     <span class="mt-0.5 sm:mt-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] group-open:bg-coral/15 group-open:border-coral/35 font-mono text-[11px] sm:text-xs font-semibold text-coral flex items-center justify-center shrink-0 tabular-nums transition-colors" aria-hidden="true">01</span>
-                    <span class="font-semibold text-[15px] sm:text-[17px] leading-[1.4] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">Can you guarantee posts won&rsquo;t be removed or go viral?</span>
+                    <span class="font-semibold text-[18px] sm:text-[20px] lg:text-[22px] leading-[1.35] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">Can you guarantee posts won&rsquo;t be removed or go viral?</span>
                 </span>
                 <span class="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.09] group-hover:border-coral/30 group-open:bg-coral/15 group-open:border-coral/35 flex items-center justify-center shrink-0 transition-all duration-300" aria-hidden="true">
                     <svg class="w-4 h-4 text-slate-400 group-hover:text-coral group-open:text-coral group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[14px] sm:text-[15px] leading-[1.68] border-t border-white/[0.07]">
+            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[15px] sm:text-[16px] leading-[1.68] border-t border-white/[0.07]">
                 No honest operator can guarantee viral posts or override volunteer subreddit moderators. Instead, we minimize removal risk through disciplined execution: 100% manual human-written replies, a 90/10 value-to-mention ratio, 80% unlinked mentions, and checking every subreddit&rsquo;s published rules before posting. If a comment is ever filtered or removed, we log it transparently in your shared Google Sheet and replace the effort.
             </div>
         </details>
@@ -3611,13 +3666,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             <summary class="flex items-center justify-between gap-3.5 sm:gap-4 cursor-pointer list-none p-4 sm:p-6 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-2xl touch-manipulation">
                 <span class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
                     <span class="mt-0.5 sm:mt-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] group-open:bg-coral/15 group-open:border-coral/35 font-mono text-[11px] sm:text-xs font-semibold text-coral flex items-center justify-center shrink-0 tabular-nums transition-colors" aria-hidden="true">02</span>
-                    <span class="font-semibold text-[15px] sm:text-[17px] leading-[1.4] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">How do Google Organic Search, Google AI Overviews, and ChatGPT Search pick up Reddit mentions?</span>
+                    <span class="font-semibold text-[18px] sm:text-[20px] lg:text-[22px] leading-[1.35] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">How do Google Organic Search, Google AI Overviews, and ChatGPT Search pick up Reddit mentions?</span>
                 </span>
                 <span class="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.09] group-hover:border-coral/30 group-open:bg-coral/15 group-open:border-coral/35 flex items-center justify-center shrink-0 transition-all duration-300" aria-hidden="true">
                     <svg class="w-4 h-4 text-slate-400 group-hover:text-coral group-open:text-coral group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[14px] sm:text-[15px] leading-[1.68] border-t border-white/[0.07]">
+            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[15px] sm:text-[16px] leading-[1.68] border-t border-white/[0.07]">
                 Both Google ($60M/year) and OpenAI ($70M/year) license Reddit data directly. When a buyer searches a comparison query on Google or asks ChatGPT Search for software recommendations, both engines surface authentic peer discussions alongside vendor sites—which is why plainspoken, helpful Reddit threads frequently rank on Page 1 and get quoted inside Google AI Overviews and ChatGPT answers.
             </div>
         </details>
@@ -3627,13 +3682,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             <summary class="flex items-center justify-between gap-3.5 sm:gap-4 cursor-pointer list-none p-4 sm:p-6 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-2xl touch-manipulation">
                 <span class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
                     <span class="mt-0.5 sm:mt-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] group-open:bg-coral/15 group-open:border-coral/35 font-mono text-[11px] sm:text-xs font-semibold text-coral flex items-center justify-center shrink-0 tabular-nums transition-colors" aria-hidden="true">03</span>
-                    <span class="font-semibold text-[15px] sm:text-[17px] leading-[1.4] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">Do we approve messaging first, and how do we see live work?</span>
+                    <span class="font-semibold text-[18px] sm:text-[20px] lg:text-[22px] leading-[1.35] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">Do we approve messaging first, and how do we see live work?</span>
                 </span>
                 <span class="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.09] group-hover:border-coral/30 group-open:bg-coral/15 group-open:border-coral/35 flex items-center justify-center shrink-0 transition-all duration-300" aria-hidden="true">
                     <svg class="w-4 h-4 text-slate-400 group-hover:text-coral group-open:text-coral group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[14px] sm:text-[15px] leading-[1.68] border-t border-white/[0.07]">
+            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[15px] sm:text-[16px] leading-[1.68] border-t border-white/[0.07]">
                 Yes. Before anything goes live, you review and approve our Brand Voice &amp; Angle Deck, target subreddits, and &ldquo;no-go&rdquo; claims. Once execution starts, every single reply is logged in a live shared Google Sheet with the exact Reddit permalink, subreddit, angle type, live/indexed status, and upvote/reply counts—zero black-box reporting.
             </div>
         </details>
@@ -3643,13 +3698,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             <summary class="flex items-center justify-between gap-3.5 sm:gap-4 cursor-pointer list-none p-4 sm:p-6 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-2xl touch-manipulation">
                 <span class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
                     <span class="mt-0.5 sm:mt-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] group-open:bg-coral/15 group-open:border-coral/35 font-mono text-[11px] sm:text-xs font-semibold text-coral flex items-center justify-center shrink-0 tabular-nums transition-colors" aria-hidden="true">04</span>
-                    <span class="font-semibold text-[15px] sm:text-[17px] leading-[1.4] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">Do you offer white-label fulfillment for SEO and growth agencies?</span>
+                    <span class="font-semibold text-[18px] sm:text-[20px] lg:text-[22px] leading-[1.35] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">Do you offer white-label fulfillment for SEO and growth agencies?</span>
                 </span>
                 <span class="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.09] group-hover:border-coral/30 group-open:bg-coral/15 group-open:border-coral/35 flex items-center justify-center shrink-0 transition-all duration-300" aria-hidden="true">
                     <svg class="w-4 h-4 text-slate-400 group-hover:text-coral group-open:text-coral group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[14px] sm:text-[15px] leading-[1.68] border-t border-white/[0.07]">
+            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[15px] sm:text-[16px] leading-[1.68] border-t border-white/[0.07]">
                 Yes. Our White-Label Agency Partner plan starts from $450/month per client (for agencies bringing 3+ accounts). We sign a full NDA and non-compete, deliver unbranded Google Sheet permalink trackers and monthly visibility snapshots, and operate silently behind your team via Slack or email with zero direct client contact unless you invite us onto a call.
             </div>
         </details>
@@ -3659,13 +3714,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             <summary class="flex items-center justify-between gap-3.5 sm:gap-4 cursor-pointer list-none p-4 sm:p-6 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-2xl touch-manipulation">
                 <span class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
                     <span class="mt-0.5 sm:mt-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] group-open:bg-coral/15 group-open:border-coral/35 font-mono text-[11px] sm:text-xs font-semibold text-coral flex items-center justify-center shrink-0 tabular-nums transition-colors" aria-hidden="true">05</span>
-                    <span class="font-semibold text-[15px] sm:text-[17px] leading-[1.4] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">How long does it take to see traction, and is there a contract lock-in?</span>
+                    <span class="font-semibold text-[18px] sm:text-[20px] lg:text-[22px] leading-[1.35] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">How long does it take to see traction, and is there a contract lock-in?</span>
                 </span>
                 <span class="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.09] group-hover:border-coral/30 group-open:bg-coral/15 group-open:border-coral/35 flex items-center justify-center shrink-0 transition-all duration-300" aria-hidden="true">
                     <svg class="w-4 h-4 text-slate-400 group-hover:text-coral group-open:text-coral group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[14px] sm:text-[15px] leading-[1.68] border-t border-white/[0.07]">
+            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[15px] sm:text-[16px] leading-[1.68] border-t border-white/[0.07]">
                 Direct thread engagement and referral clicks often appear within weeks 2–4, while Google Organic rankings, Google AI Overviews, and ChatGPT Search citations typically compound over 30–90 days. There is zero long-term lock-in: you can start with our one-time $750 30-Day Pilot Sprint or move straight into a rolling $1,200/month growth retainer you can pause or cancel anytime.
             </div>
         </details>
@@ -3675,13 +3730,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
             <summary class="flex items-center justify-between gap-3.5 sm:gap-4 cursor-pointer list-none p-4 sm:p-6 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-2xl touch-manipulation">
                 <span class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
                     <span class="mt-0.5 sm:mt-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] group-open:bg-coral/15 group-open:border-coral/35 font-mono text-[11px] sm:text-xs font-semibold text-coral flex items-center justify-center shrink-0 tabular-nums transition-colors" aria-hidden="true">06</span>
-                    <span class="font-semibold text-[15px] sm:text-[17px] leading-[1.4] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">How do you measure ROI when Reddit &amp; ChatGPT traffic is hard to track?</span>
+                    <span class="font-semibold text-[18px] sm:text-[20px] lg:text-[22px] leading-[1.35] tracking-[-0.01em] text-white group-hover:text-coral-light group-open:text-white transition-colors">How do you measure ROI when Reddit &amp; ChatGPT traffic is hard to track?</span>
                 </span>
                 <span class="w-8 h-8 rounded-full bg-white/[0.04] border border-white/[0.09] group-hover:border-coral/30 group-open:bg-coral/15 group-open:border-coral/35 flex items-center justify-center shrink-0 transition-all duration-300" aria-hidden="true">
                     <svg class="w-4 h-4 text-slate-400 group-hover:text-coral group-open:text-coral group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[14px] sm:text-[15px] leading-[1.68] border-t border-white/[0.07]">
+            <div class="text-slate-300/95 px-4 sm:px-6 sm:pl-[4.5rem] pb-5 sm:pb-6 pt-3.5 text-[15px] sm:text-[16px] leading-[1.68] border-t border-white/[0.07]">
                 Because 80% of safe Reddit mentions are unlinked, last-click UTM links alone miss most of the impact. We track three practical signals together: (1) monthly before/after prompt re-checks across 15–20 buyer queries in Google Organic, Google AI Overviews, and ChatGPT Search, (2) direct referral clicks and branded search volume trends, and (3) a simple &ldquo;How did you hear about us?&rdquo; field on your signup or demo form.
             </div>
         </details>
@@ -3695,8 +3750,8 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
                 <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 <span>Direct Team Access</span>
             </div>
-            <h3 class="text-white font-bold text-[17px] sm:text-[19px] tracking-[-0.01em] leading-snug">Have a specific question about your software category or agency roster?</h3>
-            <p class="text-slate-300/90 text-[13.5px] sm:text-sm leading-relaxed mt-1">Reach the RedGrowth Partners team directly—no sales reps or SDR handoffs. Replies within 24 hours.</p>
+            <h3 class="text-white font-bold text-[20px] sm:text-[22px] tracking-[-0.01em] leading-snug">Have a specific question about your software category or agency roster?</h3>
+            <p class="text-slate-300/90 text-[14px] sm:text-[15px] leading-relaxed mt-1">Reach the RedGrowth Partners team directly—no sales reps or SDR handoffs. Replies within 24 hours.</p>
         </div>
         <a data-booking-link href="https://calendly.com/dmericcoleman/30min" target="_blank" rel="noopener" class="w-full sm:w-auto shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.08] hover:bg-coral text-white hover:text-[#0B1120] font-semibold text-sm border border-white/[0.16] hover:border-coral shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] btn-interactive hover:-translate-y-0.5 transition-all duration-200 touch-manipulation whitespace-nowrap">
             <span>Ask the Team</span>
@@ -3718,10 +3773,10 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
   <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
   <span class="text-[11.5px] sm:text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap tabular-nums leading-none">24-Hour Domain Assessment</span>
 </div>
-<h2 class="text-[31px] sm:text-[42px] lg:text-[46px] font-bold text-white tracking-[-0.02em] leading-[1.12] mb-5 text-balance">
+<h2 class="text-[28px] sm:text-[38px] lg:text-[48px] font-bold text-white tracking-[-0.02em] leading-[1.16] mb-5 text-balance">
   Get Your Free AI <span class="font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">Visibility Check.</span>
 </h2>
-<p class="text-slate-300/95 text-[15px] sm:text-[17px] leading-[1.68] max-w-xl mb-8">Stop guessing if your brand (or your agency clients) show up when buyers ask for recommendations. Request a complimentary manual check across Google Organic Search, Google AI Overviews, and ChatGPT Search.</p>
+<p class="text-slate-300/95 text-[16px] sm:text-[18px] leading-[1.6] max-w-xl mb-8">Stop guessing if your brand (or your agency clients) show up when buyers ask for recommendations. Request a complimentary manual check across Google Organic Search, Google AI Overviews, and ChatGPT Search.</p>
 <ul class="space-y-3 mb-9 max-w-xl">
   <li class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#0C1322]/90 bg-gradient-to-r from-[#131F36]/85 to-[#0A101E]/95 border border-white/[0.08] shadow-[0_8px_20px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.04)]">
     <span class="flex items-center gap-3 min-w-0">
@@ -3891,89 +3946,70 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 </div>
 </footer>
 
-<!-- Mobile Bottom Curved-Notch Dock (< 768px) -->
+<!-- Mobile Floating Split-Deck Command Island (< 768px) -->
 <nav aria-label="Mobile Bottom Navigation" id="mobileBottomNav" class="mobile-bottom-nav md:hidden">
   <div class="mobile-dock-shell" id="mobileDockShell">
-    <!-- Sculpted Curved-Notch SVG Surface (dynamically synced to exact viewport width so U-cradle never stretches) -->
-    <svg id="mobileDockSvg" class="mobile-dock-svg" viewBox="0 0 390 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <filter id="dockInnerGlow" x="0" y="0" width="100%" height="120%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-          <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-          <feOffset dy="3"/>
-          <feGaussianBlur stdDeviation="2.5"/>
-          <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-          <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.392 0 0 0 0 0.255 0 0 0 0.42 0"/>
-          <feBlend mode="normal" in2="shape" result="effect1_innerShadow"/>
-        </filter>
-        <linearGradient id="dockFillGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0E172B"/>
-          <stop offset="100%" stop-color="#070B16"/>
-        </linearGradient>
-        <linearGradient id="dockRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="rgba(255,255,255,0.12)"/>
-          <stop offset="32%" stop-color="rgba(255,100,65,0.28)"/>
-          <stop offset="50%" stop-color="rgba(255,122,85,0.68)"/>
-          <stop offset="68%" stop-color="rgba(255,100,65,0.28)"/>
-          <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
-        </linearGradient>
-      </defs>
-      <g filter="url(#dockInnerGlow)">
-        <path id="mobileDockFillPath" d="M 0 18 A 18 18 0 0 1 18 0 H 151 Q 160 0 160 9 V 16 A 24 24 0 0 0 184 40 H 206 A 24 24 0 0 0 230 16 V 9 Q 230 0 239 0 H 372 A 18 18 0 0 1 390 18 V 68 H 0 Z" fill="url(#dockFillGrad)"/>
-      </g>
-      <path id="mobileDockRimPath" d="M 0.5 18 A 17.5 17.5 0 0 1 18 0.5 H 151 Q 160 0.5 160 9 V 16 A 24 24 0 0 0 184 40 H 206 A 24 24 0 0 0 230 16 V 9 Q 230 0.5 239 0.5 H 372 A 17.5 17.5 0 0 1 389.5 18" stroke="url(#dockRimGrad)" stroke-width="1.15" stroke-linecap="round"/>
-    </svg>
+    <!-- Live Page Reading Progress Hairline (Coral-to-Ice-Blue Brand Accent) -->
+    <span class="mobile-dock-progress-track" aria-hidden="true">
+      <span id="mobileDockProgress" class="mobile-dock-progress-fill block"></span>
+    </span>
 
     <div class="mobile-dock-grid">
-      <!-- 1. Framework -->
-      <a href="#framework" data-dock-target="framework" class="mobile-dock-link active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-xl touch-manipulation">
-        <span class="dock-active-bar" aria-hidden="true"></span>
-        <svg class="w-[19px] h-[19px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-        </svg>
-        <span class="text-[10.5px] font-medium tracking-[0.01em] leading-none">Framework</span>
-      </a>
-
-      <!-- 2. Search Proof -->
-      <a href="#search" data-dock-target="search" class="mobile-dock-link active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-xl touch-manipulation">
-        <span class="dock-active-bar" aria-hidden="true"></span>
-        <svg class="w-[19px] h-[19px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
-        <span class="text-[10.5px] font-medium tracking-[0.01em] leading-none">Proof</span>
-      </a>
-
-      <!-- 3. Floating Rounded-Square Center CTA (Cradled inside U-Notch) -->
-      <a href="#audit" data-dock-target="audit" aria-label="Get a Free AI Visibility Audit" class="mobile-dock-center-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-2xl touch-manipulation">
-        <span class="mobile-dock-center-btn" aria-hidden="true">
-          <svg class="w-[22px] h-[22px] shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewBox="0 0 24 24">
-            <path d="M12 3v18"></path><path d="M3 12h18"></path><path d="m7.5 7.5 9 9"></path><path d="m16.5 7.5-9 9"></path>
+      <!-- Left Zone: 4 Precision Section Waypoints -->
+      <div class="mobile-dock-rail">
+        <!-- 1. AEO Framework -->
+        <a href="#framework" data-dock-target="framework" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
+          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M12 3l8 4.5-8 4.5-8-4.5L12 3zm-8 9l8 4.5 8-4.5M4 16.5L12 21l8-4.5"/>
           </svg>
-        </span>
-        <span class="text-[10.5px] font-bold tracking-[0.015em] leading-none">Audit</span>
-      </a>
+          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">AEO</span>
+          <span class="dock-active-bar" aria-hidden="true"></span>
+        </a>
 
-      <!-- 4. 30-Day Plan -->
-      <a href="#roadmap" data-dock-target="roadmap" class="mobile-dock-link active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-xl touch-manipulation">
-        <span class="dock-active-bar" aria-hidden="true"></span>
-        <svg class="w-[19px] h-[19px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-        </svg>
-        <span class="text-[10.5px] font-medium tracking-[0.01em] leading-none">30-Day</span>
-      </a>
+        <!-- 2. Search Proof -->
+        <a href="#search" data-dock-target="search" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
+          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zm-2.5-7l1.75 1.75L13.75 9.25"/>
+          </svg>
+          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">Proof</span>
+          <span class="dock-active-bar" aria-hidden="true"></span>
+        </a>
 
-      <!-- 5. Pricing & ROI -->
-      <a href="#pricing" data-dock-target="pricing" class="mobile-dock-link active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-xl touch-manipulation">
-        <span class="dock-active-bar" aria-hidden="true"></span>
-        <svg class="w-[19px] h-[19px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        <!-- 3. 30-Day Plan -->
+        <a href="#roadmap" data-dock-target="roadmap" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
+          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M5 12h4l2-5 4 10 2-5h2"/>
+          </svg>
+          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">30-Day</span>
+          <span class="dock-active-bar" aria-hidden="true"></span>
+        </a>
+
+        <!-- 4. Pricing & ROI -->
+        <a href="#pricing" data-dock-target="pricing" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
+          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M4 18h16M7 14v4m5-8v8m5-12v12"/>
+          </svg>
+          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">Pricing</span>
+          <span class="dock-active-bar" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- Signature RedGrowth Forward-Slanted Brand Divider -->
+      <span class="mobile-dock-slash-seam" aria-hidden="true"></span>
+
+      <!-- Right-Thumb Primary Conversion Key (Free AI Visibility Audit) -->
+      <a href="#audit" data-dock-target="audit" aria-label="Get a Free AI Visibility Audit" class="mobile-dock-cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] touch-manipulation">
+        <svg class="w-[14px] h-[14px] shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.5 20L10.5 4H15L9 20H4.5Z" fill="#0B1120"/>
+          <path d="M11.5 20L16 8H20.5L16 20H11.5Z" fill="#0B1120" fill-opacity="0.58"/>
         </svg>
-        <span class="text-[10.5px] font-medium tracking-[0.01em] leading-none">Pricing</span>
+        <span>Audit</span>
+        <svg class="w-[12px] h-[12px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17L17 7M9 7h8v8"/>
+        </svg>
       </a>
     </div>
   </div>
-  <div class="mobile-dock-safe-pad" aria-hidden="true"></div>
 </nav>
 
 <script>
@@ -4642,59 +4678,8 @@ function copyClaudePrompt(btn) {
           updateDesktopSpy();
         }
 
-        // Mobile Bottom Dock: Precision SVG U-Notch Geometry + Active Scroll-Spy
-        const dockShell = document.getElementById('mobileDockShell');
-        const dockSvg = document.getElementById('mobileDockSvg');
-        const dockFillPath = document.getElementById('mobileDockFillPath');
-        const dockRimPath = document.getElementById('mobileDockRimPath');
-
-        function syncMobileDockCurve() {
-          if (!dockShell || !dockSvg || !dockFillPath || !dockRimPath) return;
-          const w = Math.round(dockShell.clientWidth);
-          const h = Math.round(dockShell.clientHeight) || 68;
-          if (w < 160) return;
-
-          const R = 18;
-          const cx = w / 2;
-          const nw = 35;      // 70px cradle width (54px button + 8px gap each side)
-          const lip = 9;      // smooth top lip curve into cradle wall
-          const cr = 24;      // concentric concave radius (16px button radius + 8px gap)
-          const depth = 40;   // cradle floor (32px button bottom + 8px gap)
-          const leftLipX = cx - nw - lip;
-          const leftWallX = cx - nw;
-          const rightWallX = cx + nw;
-          const rightLipX = cx + nw + lip;
-          const floorLeftX = leftWallX + cr;
-          const floorRightX = rightWallX - cr;
-          const wallBottomY = depth - cr;
-
-          const fillD =
-            `M 0 ${R} A ${R} ${R} 0 0 1 ${R} 0 ` +
-            `H ${leftLipX} Q ${leftWallX} 0 ${leftWallX} ${lip} ` +
-            `V ${wallBottomY} A ${cr} ${cr} 0 0 0 ${floorLeftX} ${depth} ` +
-            `H ${floorRightX} A ${cr} ${cr} 0 0 0 ${rightWallX} ${wallBottomY} ` +
-            `V ${lip} Q ${rightWallX} 0 ${rightLipX} 0 ` +
-            `H ${w - R} A ${R} ${R} 0 0 1 ${w} ${R} V ${h} H 0 Z`;
-
-          const rimD =
-            `M 0.5 ${R} A ${R - 0.5} ${R - 0.5} 0 0 1 ${R} 0.5 ` +
-            `H ${leftLipX} Q ${leftWallX} 0.5 ${leftWallX} ${lip} ` +
-            `V ${wallBottomY} A ${cr} ${cr} 0 0 0 ${floorLeftX} ${depth} ` +
-            `H ${floorRightX} A ${cr} ${cr} 0 0 0 ${rightWallX} ${wallBottomY} ` +
-            `V ${lip} Q ${rightWallX} 0.5 ${rightLipX} 0.5 ` +
-            `H ${w - R} A ${R - 0.5} ${R - 0.5} 0 0 1 ${w - 0.5} ${R}`;
-
-          dockSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-          dockFillPath.setAttribute('d', fillD);
-          dockRimPath.setAttribute('d', rimD);
-        }
-
-        syncMobileDockCurve();
-        window.addEventListener('resize', syncMobileDockCurve, { passive: true });
-        if ('ResizeObserver' in window && dockShell) {
-          new ResizeObserver(syncMobileDockCurve).observe(dockShell);
-        }
-
+        // Mobile Floating Command Island: Reading Progress Hairline + Active Scroll-Spy
+        const dockProgressFill = document.getElementById('mobileDockProgress');
         const dockLinks = Array.from(document.querySelectorAll('#mobileBottomNav [data-dock-target]'));
         if (dockLinks.length) {
           const dockEntries = dockLinks.map(link => {
@@ -4707,6 +4692,12 @@ function copyClaudePrompt(btn) {
           let dockRaf = false;
 
           function updateMobileDockSpy() {
+            if (dockProgressFill) {
+              const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+              const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+              dockProgressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+            }
+
             const triggerY = Math.min(220, window.innerHeight * 0.35);
             let nextId = null;
             let bestTop = -Infinity;
