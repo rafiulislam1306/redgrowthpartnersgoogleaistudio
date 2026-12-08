@@ -144,7 +144,7 @@
     align-items: center;
     padding: 0.32rem 0.6rem;
     border-radius: 9999px;
-    font-size: 0.78125rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     color: #94a3b8;
     white-space: nowrap;
@@ -154,13 +154,13 @@
   @media (min-width: 1280px) {
     .nav-pill-item {
       padding: 0.38rem 0.8rem;
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
     }
   }
   @media (min-width: 1536px) {
     .nav-pill-item {
       padding: 0.42rem 0.95rem;
-      font-size: 0.84375rem;
+      font-size: 0.875rem;
     }
   }
   .nav-pill-item:hover {
@@ -199,7 +199,7 @@
     background: #FF6441;
     background: linear-gradient(135deg, #FF6441 0%, #FF5024 100%);
     color: #ffffff !important;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: -0.01em;
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -213,7 +213,7 @@
   @media (min-width: 1280px) {
     .nav-cta-btn {
       padding: 0.5rem 1.25rem;
-      font-size: 0.84375rem;
+      font-size: 0.875rem;
     }
   }
   .nav-cta-btn:hover {
