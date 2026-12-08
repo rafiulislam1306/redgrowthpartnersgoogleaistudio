@@ -178,225 +178,25 @@
                 display: inline;
             }
         }
-        /* RedGrowth Bespoke Mobile Floating Command Island (< 768px) */
-        .mobile-bottom-nav {
-            position: fixed;
-            bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
-            left: 12px;
-            right: 12px;
-            z-index: 50;
-            pointer-events: none;
-            display: flex;
-            justify-content: center;
-            transition: opacity 200ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1), visibility 200ms ease;
-        }
-        .mobile-bottom-nav.dock-hidden {
-            opacity: 0;
-            transform: translateY(20px);
-            pointer-events: none;
-            visibility: hidden;
-        }
-        .mobile-bottom-nav.dock-hidden .mobile-dock-shell {
-            pointer-events: none;
-        }
-        @media (min-width: 768px) {
-            .mobile-bottom-nav {
-                display: none;
-            }
-        }
-        .mobile-dock-shell {
-            position: relative;
-            width: 100%;
-            max-width: 432px;
-            padding: 5px;
-            border-radius: 20px;
-            pointer-events: auto;
-            overflow: hidden;
-            background: linear-gradient(180deg, rgba(16, 26, 48, 0.92) 0%, rgba(9, 15, 30, 0.96) 100%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
-            backdrop-filter: blur(20px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow:
-                0 16px 36px -8px rgba(2, 6, 18, 0.85),
-                0 4px 14px -2px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-        .mobile-dock-progress-track {
-            position: absolute;
-            top: 0;
-            left: 18px;
-            right: 18px;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 9999px;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 20;
-        }
-        .mobile-dock-progress-fill {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, #FF6441 0%, #FF8E6B 55%, #93C5FD 100%);
-            transform-origin: left center;
-            transform: scaleX(0);
-            will-change: transform;
-        }
-        .mobile-dock-grid {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            width: 100%;
-        }
-        .mobile-dock-rail {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            align-items: center;
-            flex: 1 1 auto;
-            min-width: 0;
-            gap: 2px;
-        }
-        .mobile-dock-link {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 48px;
-            min-width: 44px;
-            padding: 5px 2px 9px;
-            gap: 3.5px;
-            border-radius: 14px;
-            color: #CBD5E1;
-            text-decoration: none;
-            transition: color 160ms ease, background-color 160ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .mobile-dock-link:hover {
-            color: #F8FAFC;
-            background-color: rgba(255, 255, 255, 0.04);
-        }
-        .mobile-dock-link:active {
-            transform: scale(0.95);
-        }
-        .mobile-dock-link.dock-active {
-            color: #FFFFFF;
-            background-color: rgba(255, 255, 255, 0.085);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-        .mobile-dock-link.dock-active svg {
-            color: #FF7854;
-        }
-        .mobile-dock-link .dock-active-bar {
-            position: absolute;
-            bottom: 3px;
-            left: 50%;
-            width: 16px;
-            height: 2px;
-            border-radius: 9999px;
-            background: linear-gradient(90deg, #FF7854, #FF5A33);
-            transform: translateX(-50%) scaleX(0);
-            opacity: 0;
-            transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
-        }
-        .mobile-dock-link.dock-active .dock-active-bar {
-            transform: translateX(-50%) scaleX(1);
-            opacity: 1;
-        }
-        .mobile-dock-slash-seam {
-            flex: 0 0 auto;
-            width: 1px;
-            height: 26px;
-            margin: 0 2px;
-            border-radius: 9999px;
-            background: linear-gradient(
-                180deg,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.18) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            pointer-events: none;
-        }
-        .mobile-dock-cta {
-            position: relative;
-            flex: 0 0 auto;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            min-height: 48px;
-            padding: 0 13px;
-            border-radius: 15px;
-            background: linear-gradient(145deg, #FF764F 0%, #FF5E36 55%, #E3441D 100%);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #0B1120;
-            font-weight: 800;
-            font-size: 12.5px;
-            letter-spacing: -0.015em;
-            line-height: 1;
-            white-space: nowrap;
-            text-decoration: none;
-            box-shadow:
-                0 6px 18px -4px rgba(255, 100, 65, 0.52),
-                inset 0 1px 0 rgba(255, 255, 255, 0.42);
-            transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 180ms ease;
-        }
-        .mobile-dock-cta:hover {
-            filter: brightness(1.06);
-        }
-        .mobile-dock-cta:active {
-            transform: scale(0.96);
-        }
-        .mobile-dock-cta.dock-active {
-            box-shadow:
-                0 0 0 1.5px rgba(255, 255, 255, 0.72),
-                0 6px 20px -4px rgba(255, 100, 65, 0.62),
-                inset 0 1px 0 rgba(255, 255, 255, 0.52);
-        }
-        @media (max-width: 359px) {
-            .mobile-bottom-nav {
-                left: 8px;
-                right: 8px;
-            }
-            .mobile-dock-grid {
-                gap: 4px;
-            }
-            .mobile-dock-cta {
-                padding: 0 11px;
-                font-size: 12px;
-                gap: 4px;
-            }
-            .mobile-dock-cta-brand {
-                display: none;
-            }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .mobile-bottom-nav,
-            .mobile-dock-link,
-            .mobile-dock-link .dock-active-bar,
-            .mobile-dock-cta {
-                transition: none;
-            }
-        }
     </style>
 </head>
-<body class="font-sans bg-[#0B1120] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-coral selection:text-[#0B1120] pb-28 md:pb-0">
+<body class="font-sans bg-[#0B1120] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-coral selection:text-[#0B1120]">
 <!-- Top Navigation Bar -->
 <header class="site-header sticky top-0 z-50 bg-[#0B1120]/95 backdrop-blur-md border-b border-white/[0.08] transition-colors relative">
-<div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-5 xl:px-6 h-14 sm:h-16 lg:h-[70px] flex items-center justify-between gap-2 xl:gap-3">
+<div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-5 xl:px-6 h-14 sm:h-16 lg:h-[70px] flex items-center justify-between gap-1.5 sm:gap-2 xl:gap-3">
 <!-- Left: Logo -->
-<a aria-label="RedGrowth.partners Home" class="flex items-center gap-2 xl:gap-2.5 cursor-pointer shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-xl py-1 select-none" href="/">
-<div class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-coral/50 group-hover:bg-coral/10 transition-all duration-300 shadow-sm">
-<svg class="w-5 h-5 sm:w-5.5 sm:h-5.5 shrink-0 transition-transform duration-300 group-hover:scale-110" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<a aria-label="RedGrowth.partners Home" class="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 cursor-pointer shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-xl py-1 select-none" href="/">
+<div class="relative flex items-center justify-center w-7 h-7 min-[360px]:w-8 min-[360px]:h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-coral/50 group-hover:bg-coral/10 transition-all duration-300 shadow-sm">
+<svg class="w-4 h-4 min-[360px]:w-5 min-[360px]:h-5 sm:w-5.5 sm:h-5.5 shrink-0 transition-transform duration-300 group-hover:scale-110" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M4.5 20L10.5 4H15L9 20H4.5Z" fill="#FF6441"></path>
 <path d="M11 20L15.5 8H20.5L16 20H11Z" fill="#FFFFFF"></path>
 </svg>
 </div>
 <div class="flex items-baseline leading-none">
-<span class="text-[17.5px] sm:text-[19px] lg:text-[18.5px] xl:text-[19px] tracking-tight text-white font-extrabold">
+<span class="text-[15px] min-[360px]:text-[16.5px] sm:text-[19px] lg:text-[18.5px] xl:text-[19px] tracking-tight text-white font-extrabold">
 RedGrowth
 </span>
-<span class="text-[13.5px] sm:text-[15px] lg:text-[14.5px] xl:text-[15px] tracking-tight font-medium text-slate-400 group-hover:text-coral transition-colors duration-200">
+<span class="text-[12px] min-[360px]:text-[13px] sm:text-[15px] lg:text-[14.5px] xl:text-[15px] tracking-tight font-medium text-slate-400 group-hover:text-coral transition-colors duration-200">
 .partners
 </span>
 </div>
@@ -413,7 +213,7 @@ RedGrowth
 </nav>
 
 <!-- Right: High-Conversion CTA & Mobile Controls -->
-<div class="flex items-center gap-2 xl:gap-2.5 shrink-0">
+<div class="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 shrink-0">
 <!-- Secondary Desktop Action: Strategy Session (Desktop xl+) -->
 <a href="https://calendly.com/dmericcoleman/30min" data-booking-link target="_blank" rel="noopener noreferrer" aria-label="Schedule 30-Minute Strategy Session with the RedGrowth Partners Team (opens in new tab)" class="group hidden xl:inline-flex items-center gap-1.5 px-3 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 text-xs xl:text-[12.5px] font-semibold text-slate-200 hover:text-white transition-all duration-200 active:scale-[0.98] shadow-sm select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
   <span class="font-medium">Schedule Call</span>
@@ -422,30 +222,31 @@ RedGrowth
   </svg>
 </a>
 
-<!-- Desktop & Tablet CTA Button -->
-<a class="relative overflow-hidden hidden sm:inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-gradient-to-r from-[#FF6441] via-[#FF6E48] to-[#FF5530] hover:from-[#FF7352] hover:via-[#FF7D59] hover:to-[#FF6441] text-[#0B1120] font-bold text-xs xl:text-[12.5px] tracking-tight border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_14px_rgba(255,100,65,0.35)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_22px_rgba(255,100,65,0.5)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] group cursor-pointer select-none" href="#audit" aria-label="Get a Free AI Visibility Check">
+<!-- Primary Header CTA Button (Compact "Free Audit" on Mobile, Full Label on sm+) -->
+<a class="relative overflow-hidden inline-flex items-center gap-1 sm:gap-1.5 px-2 min-[360px]:px-2.5 sm:px-3.5 h-9 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#FF6441] via-[#FF6E48] to-[#FF5530] hover:from-[#FF7352] hover:via-[#FF7D59] hover:to-[#FF6441] text-[#0B1120] font-bold text-[11.5px] min-[360px]:text-xs xl:text-[12.5px] tracking-tight border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_14px_rgba(255,100,65,0.35)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_22px_rgba(255,100,65,0.5)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] group cursor-pointer select-none touch-manipulation" href="#audit" aria-label="Get a Free AI Visibility Check">
   <!-- Subtle Radiant Shimmer on Hover -->
   <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none" aria-hidden="true"></span>
 
-  <!-- AI Crosshair Spark Icon -->
-  <svg class="w-3.5 h-3.5 text-[#0B1120] group-hover:rotate-45 transition-transform duration-300 shrink-0 relative z-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+  <!-- AI Crosshair Spark Icon (sm+) -->
+  <svg class="hidden sm:block w-3.5 h-3.5 text-[#0B1120] group-hover:rotate-45 transition-transform duration-300 shrink-0 relative z-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 3v18"></path><path d="M3 12h18"></path><path d="m8 8 8 8"></path><path d="m16 8-8 8"></path>
   </svg>
 
-  <span class="whitespace-nowrap font-bold relative z-10">Free AI Visibility Check</span>
+  <span class="sm:hidden whitespace-nowrap font-extrabold relative z-10">Free Audit</span>
+  <span class="hidden sm:inline whitespace-nowrap font-bold relative z-10">Free AI Visibility Check</span>
 
-  <!-- Geometric SVG Arrow -->
-  <svg class="w-3.5 h-3.5 text-[#0B1120] group-hover:translate-x-0.5 transition-transform duration-200 shrink-0 relative z-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+  <!-- Geometric SVG Arrow (360px+) -->
+  <svg class="hidden min-[360px]:block w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#0B1120] group-hover:translate-x-0.5 transition-transform duration-200 shrink-0 relative z-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M5 12h14M12 5l7 7-7 7"/>
   </svg>
 </a>
 
 <!-- Mobile Hamburger Button -->
-<button aria-expanded="false" aria-label="Toggle Navigation Menu" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl text-white bg-white/[0.04] hover:bg-white/10 border border-white/10 active:scale-95 transition-all touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-coral shrink-0" id="mobileMenuBtn" type="button">
-<svg class="w-6 h-6 transition-transform duration-200" fill="none" id="hamburgerIcon" stroke="currentColor" viewbox="0 0 24 24">
+<button aria-expanded="false" aria-label="Toggle Navigation Menu" class="lg:hidden min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center p-2 rounded-lg sm:rounded-xl text-white bg-white/[0.04] hover:bg-white/10 border border-white/10 active:scale-95 transition-all touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-coral shrink-0" id="mobileMenuBtn" type="button">
+<svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-200" fill="none" id="hamburgerIcon" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
-<svg class="w-6 h-6 hidden transition-transform duration-200" fill="none" id="closeIcon" stroke="currentColor" viewbox="0 0 24 24">
+<svg class="w-5 h-5 sm:w-6 sm:h-6 hidden transition-transform duration-200" fill="none" id="closeIcon" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
 </button>
@@ -3260,72 +3061,6 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 </div>
 </footer>
 
-<!-- Mobile Floating Split-Deck Command Island (< 768px) -->
-<nav aria-label="Mobile Bottom Navigation" id="mobileBottomNav" class="mobile-bottom-nav md:hidden">
-  <div class="mobile-dock-shell" id="mobileDockShell">
-    <!-- Live Page Reading Progress Hairline (Coral-to-Ice-Blue Brand Accent) -->
-    <span class="mobile-dock-progress-track" aria-hidden="true">
-      <span id="mobileDockProgress" class="mobile-dock-progress-fill block"></span>
-    </span>
-
-    <div class="mobile-dock-grid">
-      <!-- Left Zone: 4 Precision Section Waypoints -->
-      <div class="mobile-dock-rail">
-        <!-- 1. AEO Framework -->
-        <a href="#framework" data-dock-target="framework" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
-          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M12 3l8 4.5-8 4.5-8-4.5L12 3zm-8 9l8 4.5 8-4.5M4 16.5L12 21l8-4.5"/>
-          </svg>
-          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">AEO</span>
-          <span class="dock-active-bar" aria-hidden="true"></span>
-        </a>
-
-        <!-- 2. 30-Day Plan -->
-        <a href="#roadmap" data-dock-target="roadmap" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
-          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M8 3v3m8-3v3M4 9.5h16M5.5 5h13A1.5 1.5 0 0120 6.5v12a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18.5v-12A1.5 1.5 0 015.5 5z"/>
-          </svg>
-          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">30-Day</span>
-          <span class="dock-active-bar" aria-hidden="true"></span>
-        </a>
-
-        <!-- 3. Results & Proof -->
-        <a href="#results" data-dock-target="results" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
-          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zm-2.5-7l1.75 1.75L13.75 9.25"/>
-          </svg>
-          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">Proof</span>
-          <span class="dock-active-bar" aria-hidden="true"></span>
-        </a>
-
-        <!-- 4. Pricing & ROI -->
-        <a href="#pricing" data-dock-target="pricing" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
-          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M12 7.5v9m2.75-7c0-1.1-1.23-1.75-2.75-1.75S9.25 8.4 9.25 9.5c0 1.25 1.25 1.65 2.75 2 1.5.35 2.75.75 2.75 2 0 1.1-1.23 1.75-2.75 1.75s-2.75-.65-2.75-1.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">Pricing</span>
-          <span class="dock-active-bar" aria-hidden="true"></span>
-        </a>
-      </div>
-
-      <!-- Signature RedGrowth Forward-Slanted Brand Divider -->
-      <span class="mobile-dock-slash-seam" aria-hidden="true"></span>
-
-      <!-- Right-Thumb Primary Conversion Key (Free AI Visibility Audit) -->
-      <a href="#audit" data-dock-target="audit" aria-label="Get a Free AI Visibility Audit" class="mobile-dock-cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] touch-manipulation">
-        <svg class="mobile-dock-cta-brand w-[14px] h-[14px] shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4.5 20L10.5 4H15L9 20H4.5Z" fill="#0B1120"/>
-          <path d="M11.5 20L16 8H20.5L16 20H11.5Z" fill="#0B1120" fill-opacity="0.58"/>
-        </svg>
-        <span>Audit</span>
-        <svg class="w-[12px] h-[12px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 17L17 7M9 7h8v8"/>
-        </svg>
-      </a>
-    </div>
-  </div>
-</nav>
-
 <script>
 function copyTextWithFallback(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3462,52 +3197,14 @@ function copyClaudePrompt(btn) {
     const mobileBackdrop = document.getElementById('mobileMenuBackdrop');
     const hamburgerIcon = document.getElementById('hamburgerIcon');
     const closeIcon = document.getElementById('closeIcon');
-    const bottomDock = document.querySelector('nav[aria-label="Mobile Bottom Navigation"]');
-    let isMobileMenuOpen = false;
-    let isMobileFormFocused = false;
-    let formFocusHideTimer = null;
-
-    function syncMobileDockVisibility() {
-        if (!bottomDock) return;
-        const shouldHide = isMobileMenuOpen || isMobileFormFocused;
-        bottomDock.classList.toggle('dock-hidden', shouldHide);
-        bottomDock.setAttribute('aria-hidden', shouldHide ? 'true' : 'false');
-    }
-
-    const auditFormEl = document.getElementById('auditForm');
-    if (auditFormEl) {
-        auditFormEl.addEventListener('focusin', (e) => {
-            if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'radio') {
-                if (formFocusHideTimer) clearTimeout(formFocusHideTimer);
-                isMobileFormFocused = true;
-                syncMobileDockVisibility();
-            }
-        });
-        auditFormEl.addEventListener('focusout', () => {
-            if (formFocusHideTimer) clearTimeout(formFocusHideTimer);
-            formFocusHideTimer = setTimeout(() => {
-                const active = document.activeElement;
-                isMobileFormFocused = Boolean(
-                    active &&
-                    auditFormEl.contains(active) &&
-                    /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) &&
-                    active.type !== 'radio'
-                );
-                syncMobileDockVisibility();
-            }, 120);
-        });
-    }
-
     function openMobileMenu() {
         if (!mobileMenu) return;
-        isMobileMenuOpen = true;
         mobileMenu.classList.remove('hidden');
         mobileMenu.classList.add('flex');
         if (mobileBackdrop) mobileBackdrop.classList.remove('hidden');
         if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
         if (closeIcon) closeIcon.classList.remove('hidden');
         if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
-        syncMobileDockVisibility();
         document.body.style.overflow = 'hidden';
         document.body.classList.add('overflow-hidden');
 
@@ -3518,14 +3215,12 @@ function copyClaudePrompt(btn) {
 
     function closeMobileMenu(restoreFocus = false) {
         if (!mobileMenu) return;
-        isMobileMenuOpen = false;
         mobileMenu.classList.add('hidden');
         mobileMenu.classList.remove('flex');
         if (mobileBackdrop) mobileBackdrop.classList.add('hidden');
         if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
         if (closeIcon) closeIcon.classList.add('hidden');
         if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
-        syncMobileDockVisibility();
         document.body.style.overflow = '';
         document.body.classList.remove('overflow-hidden');
 
@@ -3552,7 +3247,8 @@ function copyClaudePrompt(btn) {
         document.addEventListener('click', (e) => {
             if (!mobileMenu.classList.contains('hidden')) {
                 if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
-                    closeMobileMenu(true);
+                    const isAnchorClick = Boolean(e.target && e.target.closest && e.target.closest('a[href^="#"]'));
+                    closeMobileMenu(!isAnchorClick);
                 }
             }
         });
@@ -4019,8 +3715,6 @@ function copyClaudePrompt(btn) {
         const siteHeader = document.querySelector('header.site-header');
         const headerAuditCta = document.querySelector('header.site-header a[href="#audit"]');
         const desktopLinks = Array.from(document.querySelectorAll('#desktopNav .nav-item'));
-        const dockProgressFill = document.getElementById('mobileDockProgress');
-        const dockLinks = Array.from(document.querySelectorAll('#mobileBottomNav [data-dock-target]'));
 
         const desktopEntries = desktopLinks.map(link => {
           const href = link.getAttribute('href');
@@ -4034,25 +3728,11 @@ function copyClaudePrompt(btn) {
           ? desktopEntries.concat([{ link: null, sec: auditSection, id: 'audit' }])
           : desktopEntries.slice();
 
-        const dockEntries = dockLinks.map(link => {
-          const id = link.getAttribute('data-dock-target');
-          const sec = id ? document.getElementById(id) : null;
-          return sec ? { link, sec, id } : null;
-        }).filter(Boolean);
-
-        // Track #faq as an explicit landmark so #pricing clears cleanly while reading FAQ
-        const faqSection = document.getElementById('faq');
-        const dockLandmarks = faqSection
-          ? dockEntries.concat([{ link: null, sec: faqSection, id: 'faq' }])
-          : dockEntries.slice();
-
         let anchorTimer = null;
         let pendingTargetEl = null;
         let pendingNavOffset = 80;
         let desktopClickLockId = null;
-        let dockClickLockId = null;
         let desktopActiveId;
-        let dockActiveId;
         let spyRaf = false;
 
         function getNavOffset() {
@@ -4091,20 +3771,6 @@ function copyClaudePrompt(btn) {
           }
         }
 
-        function applyDockActive(nextId) {
-          if (nextId === dockActiveId) return;
-          dockActiveId = nextId;
-          for (let i = 0; i < dockEntries.length; i++) {
-            const isActive = dockEntries[i].id === dockActiveId;
-            dockEntries[i].link.classList.toggle('dock-active', isActive);
-            if (isActive) {
-              dockEntries[i].link.setAttribute('aria-current', 'location');
-            } else {
-              dockEntries[i].link.removeAttribute('aria-current');
-            }
-          }
-        }
-
         function resolveActiveLandmark(entries, triggerY) {
           let nextId = null;
           let bestTop = -Infinity;
@@ -4127,12 +3793,6 @@ function copyClaudePrompt(btn) {
         }
 
         function updateScrollSpies() {
-          if (dockProgressFill) {
-            const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-            const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
-            dockProgressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
-          }
-
           const triggerY = getTriggerY();
 
           if (desktopLandmarks.length) {
@@ -4140,14 +3800,6 @@ function copyClaudePrompt(btn) {
               ? desktopClickLockId
               : resolveActiveLandmark(desktopLandmarks, triggerY);
             applyDesktopActive(nextDesktopId);
-          }
-
-          if (dockLandmarks.length) {
-            const dockTriggerY = Math.min(220, window.innerHeight * 0.35);
-            const nextDockId = dockClickLockId !== null
-              ? dockClickLockId
-              : resolveActiveLandmark(dockLandmarks, dockTriggerY);
-            applyDockActive(nextDockId);
           }
 
           spyRaf = false;
@@ -4176,13 +3828,12 @@ function copyClaudePrompt(btn) {
           }
           pendingTargetEl = null;
           desktopClickLockId = null;
-          dockClickLockId = null;
           document.documentElement.classList.remove('is-anchor-scrolling');
           scheduleScrollSpies();
         }
 
         function cancelClickLocksOnUserInput() {
-          if (desktopClickLockId !== null || dockClickLockId !== null || pendingTargetEl) {
+          if (desktopClickLockId !== null || pendingTargetEl) {
             clearAnchorState(false);
           }
         }
@@ -4197,7 +3848,7 @@ function copyClaudePrompt(btn) {
 
         if ('onscrollend' in window) {
           window.addEventListener('scrollend', () => {
-            if (pendingTargetEl || desktopClickLockId !== null || dockClickLockId !== null) {
+            if (pendingTargetEl || desktopClickLockId !== null) {
               clearAnchorState(true);
             } else {
               scheduleScrollSpies();
@@ -4223,12 +3874,6 @@ function copyClaudePrompt(btn) {
                 applyDesktopActive(targetId);
               } else {
                 desktopClickLockId = null;
-              }
-              if (dockEntries.some(entry => entry.id === targetId)) {
-                dockClickLockId = targetId;
-                applyDockActive(targetId);
-              } else {
-                dockClickLockId = null;
               }
 
               if (Math.abs(elementPosition - navOffset) < 2) {
@@ -4302,7 +3947,7 @@ function copyClaudePrompt(btn) {
 
     <!-- 5. Floating Back-to-Top Button -->
     <button id="backToTopBtn" type="button" aria-label="Scroll back to top" 
-            class="fixed bottom-24 md:bottom-8 right-4 md:right-5 z-40 w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#15213A]/95 hover:bg-coral border border-white/20 hover:border-coral text-white hover:text-[#0B1120] shadow-2xl flex items-center justify-center transition-[opacity,transform,background-color,border-color,color] duration-300 opacity-0 pointer-events-none translate-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]">
+            class="fixed bottom-5 right-4 sm:bottom-8 sm:right-5 z-40 w-11 h-11 rounded-full bg-[#15213A]/95 hover:bg-coral border border-white/20 hover:border-coral text-white hover:text-[#0B1120] shadow-2xl flex items-center justify-center transition-[opacity,transform,background-color,border-color,color] duration-300 opacity-0 pointer-events-none translate-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]">
       <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
       </svg>
