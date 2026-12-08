@@ -188,6 +188,16 @@
             pointer-events: none;
             display: flex;
             justify-content: center;
+            transition: opacity 200ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1), visibility 200ms ease;
+        }
+        .mobile-bottom-nav.dock-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            visibility: hidden;
+        }
+        .mobile-bottom-nav.dock-hidden .mobile-dock-shell {
+            pointer-events: none;
         }
         @media (min-width: 768px) {
             .mobile-bottom-nav {
@@ -258,7 +268,7 @@
             padding: 5px 2px 9px;
             gap: 3.5px;
             border-radius: 14px;
-            color: #94A3B8;
+            color: #CBD5E1;
             text-decoration: none;
             transition: color 160ms ease, background-color 160ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -295,16 +305,15 @@
         }
         .mobile-dock-slash-seam {
             flex: 0 0 auto;
-            width: 2px;
-            height: 28px;
-            margin: 0 1px;
+            width: 1px;
+            height: 26px;
+            margin: 0 2px;
             border-radius: 9999px;
-            transform: skewX(-16deg);
             background: linear-gradient(
                 180deg,
-                rgba(255, 255, 255, 0.04) 0%,
-                rgba(255, 100, 65, 0.55) 45%,
-                rgba(147, 197, 253, 0.35) 100%
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.18) 50%,
+                rgba(255, 255, 255, 0) 100%
             );
             pointer-events: none;
         }
@@ -353,12 +362,16 @@
                 gap: 4px;
             }
             .mobile-dock-cta {
-                padding: 0 10px;
+                padding: 0 11px;
                 font-size: 12px;
                 gap: 4px;
             }
+            .mobile-dock-cta-brand {
+                display: none;
+            }
         }
         @media (prefers-reduced-motion: reduce) {
+            .mobile-bottom-nav,
             .mobile-dock-link,
             .mobile-dock-link .dock-active-bar,
             .mobile-dock-cta {
@@ -367,7 +380,7 @@
         }
     </style>
 </head>
-<body class="font-sans bg-[#0B1120] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-coral selection:text-[#0B1120] pb-20 md:pb-0">
+<body class="font-sans bg-[#0B1120] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-coral selection:text-[#0B1120] pb-28 md:pb-0">
 <!-- Top Navigation Bar -->
 <header class="site-header sticky top-0 z-50 bg-[#0B1120]/95 backdrop-blur-md border-b border-white/[0.08] transition-colors relative">
 <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-5 xl:px-6 h-14 sm:h-16 lg:h-[70px] flex items-center justify-between gap-2 xl:gap-3">
@@ -1802,17 +1815,26 @@ RedGrowth
   </div>
 
   <!-- Part 02 Header: Independent Live Market Breakdowns -->
-  <div class="pt-10 border-t border-white/[0.08] mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+  <div class="pt-10 border-t border-white/[0.08] mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
     <div>
       <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-400 mb-1.5 tabular-nums">Part 02 &middot; Independent Category Teardowns</p>
       <h3 class="text-[21px] sm:text-[26px] font-bold text-white tracking-[-0.015em] leading-[1.2]">Unedited Public Proof: How AI Engines Cite Reddit Today</h3>
     </div>
-    <span class="text-xs font-mono text-slate-400">Click any thread to verify live</span>
+
+    <!-- 2-Tab Breakdown Switcher -->
+    <div class="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-[#080D1A] border border-white/[0.1] rounded-xl shrink-0" role="tablist" aria-label="Independent Category Teardowns">
+      <button type="button" id="tabCaseColdEmail" role="tab" aria-selected="true" aria-controls="casePanelColdEmail" data-case-tab="cold-email" class="min-h-[38px] px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-200 border border-blue-400/35 shadow-sm transition-colors cursor-pointer whitespace-nowrap truncate">
+        01 &middot; ChatGPT Search
+      </button>
+      <button type="button" id="tabCaseCrmAio" role="tab" aria-selected="false" aria-controls="casePanelCrmAio" data-case-tab="crm-aio" class="min-h-[38px] px-3 sm:px-4 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white border border-transparent transition-colors cursor-pointer whitespace-nowrap truncate">
+        02 &middot; Google AIO + SERP
+      </button>
+    </div>
   </div>
 
-  <div class="space-y-8 sm:space-y-10">
+  <div>
     <!-- Breakdown 01: ChatGPT Search — B2B Cold Email SaaS -->
-    <article class="relative overflow-hidden bg-[#0C1322]/95 border border-white/[0.09] rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.68)]" data-breakdown-group="cold-email">
+    <article id="casePanelColdEmail" role="tabpanel" aria-labelledby="tabCaseColdEmail" data-case-panel="cold-email" class="relative overflow-hidden bg-[#0C1322]/95 border border-white/[0.09] rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.68)]" data-breakdown-group="cold-email">
       <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/60 to-transparent" aria-hidden="true"></div>
 
       <!-- Card Header -->
@@ -1954,7 +1976,7 @@ RedGrowth
     </article>
 
     <!-- Breakdown 02: Google AI Overviews + #1 Organic SERP — B2B CRM SaaS -->
-    <article class="relative overflow-hidden bg-[#0C1322]/95 border border-white/[0.09] rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.68)]" data-breakdown-group="crm-aio">
+    <article id="casePanelCrmAio" role="tabpanel" aria-labelledby="tabCaseCrmAio" data-case-panel="crm-aio" class="hidden relative overflow-hidden bg-[#0C1322]/95 border border-white/[0.09] rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-8 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.68)]" data-breakdown-group="crm-aio">
       <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-coral/65 to-transparent" aria-hidden="true"></div>
 
       <!-- Card Header -->
@@ -3258,8 +3280,17 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
           <span class="dock-active-bar" aria-hidden="true"></span>
         </a>
 
-        <!-- 2. Search Proof -->
-        <a href="#search" data-dock-target="search" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
+        <!-- 2. 30-Day Plan -->
+        <a href="#roadmap" data-dock-target="roadmap" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
+          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M8 3v3m8-3v3M4 9.5h16M5.5 5h13A1.5 1.5 0 0120 6.5v12a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18.5v-12A1.5 1.5 0 015.5 5z"/>
+          </svg>
+          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">30-Day</span>
+          <span class="dock-active-bar" aria-hidden="true"></span>
+        </a>
+
+        <!-- 3. Results & Proof -->
+        <a href="#results" data-dock-target="results" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
           <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zm-2.5-7l1.75 1.75L13.75 9.25"/>
           </svg>
@@ -3267,19 +3298,10 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
           <span class="dock-active-bar" aria-hidden="true"></span>
         </a>
 
-        <!-- 3. 30-Day Plan -->
-        <a href="#roadmap" data-dock-target="roadmap" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
-          <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M5 12h4l2-5 4 10 2-5h2"/>
-          </svg>
-          <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">30-Day</span>
-          <span class="dock-active-bar" aria-hidden="true"></span>
-        </a>
-
         <!-- 4. Pricing & ROI -->
         <a href="#pricing" data-dock-target="pricing" class="mobile-dock-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral touch-manipulation">
           <svg class="w-[18px] h-[18px] shrink-0 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M4 18h16M7 14v4m5-8v8m5-12v12"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M12 7.5v9m2.75-7c0-1.1-1.23-1.75-2.75-1.75S9.25 8.4 9.25 9.5c0 1.25 1.25 1.65 2.75 2 1.5.35 2.75.75 2.75 2 0 1.1-1.23 1.75-2.75 1.75s-2.75-.65-2.75-1.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
           <span class="text-[10px] font-semibold tracking-[0.01em] leading-none whitespace-nowrap">Pricing</span>
           <span class="dock-active-bar" aria-hidden="true"></span>
@@ -3291,7 +3313,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 
       <!-- Right-Thumb Primary Conversion Key (Free AI Visibility Audit) -->
       <a href="#audit" data-dock-target="audit" aria-label="Get a Free AI Visibility Audit" class="mobile-dock-cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] touch-manipulation">
-        <svg class="w-[14px] h-[14px] shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="mobile-dock-cta-brand w-[14px] h-[14px] shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4.5 20L10.5 4H15L9 20H4.5Z" fill="#0B1120"/>
           <path d="M11.5 20L16 8H20.5L16 20H11.5Z" fill="#0B1120" fill-opacity="0.58"/>
         </svg>
@@ -3441,18 +3463,51 @@ function copyClaudePrompt(btn) {
     const hamburgerIcon = document.getElementById('hamburgerIcon');
     const closeIcon = document.getElementById('closeIcon');
     const bottomDock = document.querySelector('nav[aria-label="Mobile Bottom Navigation"]');
+    let isMobileMenuOpen = false;
+    let isMobileFormFocused = false;
+    let formFocusHideTimer = null;
+
+    function syncMobileDockVisibility() {
+        if (!bottomDock) return;
+        const shouldHide = isMobileMenuOpen || isMobileFormFocused;
+        bottomDock.classList.toggle('dock-hidden', shouldHide);
+        bottomDock.setAttribute('aria-hidden', shouldHide ? 'true' : 'false');
+    }
+
+    const auditFormEl = document.getElementById('auditForm');
+    if (auditFormEl) {
+        auditFormEl.addEventListener('focusin', (e) => {
+            if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'radio') {
+                if (formFocusHideTimer) clearTimeout(formFocusHideTimer);
+                isMobileFormFocused = true;
+                syncMobileDockVisibility();
+            }
+        });
+        auditFormEl.addEventListener('focusout', () => {
+            if (formFocusHideTimer) clearTimeout(formFocusHideTimer);
+            formFocusHideTimer = setTimeout(() => {
+                const active = document.activeElement;
+                isMobileFormFocused = Boolean(
+                    active &&
+                    auditFormEl.contains(active) &&
+                    /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) &&
+                    active.type !== 'radio'
+                );
+                syncMobileDockVisibility();
+            }, 120);
+        });
+    }
 
     function openMobileMenu() {
         if (!mobileMenu) return;
+        isMobileMenuOpen = true;
         mobileMenu.classList.remove('hidden');
         mobileMenu.classList.add('flex');
         if (mobileBackdrop) mobileBackdrop.classList.remove('hidden');
         if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
         if (closeIcon) closeIcon.classList.remove('hidden');
         if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
-        if (bottomDock) {
-            bottomDock.classList.add('hidden');
-        }
+        syncMobileDockVisibility();
         document.body.style.overflow = 'hidden';
         document.body.classList.add('overflow-hidden');
 
@@ -3463,15 +3518,14 @@ function copyClaudePrompt(btn) {
 
     function closeMobileMenu(restoreFocus = false) {
         if (!mobileMenu) return;
+        isMobileMenuOpen = false;
         mobileMenu.classList.add('hidden');
         mobileMenu.classList.remove('flex');
         if (mobileBackdrop) mobileBackdrop.classList.add('hidden');
         if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
         if (closeIcon) closeIcon.classList.add('hidden');
         if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
-        if (bottomDock) {
-            bottomDock.classList.remove('hidden');
-        }
+        syncMobileDockVisibility();
         document.body.style.overflow = '';
         document.body.classList.remove('overflow-hidden');
 
@@ -3572,7 +3626,51 @@ function copyClaudePrompt(btn) {
         });
     });
 
-    // Live AI Citation Breakdowns Tab Switcher (#results)
+    // Independent Category Teardowns 2-Tab Case Switcher (#results Part 02)
+    (function initCaseBreakdownTabs() {
+        const tabs = Array.from(document.querySelectorAll('[data-case-tab]'));
+        const panels = Array.from(document.querySelectorAll('[data-case-panel]'));
+        if (!tabs.length || !panels.length) return;
+
+        function selectCaseTab(selectedTab) {
+            const targetKey = selectedTab.getAttribute('data-case-tab');
+            tabs.forEach(tab => {
+                const isSelected = tab === selectedTab;
+                const isCoral = tab.getAttribute('data-case-tab') === 'crm-aio';
+                tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                tab.classList.toggle('bg-blue-500/20', isSelected && !isCoral);
+                tab.classList.toggle('text-blue-200', isSelected && !isCoral);
+                tab.classList.toggle('border-blue-400/35', isSelected && !isCoral);
+                tab.classList.toggle('bg-coral/20', isSelected && isCoral);
+                tab.classList.toggle('text-coral-light', isSelected && isCoral);
+                tab.classList.toggle('border-coral/40', isSelected && isCoral);
+                tab.classList.toggle('shadow-sm', isSelected);
+                tab.classList.toggle('font-semibold', isSelected);
+                tab.classList.toggle('text-slate-400', !isSelected);
+                tab.classList.toggle('hover:text-white', !isSelected);
+                tab.classList.toggle('border-transparent', !isSelected);
+                tab.classList.toggle('font-medium', !isSelected);
+            });
+            panels.forEach(panel => {
+                panel.classList.toggle('hidden', panel.getAttribute('data-case-panel') !== targetKey);
+            });
+        }
+
+        tabs.forEach((tab, idx) => {
+            tab.addEventListener('click', () => selectCaseTab(tab));
+            tab.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const step = (e.key === 'ArrowRight') ? 1 : -1;
+                    const nextIdx = (idx + step + tabs.length) % tabs.length;
+                    tabs[nextIdx].focus();
+                    selectCaseTab(tabs[nextIdx]);
+                }
+            });
+        });
+    })();
+
+    // Live AI Citation Breakdowns Inner Evidence Tab Switcher (#results)
     document.querySelectorAll('[data-breakdown-group]').forEach(group => {
         const tabs = Array.from(group.querySelectorAll('[data-breakdown-tab]'));
         const panels = Array.from(group.querySelectorAll('[data-breakdown-panel]'));
@@ -3942,6 +4040,12 @@ function copyClaudePrompt(btn) {
           return sec ? { link, sec, id } : null;
         }).filter(Boolean);
 
+        // Track #faq as an explicit landmark so #pricing clears cleanly while reading FAQ
+        const faqSection = document.getElementById('faq');
+        const dockLandmarks = faqSection
+          ? dockEntries.concat([{ link: null, sec: faqSection, id: 'faq' }])
+          : dockEntries.slice();
+
         let anchorTimer = null;
         let pendingTargetEl = null;
         let pendingNavOffset = 80;
@@ -4038,11 +4142,11 @@ function copyClaudePrompt(btn) {
             applyDesktopActive(nextDesktopId);
           }
 
-          if (dockEntries.length) {
+          if (dockLandmarks.length) {
             const dockTriggerY = Math.min(220, window.innerHeight * 0.35);
             const nextDockId = dockClickLockId !== null
               ? dockClickLockId
-              : resolveActiveLandmark(dockEntries, dockTriggerY);
+              : resolveActiveLandmark(dockLandmarks, dockTriggerY);
             applyDockActive(nextDockId);
           }
 
@@ -4198,7 +4302,7 @@ function copyClaudePrompt(btn) {
 
     <!-- 5. Floating Back-to-Top Button -->
     <button id="backToTopBtn" type="button" aria-label="Scroll back to top" 
-            class="fixed bottom-20 md:bottom-8 right-5 z-40 w-11 h-11 rounded-full bg-[#15213A]/95 hover:bg-coral border border-white/20 hover:border-coral text-white hover:text-[#0B1120] shadow-2xl flex items-center justify-center transition-[opacity,transform,background-color,border-color,color] duration-300 opacity-0 pointer-events-none translate-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]">
+            class="fixed bottom-24 md:bottom-8 right-4 md:right-5 z-40 w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#15213A]/95 hover:bg-coral border border-white/20 hover:border-coral text-white hover:text-[#0B1120] shadow-2xl flex items-center justify-center transition-[opacity,transform,background-color,border-color,color] duration-300 opacity-0 pointer-events-none translate-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]">
       <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
       </svg>
