@@ -14,6 +14,7 @@ function ensureFreshTailwindCss() {
   const inputCss = path.join(rootDir, 'assets/css/input.css');
   const outputCss = path.join(rootDir, 'assets/css/style.css');
   const indexHtml = path.join(rootDir, 'index.html');
+  const mainJs = path.join(rootDir, 'assets/js/main.js');
   const tailwindBin = path.join(rootDir, 'node_modules/.bin/tailwindcss');
 
   if (!fs.existsSync(inputCss) || !fs.existsSync(tailwindBin)) {
@@ -26,9 +27,10 @@ function ensureFreshTailwindCss() {
       const outStat = fs.statSync(outputCss);
       const inMtime = fs.statSync(inputCss).mtimeMs;
       const htmlMtime = fs.existsSync(indexHtml) ? fs.statSync(indexHtml).mtimeMs : 0;
+      const jsMtime = fs.existsSync(mainJs) ? fs.statSync(mainJs).mtimeMs : 0;
       const cssContent = fs.readFileSync(outputCss, 'utf8');
       if (
-        outStat.mtimeMs < Math.max(inMtime, htmlMtime) ||
+        outStat.mtimeMs < Math.max(inMtime, htmlMtime, jsMtime) ||
         !cssContent.includes('.sr-only') ||
         !cssContent.includes('min-\\[400px\\]')
       ) {
@@ -66,7 +68,7 @@ app.use(express.static(rootDir, {
     } else if (/\.(?:webp|png|jpg|jpeg|svg|ico)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
     } else if (/\.(?:css|js)$/i.test(filePath)) {
-      res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
+      res.setHeader('Cache-Control', 'no-cache');
     }
   }
 }));

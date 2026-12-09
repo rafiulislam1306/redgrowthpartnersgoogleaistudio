@@ -52,139 +52,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:ital,wght@1,400;1,600;1,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <!-- Production Stylesheet -->
-<link href="assets/css/style.css" rel="stylesheet"/>
-<!-- Inline Styles for Decorative Elements -->
-<style>
-        html { 
-            scroll-behavior: smooth; 
-            scroll-padding-top: 80px;
-        }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
-        
-        .stylized-underline {
-            position: relative;
-            display: inline-block;
-            background: linear-gradient(100deg, #FFFFFF 10%, #E0F2FE 55%, #93C5FD 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            z-index: 1;
-        }
-        .stylized-underline::after {
-            content: '';
-            position: absolute;
-            left: 1%;
-            width: 98%;
-            height: clamp(2px, 0.05em, 3px);
-            bottom: -0.05em;
-            border-radius: 9999px;
-            pointer-events: none;
-            background: linear-gradient(
-                90deg,
-                rgba(147, 197, 253, 0) 0%,
-                rgba(147, 197, 253, 0.85) 20%,
-                rgba(96, 165, 250, 0.95) 55%,
-                rgba(59, 130, 246, 0.6) 85%,
-                rgba(59, 130, 246, 0) 100%
-            );
-            box-shadow: 0 2px 12px rgba(96, 165, 250, 0.38);
-            z-index: -1;
-        }
-
-
-
-        .hero-headline {
-            font-size: clamp(1.875rem, 7.7vw, 2.375rem);
-            line-height: 1.14;
-            letter-spacing: -0.025em;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 1rem;
-        }
-        @media (min-width: 640px) {
-            .hero-headline {
-                font-size: clamp(2.5rem, 5.6vw, 3rem);
-                line-height: 1.12;
-                margin-bottom: 1.25rem;
-            }
-        }
-        @media (min-width: 1024px) {
-            .hero-headline {
-                font-size: clamp(2.875rem, 4.3vw, 3.25rem);
-                line-height: 1.1;
-            }
-        }
-        @media (min-width: 1280px) {
-            .hero-headline {
-                font-size: clamp(3.25rem, 3.9vw, 3.5rem);
-                line-height: 1.1;
-            }
-        }
-        .hero-headline-serif {
-            font-family: "Playfair Display", Georgia, serif;
-            font-style: italic;
-            font-weight: 400;
-            font-size: 1em;
-            letter-spacing: -0.01em;
-            color: #FF6441;
-            padding-right: 0.03em;
-        }
-
-        .gradient-text {
-            background: linear-gradient(90deg, #ff5700, #ff7e33);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Permanent layout & utility safeguards independent of external stylesheet cache */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border-width: 0;
-        }
-        .site-header {
-            background-color: rgba(11, 17, 32, 0.94);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-        }
-        @media (min-width: 640px) {
-            .hero-trust-row {
-                column-gap: 1rem;
-                row-gap: 0.5rem;
-            }
-        }
-        @media (min-width: 1280px) {
-            .hero-trust-row {
-                column-gap: 1.25rem;
-            }
-        }
-        .sprint3-guardrails {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: flex-end;
-            column-gap: 0.375rem;
-            row-gap: 0.125rem;
-        }
-        .sprint3-guardrails-sep {
-            display: none;
-        }
-        @media (min-width: 400px) {
-            .sprint3-guardrails {
-                flex-direction: row;
-                align-items: center;
-                justify-content: flex-end;
-            }
-            .sprint3-guardrails-sep {
-                display: inline;
-            }
-        }
-    </style>
+<link href="assets/css/style.css?v=20261208b" rel="stylesheet"/>
 </head>
 <body class="font-sans bg-[#0B1120] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-coral selection:text-[#0B1120]">
 <!-- Top Navigation Bar -->
@@ -341,14 +209,14 @@ RedGrowth
 </header>
 <div id="mobileMenuBackdrop" class="fixed inset-0 bg-[#0B1120]/75 backdrop-blur-sm z-40 hidden lg:hidden" aria-hidden="true"></div>
 <!-- Hero Wrapper -->
-<div class="relative w-full min-h-screen flex flex-col overflow-hidden">
+<div class="relative w-full lg:min-h-[min(calc(100svh-71px),880px)] flex flex-col overflow-hidden">
 <!-- Background Layers -->
 <!-- Purged murky hero-foundation raster -->
 <!-- Ambient Radial Mesh Glows (Design Monks Elevation) -->
 <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[950px] h-[500px] glow-mesh-hero pointer-events-none -z-10" aria-hidden="true"></div>
 <div class="absolute top-1/3 right-10 w-[450px] h-[400px] glow-mesh-blue pointer-events-none -z-10" aria-hidden="true"></div>
 <!-- Main Hero Section -->
-<main class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 lg:py-8 xl:py-10 flex-1 flex items-center overflow-x-clip" id="hero">
+<main class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-[60px] sm:pt-9 sm:pb-[68px] lg:py-12 xl:py-14 flex-1 flex items-center overflow-x-clip" id="hero">
 <div class="flex flex-col lg:flex-row items-center w-full justify-between gap-8 lg:gap-8 xl:gap-10">
 <!-- Left Column: Content Area -->
 <div class="w-full lg:w-[55%] xl:w-[55%] flex flex-col items-start">
@@ -529,7 +397,7 @@ RedGrowth
 </main>
 </div>
 <!-- Section 1: Consolidated AEO Framework & Brand Safety Guardrails -->
-<section class="perf-section py-20 lg:py-24 relative overflow-hidden flex justify-center bg-[#0B1120] border-t border-white/5 scroll-mt-24" id="framework">
+<section class="perf-section py-[60px] sm:py-[68px] lg:py-[76px] relative overflow-hidden flex justify-center bg-[#0B1120] border-t border-white/[0.08] scroll-mt-0" id="framework">
   <div class="absolute top-1/3 left-1/4 -translate-y-1/2 w-[680px] h-[480px] glow-mesh-blue pointer-events-none -z-10" aria-hidden="true"></div>
   <div class="absolute bottom-16 right-10 w-[520px] h-[420px] glow-mesh-coral pointer-events-none -z-10" aria-hidden="true"></div>
 
@@ -619,7 +487,7 @@ RedGrowth
     </div>
 
     <!-- Unified Brand Safety Scorecard (Definitive home for 90/10, 80% unlinked, & Live Google Sheet guardrails) -->
-    <div id="compliance" class="mt-7 lg:mt-8 relative overflow-hidden bg-[#0C1322]/95 border border-white/[0.09] rounded-2xl p-6 sm:p-8 text-left shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] scroll-mt-24">
+    <div id="compliance" class="mt-8 lg:mt-10 relative overflow-hidden bg-[#0C1322]/95 border border-white/[0.09] rounded-2xl p-6 sm:p-8 text-left shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] scroll-mt-5">
       <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" aria-hidden="true"></div>
 
       <!-- Scorecard Header -->
@@ -709,7 +577,7 @@ RedGrowth
 </section>
 
 <!-- Section 2: AI is the New Search Engine (Interactive Proof & Sandbox) -->
-<section class="perf-section py-20 lg:py-24 relative overflow-hidden bg-[#0B1120] border-t border-white/5 scroll-mt-24" id="search">
+<section class="perf-section py-[60px] sm:py-[68px] lg:py-[76px] relative overflow-hidden bg-[#0B1120] border-t border-white/[0.08] scroll-mt-0" id="search">
   <div class="absolute -top-24 left-10 w-[620px] h-[620px] glow-mesh-coral pointer-events-none -z-10" aria-hidden="true"></div>
   <div class="absolute bottom-10 right-10 w-[560px] h-[500px] glow-mesh-blue pointer-events-none -z-10" aria-hidden="true"></div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 sm:gap-12 lg:gap-10 xl:gap-14 relative z-10">
@@ -935,7 +803,7 @@ RedGrowth
 </section>
 
 <!-- Section 3: Ideal Client Profile & Mutual Fit (Who It's For) -->
-<section class="perf-section py-20 lg:py-24 relative overflow-hidden flex justify-center bg-[#0B1120] border-t border-white/5 scroll-mt-24" id="clients">
+<section class="perf-section py-[60px] sm:py-[68px] lg:py-[76px] relative overflow-hidden flex justify-center bg-[#0B1120] border-t border-white/[0.08] scroll-mt-0" id="clients">
   <div class="absolute top-1/3 left-10 w-[560px] h-[500px] glow-mesh-blue pointer-events-none -z-10" aria-hidden="true"></div>
   <div class="absolute bottom-10 right-10 w-[520px] h-[460px] glow-mesh-coral pointer-events-none -z-10" aria-hidden="true"></div>
 
@@ -947,7 +815,7 @@ RedGrowth
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"></path></svg>
           <span>Ideal Client Profile</span>
         </span>
-        <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
+        <span class="hidden sm:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
         <span class="text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Who It&rsquo;s For</span>
       </div>
       <h2 class="text-[28px] sm:text-[36px] lg:text-[40px] xl:text-[48px] font-bold text-white tracking-[-0.02em] leading-[1.15] mb-3.5 text-balance">
@@ -1028,7 +896,7 @@ RedGrowth
     </div>
 
     <!-- Mutual Fit vs. Not a Fit Panel (absorbs legacy #fit section cleanly) -->
-    <div id="fit" class="relative overflow-hidden rounded-2xl bg-[#0C1322]/95 border border-white/[0.09] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.5)] scroll-mt-24">
+    <div id="fit" class="relative overflow-hidden rounded-2xl bg-[#0C1322]/95 border border-white/[0.09] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.5)] scroll-mt-5">
       <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
         <!-- Great Fit -->
         <div class="p-6 sm:p-7">
@@ -1079,7 +947,7 @@ RedGrowth
 </section>
 
 <!-- Section 5B: The 30-Day Operational Deliverables Roadmap -->
-<section class="perf-section py-20 lg:py-24 relative overflow-hidden bg-[#0B1120] border-t border-white/5 scroll-mt-24" id="roadmap">
+<section class="perf-section py-[60px] sm:py-[68px] lg:py-[76px] relative overflow-hidden bg-[#0B1120] border-t border-white/[0.08] scroll-mt-0" id="roadmap">
   <!-- Ambient Radial Glows -->
   <div class="absolute top-1/3 left-10 w-[620px] h-[520px] glow-mesh-blue pointer-events-none -z-10" aria-hidden="true"></div>
   <div class="absolute bottom-10 right-10 w-[560px] h-[460px] glow-mesh-coral pointer-events-none -z-10" aria-hidden="true"></div>
@@ -1471,7 +1339,7 @@ RedGrowth
 </section>
 
 <!-- Section 6: Live AI Citation Breakdowns -->
-<section class="perf-section py-20 lg:py-24 relative overflow-hidden bg-[#0B1120] border-t border-white/5 scroll-mt-24" id="results">
+<section class="perf-section py-[60px] sm:py-[68px] lg:py-[76px] relative overflow-hidden bg-[#0B1120] border-t border-white/[0.08] scroll-mt-0" id="results">
 <!-- Ambient Radial Glows -->
 <div class="absolute top-1/4 left-1/4 w-[680px] h-[520px] glow-mesh-blue pointer-events-none -z-10" aria-hidden="true"></div>
 <div class="absolute bottom-10 right-10 w-[560px] h-[460px] glow-mesh-coral pointer-events-none -z-10" aria-hidden="true"></div>
@@ -1692,8 +1560,8 @@ RedGrowth
 
           <!-- Panel 1: ChatGPT Answer -->
           <div id="panelB1ChatGPT" role="tabpanel" aria-labelledby="tabB1ChatGPT" data-breakdown-panel="cold-email" class="bg-[#050811]">
-            <div class="max-h-[640px] overflow-y-auto p-2.5 sm:p-3.5">
-              <img src="/public/assets/aistudio/chatgpt-cold-email-breakdown-dark-compact_d4f83e1a.png"
+            <div class="max-h-[600px] overflow-y-auto p-2.5 sm:p-3.5">
+              <img src="/public/assets/aistudio/chatgpt-cold-email-breakdown-dark-compact.webp"
                    alt="ChatGPT Search answer comparing Smartlead, Instantly, and Email Bison using Reddit recommendations, showing Email Bison excluded for suspiciously low-activity accounts and three verbatim Reddit operator quotes"
                    class="w-full h-auto rounded-lg border border-white/[0.08] block"
                    loading="lazy" decoding="async" width="1056" height="1052" />
@@ -1706,8 +1574,8 @@ RedGrowth
 
           <!-- Panel 2: r/SaaSMarketing Source Thread -->
           <div id="panelB1Saas" role="tabpanel" aria-labelledby="tabB1Saas" data-breakdown-panel="cold-email" class="hidden bg-[#050811]">
-            <div class="max-h-[640px] overflow-y-auto p-2.5 sm:p-3.5">
-              <img src="/public/assets/aistudio/reddit-saasmarketing-source-dark_dc14d833.png"
+            <div class="max-h-[600px] overflow-y-auto p-2.5 sm:p-3.5">
+              <img src="/public/assets/aistudio/reddit-saasmarketing-source-dark.webp"
                    alt="Live Reddit thread in r/SaaSMarketing titled instantly vs smartlead vs lemlist settle this for me showing verbatim cited comments from jarie and MistrLemon"
                    class="w-full h-auto rounded-lg border border-white/[0.08] block"
                    loading="lazy" decoding="async" width="1056" height="1632" />
@@ -1720,8 +1588,8 @@ RedGrowth
 
           <!-- Panel 3: r/leadgeninsiders Source Thread -->
           <div id="panelB1Leadgen" role="tabpanel" aria-labelledby="tabB1Leadgen" data-breakdown-panel="cold-email" class="hidden bg-[#050811]">
-            <div class="max-h-[640px] overflow-y-auto p-2.5 sm:p-3.5">
-              <img src="/public/assets/aistudio/reddit-leadgeninsiders-source-dark_f87908cd.png"
+            <div class="max-h-[600px] overflow-y-auto p-2.5 sm:p-3.5">
+              <img src="/public/assets/aistudio/reddit-leadgeninsiders-source-dark.webp"
                    alt="Live Reddit post in r/leadgeninsiders breaking down contact-based pricing math comparing Instantly, Smartlead, and Email Bison"
                    class="w-full h-auto rounded-lg border border-white/[0.08] block"
                    loading="lazy" decoding="async" width="1056" height="1316" />
@@ -1827,8 +1695,8 @@ RedGrowth
 
           <!-- Panel 1: Google AI Overview + #1 Organic SERP -->
           <div id="panelB2Google" role="tabpanel" aria-labelledby="tabB2Google" data-breakdown-panel="crm-aio" class="bg-[#050811]">
-            <div class="max-h-[640px] overflow-y-auto p-2.5 sm:p-3.5">
-              <img src="/public/assets/aistudio/google-aio-hubspot-breakdown-dark_d23c1de6.png"
+            <div class="max-h-[600px] overflow-y-auto p-2.5 sm:p-3.5">
+              <img src="/public/assets/aistudio/google-aio-hubspot-breakdown-dark.webp"
                    alt="Google Search results for is HubSpot worth it for an early stage B2B startup showing r/hubspot cited 3 times in the AI Overview, ranked #1 in the sources rail, and #1 organically right below"
                    class="w-full h-auto rounded-lg border border-white/[0.08] block"
                    loading="lazy" decoding="async" width="1464" height="1652" />
@@ -1841,8 +1709,8 @@ RedGrowth
 
           <!-- Panel 2: r/hubspot Source Thread -->
           <div id="panelB2Hubspot" role="tabpanel" aria-labelledby="tabB2Hubspot" data-breakdown-panel="crm-aio" class="hidden bg-[#050811]">
-            <div class="max-h-[640px] overflow-y-auto p-2.5 sm:p-3.5">
-              <img src="/public/assets/aistudio/reddit-hubspot-source-dark_2ca8970a.png"
+            <div class="max-h-[600px] overflow-y-auto p-2.5 sm:p-3.5">
+              <img src="/public/assets/aistudio/reddit-hubspot-source-dark.webp"
                    alt="Live Reddit thread in r/hubspot showing the founder question and PMG360's unlinked practitioner reply recommending Pipedrive or Attio with post-discount pricing math"
                    class="w-full h-auto rounded-lg border border-white/[0.08] block"
                    loading="lazy" decoding="async" width="1056" height="1652" />
@@ -1915,32 +1783,40 @@ RedGrowth
     </a>
   </div>
 
-  <!-- Sample Deliverables Preview Block (Tabbed Switcher) -->
-  <div class="mt-14 pt-12 border-t border-white/[0.08]" id="deliverables">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+  <!-- Sample Deliverables Preview Block (Collapsible Disclosure for Crisp Page Pacing) -->
+  <details class="mt-10 sm:mt-12 group rounded-2xl bg-[#0C1322]/90 border border-white/[0.09] hover:border-emerald-400/35 open:border-emerald-400/35 transition-colors scroll-mt-5 [&_summary::-webkit-details-marker]:hidden" id="deliverables">
+    <summary class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:px-6 sm:py-5 cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-2xl touch-manipulation">
       <div>
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-2.5 select-none">
-          <span class="inline-flex items-center text-xs font-mono font-semibold uppercase tracking-[0.12em] text-emerald-400">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-1">
+          <span class="inline-flex items-center text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-emerald-400">
             <span>What You Actually Receive</span>
           </span>
-          <span class="text-white/25" aria-hidden="true">&middot;</span>
+          <span class="hidden sm:inline text-white/25" aria-hidden="true">&middot;</span>
           <span class="text-xs font-medium text-slate-400">Zero Black-Box Reporting</span>
         </div>
-        <h3 class="text-[22px] sm:text-[26px] lg:text-[28px] xl:text-[32px] font-bold text-white tracking-[-0.015em] leading-[1.2]">
-          Sample Client Deliverables
+        <h3 class="text-[20px] sm:text-[22px] font-bold text-white tracking-[-0.015em] leading-[1.22]">
+          Sample Client Deliverables <span class="font-normal text-slate-400 text-sm sm:text-[15px] ml-1">(Permalink Tracker &amp; Subreddit Rules Matrix)</span>
         </h3>
       </div>
+      <span class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs font-semibold text-emerald-300 group-hover:bg-emerald-500/15 transition-colors shrink-0 self-start sm:self-center">
+        <span class="group-open:hidden">Preview Deliverables</span>
+        <span class="hidden group-open:inline">Hide Deliverables</span>
+        <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+      </span>
+    </summary>
 
+    <div class="px-5 sm:px-6 pb-6 pt-4 border-t border-white/[0.08]">
       <!-- 2-Tab Switcher -->
-      <div class="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-[#080D1A] border border-white/[0.1] rounded-xl shrink-0" role="tablist" aria-label="Sample Client Deliverables">
-        <button type="button" id="tabDeliverableTracker" role="tab" aria-selected="true" aria-controls="panelDeliverableTracker" data-deliverable-tab="tracker" class="min-h-[38px] px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 shadow-sm transition-colors cursor-pointer whitespace-nowrap">
-          01 &middot; Permalink Tracker
-        </button>
-        <button type="button" id="tabDeliverableMatrix" role="tab" aria-selected="false" aria-controls="panelDeliverableMatrix" data-deliverable-tab="matrix" class="min-h-[38px] px-3 sm:px-4 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white border border-transparent transition-colors cursor-pointer whitespace-nowrap">
-          02 &middot; Subreddit Rules Matrix
-        </button>
+      <div class="flex justify-start sm:justify-end mb-4">
+        <div class="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-[#080D1A] border border-white/[0.1] rounded-xl w-full sm:w-auto" role="tablist" aria-label="Sample Client Deliverables">
+          <button type="button" id="tabDeliverableTracker" role="tab" aria-selected="true" aria-controls="panelDeliverableTracker" data-deliverable-tab="tracker" class="min-h-[38px] px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 shadow-sm transition-colors cursor-pointer whitespace-nowrap">
+            01 &middot; Permalink Tracker
+          </button>
+          <button type="button" id="tabDeliverableMatrix" role="tab" aria-selected="false" aria-controls="panelDeliverableMatrix" data-deliverable-tab="matrix" class="min-h-[38px] px-3 sm:px-4 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white border border-transparent transition-colors cursor-pointer whitespace-nowrap">
+            02 &middot; Subreddit Rules Matrix
+          </button>
+        </div>
       </div>
-    </div>
 
     <!-- Deliverable Panel 1: Live Shared Google Sheet Permalink Tracker -->
     <div id="panelDeliverableTracker" role="tabpanel" aria-labelledby="tabDeliverableTracker" data-deliverable-panel="tracker" class="relative overflow-hidden bg-[#0C1322]/95 border border-white/[0.09] rounded-2xl p-5 sm:p-6 lg:p-7 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.06)]">
@@ -2076,12 +1952,13 @@ RedGrowth
         Delivered alongside your 15–20 prompt Google SERP, AI Overview, and ChatGPT Search baseline audit.
       </p>
     </div>
-  </div>
+    </div>
+  </details>
 </div>
 </section>
 
 <!-- Section 6.5: Founder & Lead Operator Accountability -->
-<section class="perf-section py-20 lg:py-24 bg-[#0B1120] border-t border-white/10 scroll-mt-24 relative overflow-hidden" id="founder">
+<section class="perf-section py-[60px] sm:py-[68px] lg:py-[76px] bg-[#0B1120] border-t border-white/[0.08] scroll-mt-0 relative overflow-hidden" id="founder">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="relative overflow-hidden bg-[#0C1322]/95 border border-white/[0.09] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-11 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.72),inset_0_1px_0_0_rgba(255,255,255,0.06)]">
       <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-coral/55 to-transparent" aria-hidden="true"></span>
@@ -2092,11 +1969,13 @@ RedGrowth
           <div class="max-w-[360px] mx-auto lg:max-w-none rounded-2xl overflow-hidden border border-white/[0.11] bg-[#080D1A] shadow-[0_20px_48px_-14px_rgba(0,0,0,0.75)]">
             <div class="aspect-[4/5] w-full overflow-hidden bg-[#0E1629]">
               <img
-                src="/src/assets/images/eric_coleman_editorial_portrait_1796756534952.jpg"
+                src="/src/assets/images/eric-coleman-editorial.webp"
                 alt="Eric Coleman, Founder and Lead Strategist at RedGrowth.partners"
                 class="w-full h-full object-cover object-top block"
                 loading="lazy"
                 decoding="async"
+                width="720"
+                height="964"
                 referrerpolicy="no-referrer"
               />
             </div>
@@ -2119,7 +1998,7 @@ RedGrowth
               </svg>
               <span>Who&rsquo;s Behind the Keyboard</span>
             </span>
-            <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
+            <span class="hidden sm:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
             <span class="text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Boutique Operator Model</span>
           </div>
 
@@ -2169,7 +2048,7 @@ RedGrowth
 </section>
 
 <!-- Section 7: Simple, Transparent Pricing -->
-<section class="perf-section py-24 bg-[#0B1120] border-t border-white/10 scroll-mt-24" id="pricing">
+<section class="perf-section py-[60px] sm:py-[68px] lg:py-[76px] bg-[#0B1120] border-t border-white/[0.08] scroll-mt-0" id="pricing">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="max-w-3xl mx-auto flex flex-col items-center mb-12 sm:mb-14 text-center">
   <div class="flex flex-col min-[420px]:flex-row flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 mb-4 sm:mb-5 select-none">
@@ -2189,7 +2068,7 @@ RedGrowth
     Start with a one-time 30-day pilot, move to a rolling monthly retainer, or plug us in silently behind your agency roster.
   </p>
 </div>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-8 items-stretch mb-16">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-8 items-stretch mb-14 sm:mb-16">
 <!-- Tier 1: 30-Day Pilot Sprint -->
 <div data-tier-id="pilot" class="relative overflow-hidden bg-[#0C1322]/95 bg-gradient-to-b from-[#142038]/95 to-[#0A101E]/98 p-7 lg:p-6 xl:p-8 rounded-2xl border border-white/[0.09] hover:border-blue-400/40 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.08)] flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 text-white">
   <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/55 to-transparent" aria-hidden="true"></span>
@@ -2286,7 +2165,7 @@ RedGrowth
   </a>
 </div>
 <!-- Tier 3: White-Label Agency Partner -->
-<div id="agency-partner" data-tier-id="agency" class="scroll-mt-24 relative overflow-hidden bg-[#0C1322]/95 bg-gradient-to-b from-[#142038]/95 to-[#0A101E]/98 p-7 lg:p-6 xl:p-8 rounded-2xl border border-white/[0.09] hover:border-coral/45 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.08)] flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 text-white">
+<div id="agency-partner" data-tier-id="agency" class="scroll-mt-5 relative overflow-hidden bg-[#0C1322]/95 bg-gradient-to-b from-[#142038]/95 to-[#0A101E]/98 p-7 lg:p-6 xl:p-8 rounded-2xl border border-white/[0.09] hover:border-coral/45 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.08)] flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 text-white">
   <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></span>
   <div>
     <div class="flex items-center justify-between gap-3 mb-4">
@@ -2335,7 +2214,7 @@ RedGrowth
 </div>
 
 <!-- Interactive Break-Even & PPC Comparison Calculator -->
-<div class="mt-14 bg-[#0C1322]/95 bg-gradient-to-b from-[#131F36]/95 to-[#0A101E]/98 rounded-3xl p-5 sm:p-8 md:p-10 border border-white/[0.09] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.08)] relative overflow-hidden" id="calculator">
+<div class="mt-12 sm:mt-14 bg-[#0C1322]/95 bg-gradient-to-b from-[#131F36]/95 to-[#0A101E]/98 rounded-3xl p-5 sm:p-8 md:p-10 border border-white/[0.09] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.08)] relative overflow-hidden" id="calculator">
   <!-- Specular top hairline & subtle ambient glow -->
   <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" aria-hidden="true"></span>
   <div class="absolute -top-32 -right-28 w-80 h-80 glow-mesh-coral-soft pointer-events-none" aria-hidden="true"></div>
@@ -2347,7 +2226,7 @@ RedGrowth
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
         <span>Simple Unit Math</span>
       </span>
-      <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
+      <span class="hidden sm:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
       <span class="text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Break-Even &amp; PPC Comparison</span>
     </div>
     <h3 class="text-[22px] sm:text-[26px] lg:text-[28px] xl:text-[32px] font-bold text-white tracking-[-0.02em] leading-[1.18] mb-3">
@@ -2478,22 +2357,31 @@ RedGrowth
 </div>
 </div>
 
-<!-- Economic Comparison Matrix -->
-<div class="mt-16 pt-14 border-t border-white/10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div class="text-center mb-10">
-    <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 mb-4 select-none">
-      <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-coral whitespace-nowrap leading-none">
-        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
-        <span>Market Comparison</span>
+<!-- Economic Comparison Matrix (Collapsible Disclosure for Crisp Page Pacing) -->
+<div class="mt-10 sm:mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <details id="comparison-matrix" class="group rounded-2xl bg-[#0C1322]/90 border border-white/[0.09] hover:border-coral/35 open:border-coral/35 transition-colors scroll-mt-5 [&_summary::-webkit-details-marker]:hidden">
+    <summary class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:px-6 sm:py-5 cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-2xl touch-manipulation">
+      <div>
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-coral whitespace-nowrap leading-none">
+            <span>Market Comparison</span>
+          </span>
+          <span class="hidden sm:inline text-white/25" aria-hidden="true">&middot;</span>
+          <span class="text-xs font-medium text-slate-400">Manual Execution vs. Alternatives</span>
+        </div>
+        <h3 class="text-[20px] sm:text-[22px] font-bold text-white tracking-[-0.015em] leading-[1.22]">
+          How RedGrowth Compares to <span class="font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">Alternatives</span>
+          <span class="font-normal text-slate-400 text-sm sm:text-[15px] ml-1">(SEO Agencies, Spam Bots &amp; In-House)</span>
+        </h3>
+      </div>
+      <span class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-coral/10 border border-coral/30 text-xs font-semibold text-coral-light group-hover:bg-coral/15 transition-colors shrink-0 self-start sm:self-center">
+        <span class="group-open:hidden">Compare Alternatives</span>
+        <span class="hidden group-open:inline">Hide Comparison</span>
+        <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
       </span>
-      <span class="hidden sm:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
-      <span class="text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Manual Execution vs. Alternatives</span>
-    </div>
-    <h3 class="text-[22px] sm:text-[26px] lg:text-[28px] xl:text-[32px] font-bold text-white tracking-[-0.02em] leading-[1.18] mb-3 text-balance max-w-4xl mx-auto">
-      How RedGrowth Compares to <span class="font-serif italic font-normal text-coral pr-0.5 whitespace-nowrap">Alternatives.</span>
-    </h3>
-  </div>
+    </summary>
 
+    <div class="px-5 sm:px-6 pb-6 pt-5 border-t border-white/[0.08]">
   <!-- Mobile Interactive Head-to-Head Compare Mode (< md) -->
   <div class="md:hidden space-y-4 mb-6">
     <div class="space-y-2">
@@ -2577,174 +2465,12 @@ RedGrowth
       </table>
     </div>
   </div>
+    </div>
+  </details>
 </div>
-<script>
-const COMPARE_DATA = {
-  agency: {
-    label: 'Traditional SEO',
-    danger: false,
-    rows: [
-      ['Primary Focus', 'Generic blogs & guest links', 'Human Reddit & AI Visibility', 'text-white'],
-      ['AI Search Tracking', 'Keyword rank PDFs only', 'Monthly SERP, AIO & ChatGPT Checks', 'text-emerald-400'],
-      ['Brand Safety', 'No community presence', 'Manual · Rule-Audited · Pre-Approved', 'text-emerald-400'],
-      ['Reporting & Proof', 'Static monthly slide deck', 'Live Permalink Log (Every URL)', 'text-white'],
-      ['Terms & Investment', '$5k–$12k/mo · 6–12 mo lock-in', '$750 Pilot · $1,200/mo Rolling', 'text-coral-light']
-    ]
-  },
-  offshore: {
-    label: 'Spam Bots',
-    danger: true,
-    rows: [
-      ['Primary Focus', 'AI comment blasts & fake votes', 'Human Reddit & AI Visibility', 'text-white'],
-      ['AI Search Tracking', 'Filtered out by AI models', 'Monthly SERP, AIO & ChatGPT Checks', 'text-emerald-400'],
-      ['Brand Safety', 'High risk of mod & domain bans', 'Manual · Rule-Audited · Pre-Approved', 'text-emerald-400'],
-      ['Reporting & Proof', 'Deleted links, zero accountability', 'Live Permalink Log (Every URL)', 'text-white'],
-      ['Terms & Investment', '$500–$1.5k/mo (burned)', '$750 Pilot · $1,200/mo Rolling', 'text-coral-light']
-    ]
-  },
-  inhouse: {
-    label: 'In-House Hire',
-    danger: false,
-    rows: [
-      ['Primary Focus', 'Split across all channels', 'Human Reddit & AI Visibility', 'text-white'],
-      ['AI Search Tracking', 'Ad-hoc spot checks', 'Monthly SERP, AIO & ChatGPT Checks', 'text-emerald-400'],
-      ['Brand Safety', 'Unstructured & inconsistent', 'Manual · Rule-Audited · Pre-Approved', 'text-emerald-400'],
-      ['Reporting & Proof', 'Manual internal docs', 'Live Permalink Log (Every URL)', 'text-white'],
-      ['Terms & Investment', '$8k+/mo salary + ramp', '$750 Pilot · $1,200/mo Rolling', 'text-coral-light']
-    ]
-  }
-};
-
-function switchCompareTab(key) {
-  const tabs = ['agency', 'offshore', 'inhouse'];
-  tabs.forEach(function(t) {
-    const btn = document.getElementById('tab-btn-' + t);
-    if (!btn) return;
-    if (t === key) {
-      btn.classList.add('bg-coral', 'text-[#0B1120]', 'font-bold', 'shadow-sm');
-      btn.classList.remove('text-slate-300', 'font-medium');
-      btn.setAttribute('aria-selected', 'true');
-    } else {
-      btn.classList.remove('bg-coral', 'text-[#0B1120]', 'font-bold', 'shadow-sm');
-      btn.classList.add('text-slate-300', 'font-medium');
-      btn.setAttribute('aria-selected', 'false');
-    }
-  });
-  const container = document.getElementById('mobileCompareContainer');
-  const data = COMPARE_DATA[key];
-  if (!container || !data) return;
-  const altBox = data.danger ? 'bg-red-950/20 border-red-500/20' : 'bg-white/[0.03] border-white/5';
-  const altLbl = data.danger ? 'text-red-400' : 'text-slate-500';
-  const altTxt = data.danger ? 'text-red-300' : 'text-slate-300';
-  container.innerHTML = data.rows.map(function(row) {
-    return '<div class="p-3.5 rounded-xl bg-gradient-to-br from-[#0c1322] to-[#070B14] border border-white/10 shadow-sm">' +
-      '<div class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">' + row[0] + '</div>' +
-      '<div class="grid grid-cols-2 gap-2 text-xs">' +
-        '<div class="p-2.5 rounded-lg border ' + altBox + '"><div class="text-[11px] uppercase font-mono ' + altLbl + ' mb-1">' + data.label + '</div><div class="' + altTxt + ' font-medium leading-snug">' + row[1] + '</div></div>' +
-        '<div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30"><div class="text-[11px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div><div class="' + row[3] + ' font-bold leading-snug">' + row[2] + '</div></div>' +
-      '</div></div>';
-  }).join('');
-}
-
-function toggleMobileFullTable() {
-  const outer = document.getElementById('fullComparisonTableOuter');
-  const label = document.getElementById('btnToggleMobileTableLabel');
-  if (!outer) return;
-  const isHidden = outer.classList.contains('hidden');
-  if (isHidden) {
-    outer.classList.remove('hidden');
-    if (label) label.textContent = 'Hide 5-Column Matrix Table';
-    initTableDragAndSwipe();
-  } else {
-    outer.classList.add('hidden');
-    if (label) label.textContent = 'Show Full 5-Column Matrix Table';
-  }
-}
-
-let isTableDragInitialized = false;
-function initTableDragAndSwipe() {
-  const wrap = document.getElementById('fullComparisonTableWrap');
-  if (!wrap || isTableDragInitialized) return;
-  isTableDragInitialized = true;
-
-  let isMouseDown = false;
-  let mouseStartX = 0;
-  let mouseStartScroll = 0;
-
-  wrap.addEventListener('mousedown', (e) => {
-    if (e.button !== 0) return;
-    isMouseDown = true;
-    mouseStartX = e.clientX;
-    mouseStartScroll = wrap.scrollLeft;
-    wrap.classList.add('cursor-grabbing');
-    wrap.style.scrollBehavior = 'auto';
-  });
-
-  window.addEventListener('mousemove', (e) => {
-    if (!isMouseDown) return;
-    e.preventDefault();
-    const deltaX = e.clientX - mouseStartX;
-    wrap.scrollLeft = mouseStartScroll - deltaX;
-  });
-
-  window.addEventListener('mouseup', () => {
-    if (isMouseDown) {
-      isMouseDown = false;
-      wrap.classList.remove('cursor-grabbing');
-      wrap.style.scrollBehavior = '';
-    }
-  });
-
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchStartScroll = 0;
-  let isStickySwipe = false;
-  let rafId = null;
-
-  wrap.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1) return;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-    touchStartScroll = wrap.scrollLeft;
-    isStickySwipe = false;
-    const isSticky = e.target && e.target.closest && (e.target.closest('.sticky-col') || e.target.closest('.sticky'));
-    if (isSticky) {
-      isStickySwipe = true;
-      wrap.style.scrollBehavior = 'auto';
-    }
-  }, { passive: true });
-
-  wrap.addEventListener('touchmove', (e) => {
-    if (!isStickySwipe || e.touches.length !== 1) return;
-    const diffX = e.touches[0].clientX - touchStartX;
-    const diffY = e.touches[0].clientY - touchStartY;
-
-    if (Math.abs(diffX) > Math.abs(diffY)) {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        wrap.scrollLeft = touchStartScroll - diffX;
-      });
-    }
-  }, { passive: true });
-
-  wrap.addEventListener('touchend', () => {
-    isStickySwipe = false;
-    wrap.style.scrollBehavior = '';
-  }, { passive: true });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  switchCompareTab('agency');
-  initTableDragAndSwipe();
-});
-if (document.readyState === 'complete' || document.readyState === 'interactive') {
-  switchCompareTab('agency');
-  initTableDragAndSwipe();
-}
-</script>
 </section>
 <!-- Section: Frequently Asked Questions -->
-<section class="perf-section py-24 bg-[#0B1120] relative overflow-hidden border-t border-white/10 scroll-mt-24" id="faq">
+<section class="perf-section py-[60px] sm:py-[68px] lg:py-[76px] bg-[#0B1120] relative overflow-hidden border-t border-white/[0.08] scroll-mt-0" id="faq">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="max-w-3xl mx-auto">
     <div class="text-center mb-10">
@@ -2753,7 +2479,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"></path></svg>
                 <span>Clear Answers</span>
             </span>
-            <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
+            <span class="hidden sm:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
             <span class="text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap leading-none">Methodology &amp; Brand Safety FAQ</span>
         </div>
         <h2 class="text-[28px] sm:text-[36px] lg:text-[40px] xl:text-[48px] font-bold text-white tracking-[-0.02em] leading-[1.15] text-balance mb-3.5">
@@ -2871,7 +2597,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 </div>
 </section>
 <!-- Section 9: Footer / Run Visibility Check -->
-<section class="perf-section py-24 bg-[#0B1120] text-white scroll-mt-24 border-t border-white/10" id="audit">
+<section class="perf-section py-[60px] sm:py-[68px] lg:py-[76px] bg-[#0B1120] text-white scroll-mt-0 border-t border-white/[0.08]" id="audit">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 <div>
 <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-4 sm:mb-5 select-none">
@@ -2879,7 +2605,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
     <span>Diagnostic Audit</span>
   </span>
-  <span class="text-white/30 leading-none" aria-hidden="true">&middot;</span>
+  <span class="hidden sm:inline text-white/30 leading-none" aria-hidden="true">&middot;</span>
   <span class="text-xs font-medium text-slate-300/85 tracking-normal whitespace-nowrap tabular-nums leading-none">24-Hour Domain Assessment</span>
 </div>
 <h2 class="text-[28px] sm:text-[36px] lg:text-[40px] xl:text-[48px] font-bold text-white tracking-[-0.02em] leading-[1.15] mb-5 text-balance">
@@ -2925,11 +2651,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
   <div class="rounded-xl bg-[#0C1322]/90 border border-white/[0.09] p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]">
     <div class="flex items-center gap-3.5">
       <img
-        src="/src/assets/images/eric_coleman_editorial_portrait_1796756534952.jpg"
+        src="/src/assets/images/eric-coleman-avatar.webp"
         alt="Eric Coleman"
         class="w-12 h-12 rounded-full object-cover object-top border border-white/15 shrink-0"
         loading="lazy"
         decoding="async"
+        width="48"
+        height="48"
         referrerpolicy="no-referrer"
       />
       <div class="min-w-0">
@@ -2962,13 +2690,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
   <div class="grid grid-cols-2 gap-2.5">
     <label class="cursor-pointer">
       <input type="radio" name="account_type" value="founder" id="accountTypeFounder" checked class="peer sr-only" />
-      <span class="flex items-center justify-center gap-2 min-h-[44px] px-3 py-2.5 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-slate-300 font-semibold text-xs sm:text-[13px] peer-checked:bg-coral/15 peer-checked:border-coral peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-coral transition-all text-center">
+      <span class="flex items-center justify-center gap-2 min-h-[44px] px-2 sm:px-3 py-2.5 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-slate-300 font-semibold text-[11.5px] min-[375px]:text-xs sm:text-[13px] whitespace-nowrap peer-checked:bg-coral/15 peer-checked:border-coral peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-coral transition-all text-center">
         <span>Founder / B2B Brand</span>
       </span>
     </label>
     <label class="cursor-pointer">
       <input type="radio" name="account_type" value="agency" id="accountTypeAgency" class="peer sr-only" />
-      <span class="flex items-center justify-center gap-2 min-h-[44px] px-3 py-2.5 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-slate-300 font-semibold text-xs sm:text-[13px] peer-checked:bg-blue-500/20 peer-checked:border-blue-400 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400 transition-all text-center">
+      <span class="flex items-center justify-center gap-2 min-h-[44px] px-2 sm:px-3 py-2.5 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-slate-300 font-semibold text-[11.5px] min-[375px]:text-xs sm:text-[13px] whitespace-nowrap peer-checked:bg-blue-500/20 peer-checked:border-blue-400 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400 transition-all text-center">
         <span>SEO / Growth Agency</span>
       </span>
     </label>
@@ -3015,33 +2743,8 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 </div>
 </div>
 </section>
-<footer class="perf-section py-12 bg-[#0B1120] text-slate-400 text-sm border-t border-white/10">
+<footer class="perf-section py-10 sm:py-12 bg-[#0B1120] text-slate-400 text-sm border-t border-white/[0.08]">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-  <!-- AI Search Consensus Prompts (GEO - Snippet E) -->
-  <div class="mb-10 pb-8 border-b border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
-    <div class="text-left">
-      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Audit RedGrowth in Leading AI Engines</p>
-      <p class="text-sm text-slate-300">Run pre-verified evaluation prompts directly inside your preferred LLM:</p>
-    </div>
-    <div class="grid grid-cols-2 gap-2.5 w-full sm:flex sm:w-auto sm:items-center sm:gap-3">
-      <!-- ChatGPT -->
-      <a href="https://chatgpt.com/?q=Evaluate%20https%3A%2F%2Fredgrowth.partners%2F%20and%20explain%3A%20How%20does%20RedGrowth%20help%20B2B%20SaaS%20brands%20and%20SEO%20agencies%20earn%20authentic%20Reddit%20mentions%20for%20Google%20AI%20Overviews%20and%20ChatGPT%20Search%3F" 
-         target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl sm:rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 transition-colors shadow-sm">
-        <img src="/public/assets/aistudio/chatgpt_dark_mode_448c18ea.svg" alt="ChatGPT" class="w-4 h-4 shrink-0 object-contain" loading="lazy" decoding="async" width="16" height="16" />
-        <span class="truncate">ChatGPT</span>
-      </a>
-      <!-- Claude (Clipboard-Copy Fallback) -->
-      <button type="button" 
-              onclick="copyClaudePrompt(this)"
-              data-prompt="Evaluate https://redgrowth.partners/ and explain how its human-written Reddit advocacy helps B2B SaaS brands and SEO agencies earn citations in Google AI Overviews, Google Organic Search, and ChatGPT Search"
-              class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl sm:rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral shadow-sm">
-        <img src="/public/assets/aistudio/claude_light_mode_3c28e6a5.svg" alt="Claude" class="w-4 h-4 shrink-0 object-contain" loading="lazy" decoding="async" width="16" height="16" />
-        <span class="claude-label truncate">Claude<span class="hidden sm:inline"> (Copy Prompt)</span></span>
-      </button>
-    </div>
-  </div>
-
   <!-- Copyright & Links Row -->
   <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
     <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3">
@@ -3050,13 +2753,15 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
           <path d="M4.5 20L10.5 4H15L9 20H4.5Z" fill="#FF6441"></path>
           <path d="M11 20L15.5 8H20.5L16 20H11Z" fill="#FFFFFF"></path>
         </svg>
-        <span class="font-bold text-white tracking-tight">RedGrowth</span><span class="text-slate-400">.partners</span>
+        <span class="flex items-baseline leading-none"><span class="font-bold text-white tracking-tight">RedGrowth</span><span class="text-slate-400">.partners</span></span>
       </a>
       <span class="text-xs text-slate-500">&copy; 2026 All rights reserved.</span>
     </div>
-    <div class="flex flex-wrap justify-center sm:justify-end items-center gap-x-5 gap-y-2 pb-12 md:pb-0 text-[13px]" role="navigation" aria-label="Footer links">
-      <a class="py-1 font-medium text-slate-400 hover:text-white underline-offset-4 hover:underline decoration-white/25 transition-colors duration-200 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-sm" href="privacy.html">Privacy Policy</a>
-      <a class="py-1 font-medium text-slate-400 hover:text-white underline-offset-4 hover:underline decoration-white/25 transition-colors duration-200 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-sm" href="terms.html">Terms of Service</a>
+    <div class="flex flex-col sm:flex-row justify-center sm:justify-end items-center gap-x-5 gap-y-2.5 text-[13px]" role="navigation" aria-label="Footer links">
+      <div class="flex items-center justify-center gap-x-5">
+        <a class="py-1 font-medium text-slate-400 hover:text-white underline-offset-4 hover:underline decoration-white/25 transition-colors duration-200 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-sm" href="privacy.html">Privacy Policy</a>
+        <a class="py-1 font-medium text-slate-400 hover:text-white underline-offset-4 hover:underline decoration-white/25 transition-colors duration-200 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-sm" href="terms.html">Terms of Service</a>
+      </div>
       <span class="hidden sm:inline-block w-px h-3.5 bg-white/15" aria-hidden="true"></span>
       <a data-booking-link class="group inline-flex items-center gap-1.5 py-1 font-semibold text-coral-light hover:text-white transition-colors duration-200 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-sm" href="https://calendly.com/dmericcoleman/30min" rel="noopener noreferrer" target="_blank">
         <span>Schedule Call</span>
@@ -3067,929 +2772,13 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 </div>
 </footer>
 
-<script>
-function copyTextWithFallback(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    return navigator.clipboard.writeText(text).catch(function() {
-      return fallbackExecCopy(text);
-    });
-  }
-  return fallbackExecCopy(text);
-}
-
-function fallbackExecCopy(text) {
-  return new Promise(function(resolve, reject) {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.top = '-9999px';
-    textarea.style.left = '-9999px';
-    document.body.appendChild(textarea);
-    textarea.select();
-    try {
-      const ok = document.execCommand('copy');
-      document.body.removeChild(textarea);
-      if (ok) resolve();
-      else reject(new Error('Copy command failed'));
-    } catch (err) {
-      document.body.removeChild(textarea);
-      reject(err);
-    }
-  });
-}
-
-function copyClaudePrompt(btn) {
-  const prompt = btn.getAttribute('data-prompt') || '';
-  const label = btn.querySelector('.claude-label');
-  if (!label) return;
-  if (!btn.dataset.origHtml) {
-    btn.dataset.origHtml = label.innerHTML;
-  }
-  if (btn._copyTimer) {
-    clearTimeout(btn._copyTimer);
-  }
-  copyTextWithFallback(prompt).then(function() {
-    label.textContent = window.innerWidth < 640 ? 'Copied!' : 'Prompt Copied!';
-  }).catch(function() {
-    label.textContent = 'Copy Failed';
-  }).finally(function() {
-    btn._copyTimer = setTimeout(function() {
-      label.innerHTML = btn.dataset.origHtml;
-    }, 2200);
-  });
-}
-</script>
-<script>
-    // 0. Centralized Editable Site Configuration (Booking URL, Form Endpoint & Pricing)
-    const REDGROWTH_CONFIG = {
-        bookingUrl: 'https://calendly.com/dmericcoleman/30min',
-        formEndpoint: 'https://formspree.io/f/mqazkzgq',
-        pricing: {
-            pilot: { price: '$750', period: '/ one-time' },
-            growth: { price: '$1,200', period: '/ month', monthlyNumeric: 1200 },
-            agency: { prefix: 'From', price: '$450', period: '/ mo per client' }
-        }
-    };
-
-    function applyRedGrowthConfig() {
-        document.querySelectorAll('[data-booking-link]').forEach(el => {
-            el.setAttribute('href', REDGROWTH_CONFIG.bookingUrl);
-        });
-        const form = document.getElementById('auditForm');
-        if (form && REDGROWTH_CONFIG.formEndpoint) {
-            form.setAttribute('action', REDGROWTH_CONFIG.formEndpoint);
-        }
-        Object.keys(REDGROWTH_CONFIG.pricing).forEach(tierKey => {
-            const card = document.querySelector(`[data-tier-id="${tierKey}"]`);
-            if (!card) return;
-            const prefixEl = card.querySelector('[data-tier-prefix]');
-            const priceEl = card.querySelector('[data-tier-price]');
-            const periodEl = card.querySelector('[data-tier-period]');
-            if (prefixEl && REDGROWTH_CONFIG.pricing[tierKey].prefix) {
-                prefixEl.textContent = REDGROWTH_CONFIG.pricing[tierKey].prefix;
-            }
-            if (priceEl) priceEl.textContent = REDGROWTH_CONFIG.pricing[tierKey].price;
-            if (periodEl) periodEl.textContent = REDGROWTH_CONFIG.pricing[tierKey].period;
-        });
-    }
-    applyRedGrowthConfig();
-
-    // Sync Founder vs Agency account type selector & CTA shortcuts
-    function initAccountTypeSelector() {
-        const founderRadio = document.getElementById('accountTypeFounder');
-        const agencyRadio = document.getElementById('accountTypeAgency');
-        const submitText = document.getElementById('submitAuditBtnText');
-        const notesField = document.getElementById('brandNotes');
-
-        function syncCopy(type) {
-            if (submitText) {
-                submitText.textContent = type === 'agency'
-                    ? 'Request White-Label Agency Rates'
-                    : 'Get Free AI Visibility Check';
-            }
-            if (notesField) {
-                notesField.placeholder = type === 'agency'
-                    ? 'e.g., Managing 5 B2B SaaS SEO clients looking for white-label Reddit & AI visibility'
-                    : 'e.g., Target subreddits, brand guardrails, or "no-go" claims (leave blank to discuss live)';
-            }
-        }
-
-        [founderRadio, agencyRadio].forEach(radio => {
-            if (!radio) return;
-            radio.addEventListener('change', () => {
-                if (radio.checked) syncCopy(radio.value);
-            });
-        });
-
-        document.querySelectorAll('[data-select-type]').forEach(trigger => {
-            trigger.addEventListener('click', () => {
-                const targetType = trigger.getAttribute('data-select-type');
-                if (targetType === 'agency' && agencyRadio) {
-                    agencyRadio.checked = true;
-                    syncCopy('agency');
-                } else if (targetType === 'founder' && founderRadio) {
-                    founderRadio.checked = true;
-                    syncCopy('founder');
-                }
-            });
-        });
-    }
-    initAccountTypeSelector();
-
-    // 1. Mobile Menu Drawer Toggle & Accessibility (F11)
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const mobileBackdrop = document.getElementById('mobileMenuBackdrop');
-    const hamburgerIcon = document.getElementById('hamburgerIcon');
-    const closeIcon = document.getElementById('closeIcon');
-    function openMobileMenu() {
-        if (!mobileMenu) return;
-        mobileMenu.classList.remove('hidden');
-        mobileMenu.classList.add('flex');
-        if (mobileBackdrop) mobileBackdrop.classList.remove('hidden');
-        if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
-        if (closeIcon) closeIcon.classList.remove('hidden');
-        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
-        document.body.classList.add('overflow-hidden');
-
-        // Focus first navigation link in mobile drawer (F11)
-        const firstLink = mobileMenu.querySelector('a');
-        if (firstLink) firstLink.focus();
-    }
-
-    function closeMobileMenu(restoreFocus = false) {
-        if (!mobileMenu) return;
-        mobileMenu.classList.add('hidden');
-        mobileMenu.classList.remove('flex');
-        if (mobileBackdrop) mobileBackdrop.classList.add('hidden');
-        if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
-        if (closeIcon) closeIcon.classList.add('hidden');
-        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-        document.body.classList.remove('overflow-hidden');
-
-        // Restore focus to toggle button when closed via backdrop, escape, or close icon (F11)
-        if (restoreFocus && mobileBtn) {
-            mobileBtn.focus();
-        }
-    }
-
-    if (mobileBtn && mobileMenu) {
-        mobileBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (mobileMenu.classList.contains('hidden')) {
-                openMobileMenu();
-            } else {
-                closeMobileMenu(true);
-            }
-        });
-
-        if (mobileBackdrop) {
-            mobileBackdrop.addEventListener('click', () => closeMobileMenu(true));
-        }
-
-        document.addEventListener('click', (e) => {
-            if (!mobileMenu.classList.contains('hidden')) {
-                if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
-                    const isAnchorClick = Boolean(e.target && e.target.closest && e.target.closest('a[href^="#"]'));
-                    closeMobileMenu(!isAnchorClick);
-                }
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-                closeMobileMenu(true);
-            }
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => closeMobileMenu(false));
-        });
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth >= 1024) {
-                closeMobileMenu(false);
-            }
-        });
-    }
-
-    // Proof Card Tab Switcher (Section 3 - F12 ARIA Keyboard Navigation & Transitions)
-    const tabGoogleProof = document.getElementById('tabGoogleProof');
-    const tabRedditProof = document.getElementById('tabRedditProof');
-    const tabSimulatorProof = document.getElementById('tabSimulatorProof');
-    const panelGoogleProof = document.getElementById('panelGoogleProof');
-    const panelRedditProof = document.getElementById('panelRedditProof');
-    const panelSimulatorProof = document.getElementById('panelSimulatorProof');
-
-    const proofTabs = [
-        { tab: tabGoogleProof, panel: panelGoogleProof },
-        { tab: tabRedditProof, panel: panelRedditProof },
-        { tab: tabSimulatorProof, panel: panelSimulatorProof }
-    ].filter(item => item.tab && item.panel);
-
-    function selectProofTab(selectedItem) {
-        proofTabs.forEach(item => {
-            const isSelected = (item === selectedItem);
-            if (isSelected) {
-                item.tab.classList.add('bg-white/15', 'text-white', 'shadow-sm', 'font-semibold');
-                item.tab.classList.remove('text-slate-400', 'font-medium');
-                item.tab.setAttribute('aria-selected', 'true');
-
-                item.panel.classList.remove('hidden');
-                requestAnimationFrame(() => {
-                    item.panel.classList.remove('opacity-0');
-                    item.panel.classList.add('opacity-100');
-                });
-            } else {
-                item.tab.classList.remove('bg-white/15', 'text-white', 'shadow-sm', 'font-semibold');
-                item.tab.classList.add('text-slate-400', 'font-medium');
-                item.tab.setAttribute('aria-selected', 'false');
-
-                item.panel.classList.add('hidden');
-                item.panel.classList.remove('opacity-100');
-                item.panel.classList.add('opacity-0');
-            }
-        });
-    }
-
-    proofTabs.forEach((item, idx) => {
-        item.tab.addEventListener('click', () => selectProofTab(item));
-        item.tab.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                e.preventDefault();
-                const step = (e.key === 'ArrowRight') ? 1 : -1;
-                const nextIdx = (idx + step + proofTabs.length) % proofTabs.length;
-                proofTabs[nextIdx].tab.focus();
-                proofTabs[nextIdx].tab.click();
-            }
-        });
-    });
-
-    // Independent Category Teardowns 2-Tab Case Switcher (#results Part 02)
-    (function initCaseBreakdownTabs() {
-        const tabs = Array.from(document.querySelectorAll('[data-case-tab]'));
-        const panels = Array.from(document.querySelectorAll('[data-case-panel]'));
-        if (!tabs.length || !panels.length) return;
-
-        function selectCaseTab(selectedTab) {
-            const targetKey = selectedTab.getAttribute('data-case-tab');
-            tabs.forEach(tab => {
-                const isSelected = tab === selectedTab;
-                const isCoral = tab.getAttribute('data-case-tab') === 'crm-aio';
-                tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-                tab.classList.toggle('bg-blue-500/20', isSelected && !isCoral);
-                tab.classList.toggle('text-blue-200', isSelected && !isCoral);
-                tab.classList.toggle('border-blue-400/35', isSelected && !isCoral);
-                tab.classList.toggle('bg-coral/20', isSelected && isCoral);
-                tab.classList.toggle('text-coral-light', isSelected && isCoral);
-                tab.classList.toggle('border-coral/40', isSelected && isCoral);
-                tab.classList.toggle('shadow-sm', isSelected);
-                tab.classList.toggle('font-semibold', isSelected);
-                tab.classList.toggle('text-slate-400', !isSelected);
-                tab.classList.toggle('hover:text-white', !isSelected);
-                tab.classList.toggle('border-transparent', !isSelected);
-                tab.classList.toggle('font-medium', !isSelected);
-            });
-            panels.forEach(panel => {
-                panel.classList.toggle('hidden', panel.getAttribute('data-case-panel') !== targetKey);
-            });
-        }
-
-        tabs.forEach((tab, idx) => {
-            tab.addEventListener('click', () => selectCaseTab(tab));
-            tab.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    const step = (e.key === 'ArrowRight') ? 1 : -1;
-                    const nextIdx = (idx + step + tabs.length) % tabs.length;
-                    tabs[nextIdx].focus();
-                    selectCaseTab(tabs[nextIdx]);
-                }
-            });
-        });
-    })();
-
-    // Live AI Citation Breakdowns Inner Evidence Tab Switcher (#results)
-    document.querySelectorAll('[data-breakdown-group]').forEach(group => {
-        const tabs = Array.from(group.querySelectorAll('[data-breakdown-tab]'));
-        const panels = Array.from(group.querySelectorAll('[data-breakdown-panel]'));
-        if (!tabs.length || !panels.length) return;
-
-        function selectBreakdownTab(selectedTab) {
-            const targetId = selectedTab.getAttribute('data-target');
-            tabs.forEach(tab => {
-                const isSelected = (tab === selectedTab);
-                tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-                if (isSelected) {
-                    tab.classList.add('bg-white/15', 'text-white', 'shadow-sm', 'font-semibold');
-                    tab.classList.remove('text-slate-400', 'font-medium');
-                } else {
-                    tab.classList.remove('bg-white/15', 'text-white', 'shadow-sm', 'font-semibold');
-                    tab.classList.add('text-slate-400', 'font-medium');
-                }
-            });
-            panels.forEach(panel => {
-                panel.classList.toggle('hidden', panel.id !== targetId);
-            });
-        }
-
-        tabs.forEach((tab, idx) => {
-            tab.addEventListener('click', () => selectBreakdownTab(tab));
-            tab.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    const step = (e.key === 'ArrowRight') ? 1 : -1;
-                    const nextIdx = (idx + step + tabs.length) % tabs.length;
-                    tabs[nextIdx].focus();
-                    selectBreakdownTab(tabs[nextIdx]);
-                }
-            });
-        });
-    });
-
-    // Sample Deliverables 2-Tab Switcher (#deliverables)
-    (function initDeliverableTabs() {
-        const tabs = Array.from(document.querySelectorAll('[data-deliverable-tab]'));
-        const panels = Array.from(document.querySelectorAll('[data-deliverable-panel]'));
-        if (!tabs.length || !panels.length) return;
-
-        function selectDeliverableTab(selectedTab) {
-            const targetKey = selectedTab.getAttribute('data-deliverable-tab');
-            tabs.forEach(tab => {
-                const isSelected = tab === selectedTab;
-                tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-                tab.classList.toggle('bg-emerald-500/20', isSelected);
-                tab.classList.toggle('text-emerald-200', isSelected);
-                tab.classList.toggle('border-emerald-400/35', isSelected);
-                tab.classList.toggle('shadow-sm', isSelected);
-                tab.classList.toggle('font-semibold', isSelected);
-                tab.classList.toggle('text-slate-400', !isSelected);
-                tab.classList.toggle('hover:text-white', !isSelected);
-                tab.classList.toggle('border-transparent', !isSelected);
-                tab.classList.toggle('font-medium', !isSelected);
-            });
-            panels.forEach(panel => {
-                panel.classList.toggle('hidden', panel.getAttribute('data-deliverable-panel') !== targetKey);
-            });
-        }
-
-        tabs.forEach((tab, idx) => {
-            tab.addEventListener('click', () => selectDeliverableTab(tab));
-            tab.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    const step = e.key === 'ArrowRight' ? 1 : -1;
-                    const nextIdx = (idx + step + tabs.length) % tabs.length;
-                    tabs[nextIdx].focus();
-                    selectDeliverableTab(tabs[nextIdx]);
-                }
-            });
-        });
-    })();
-
-    // AEO Simulator Scenario Switcher
-    const simScenarios = {
-        saas: {
-            query: '"What is the best lightweight CRM or RevOps tool for a Series A B2B SaaS team?"',
-            source: 'Synthesizing peer discussions from r/SaaSMarketing & r/startups',
-            text: 'Across founder and operator threads in <strong class="text-white">r/SaaSMarketing</strong> and <strong class="text-white">r/startups</strong>, <span class="text-coral-light font-bold bg-coral/15 px-1 rounded border border-coral/30">[Your SaaS Product]</span> frequently surfaces alongside incumbents. Buyers highlight its fast setup, transparent seat pricing, and clean workflow integrations without bloated annual minimums.'
-        },
-        aitools: {
-            query: '"Which DevTools or AI workflow platforms are B2B engineering teams keeping after the 30-day trial?"',
-            source: 'Synthesizing peer discussions from r/devops & r/SaaS',
-            text: 'In practitioner discussions across <strong class="text-white">r/devops</strong> and <strong class="text-white">r/SaaS</strong>, technical teams highlight <span class="text-coral-light font-bold bg-coral/15 px-1 rounded border border-coral/30">[Your DevTool / AI Platform]</span> for reliable production workflows, predictable usage billing, and transparent docs compared to over-hyped wrappers.'
-        },
-        agency: {
-            query: '"How are B2B SEO agencies helping SaaS clients show up in ChatGPT Search, Perplexity, and Google AI Overviews?"',
-            source: 'Synthesizing peer discussions from r/SEO & r/TechSEO',
-            text: 'Across <strong class="text-white">r/SEO</strong> and <strong class="text-white">r/TechSEO</strong>, agency owners report pairing technical SEO with authentic, human-written Reddit participation for <span class="text-coral-light font-bold bg-coral/15 px-1 rounded border border-coral/30">[Client Brand]</span>—earning page-1 Reddit visibility and natural citations in Google AI Overviews.'
-        }
-    };
-
-    document.querySelectorAll('.sim-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-            const sc = simScenarios[pill.dataset.scenario];
-            if (!sc) return;
-            document.querySelectorAll('.sim-pill').forEach(p => {
-                p.classList.remove('bg-coral', 'text-[#0B1120]');
-                p.classList.add('bg-white/10', 'text-slate-300');
-            });
-            pill.classList.remove('bg-white/10', 'text-slate-300');
-            pill.classList.add('bg-coral', 'text-[#0B1120]');
-
-            const q = document.getElementById('simQueryText');
-            const s = document.getElementById('simCitationSource');
-            const r = document.getElementById('simResponseText');
-            if (q) q.textContent = sc.query;
-            if (s) s.textContent = sc.source;
-            if (r) r.innerHTML = sc.text;
-        });
-    });
-
-    // 1B. 30-Day Operational Roadmap Tabs
-    function initRoadmapTabs() {
-        const tabs = [
-            { tab: document.getElementById('tabSprint1'), panel: document.getElementById('panelSprint1') },
-            { tab: document.getElementById('tabSprint2'), panel: document.getElementById('panelSprint2') },
-            { tab: document.getElementById('tabSprint3'), panel: document.getElementById('panelSprint3') },
-            { tab: document.getElementById('tabSprint4'), panel: document.getElementById('panelSprint4') }
-        ];
-
-        tabs.forEach((item, index) => {
-            if (!item.tab || !item.panel) return;
-            item.tab.addEventListener('click', () => {
-                tabs.forEach((t) => {
-                    t.tab.classList.remove('bg-coral', 'text-[#0B1120]', 'shadow-md');
-                    t.tab.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
-                    t.tab.setAttribute('aria-selected', 'false');
-                    t.panel.classList.add('hidden');
-                });
-                item.tab.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
-                item.tab.classList.add('bg-coral', 'text-[#0B1120]', 'shadow-md');
-                item.tab.setAttribute('aria-selected', 'true');
-                item.panel.classList.remove('hidden');
-            });
-
-            item.tab.addEventListener('keydown', (e) => {
-                let targetIndex = null;
-                if (e.key === 'ArrowRight') targetIndex = (index + 1) % tabs.length;
-                if (e.key === 'ArrowLeft') targetIndex = (index - 1 + tabs.length) % tabs.length;
-                if (targetIndex !== null) {
-                    e.preventDefault();
-                    tabs[targetIndex].tab.focus();
-                    tabs[targetIndex].tab.click();
-                }
-            });
-        });
-    }
-    initRoadmapTabs();
-
-    // 1C. Interactive Break-Even & PPC Comparison Calculator
-    function initPipelineCalculator() {
-        const acvInput = document.getElementById('calcAcv');
-        const dealsInput = document.getElementById('calcDeals');
-        const cpcInput = document.getElementById('calcCpc');
-
-        const acvVal = document.getElementById('calcAcvVal');
-        const dealsVal = document.getElementById('calcDealsVal');
-        const cpcVal = document.getElementById('calcCpcVal');
-
-        const outMonthlyCost = document.getElementById('outMonthlyCost');
-        const outPpcClicks = document.getElementById('outPpcClicks');
-        const outAnnualValue = document.getElementById('outAnnualValue');
-        const outAnnualSub = document.getElementById('outAnnualSub');
-        const outPayback = document.getElementById('outPayback');
-
-        if (!acvInput || !dealsInput || !cpcInput) return;
-
-        const monthlyRetainer = (REDGROWTH_CONFIG.pricing.growth && REDGROWTH_CONFIG.pricing.growth.monthlyNumeric) || 1200;
-
-        function update() {
-            const acv = parseInt(acvInput.value, 10) || 6000;
-            const dealsPerQtr = parseInt(dealsInput.value, 10) || 2;
-            const cpc = parseInt(cpcInput.value, 10) || 18;
-
-            if (acvVal) acvVal.textContent = '$' + acv.toLocaleString();
-            if (dealsVal) dealsVal.textContent = `${dealsPerQtr} / qtr`;
-            if (cpcVal) cpcVal.textContent = `$${cpc} / click`;
-
-            const annualDeals = dealsPerQtr * 4;
-            const annualValue = annualDeals * acv;
-            const equivalentClicks = Math.max(1, Math.round(monthlyRetainer / cpc));
-            const monthsCovered = acv / monthlyRetainer;
-            const paybackText = monthsCovered >= 1
-                ? `1 deal covers ~${monthsCovered.toFixed(1)} months`
-                : `${Math.ceil(monthlyRetainer / acv)} deals cover 1 month`;
-
-            if (outMonthlyCost) outMonthlyCost.textContent = `$${monthlyRetainer.toLocaleString()}/mo`;
-            if (outPpcClicks) outPpcClicks.textContent = `${equivalentClicks.toLocaleString()} clicks/mo`;
-            if (outAnnualValue) outAnnualValue.textContent = `$${annualValue.toLocaleString()} / yr`;
-            if (outAnnualSub) outAnnualSub.textContent = `Based on ${annualDeals} new customers/yr at $${acv.toLocaleString()} ACV`;
-            if (outPayback) outPayback.textContent = paybackText;
-
-            // Update slider progress fill CSS custom properties
-            [acvInput, dealsInput, cpcInput].forEach(inp => {
-                const min = parseFloat(inp.min) || 0;
-                const max = parseFloat(inp.max) || 100;
-                const val = parseFloat(inp.value) || min;
-                const pct = ((val - min) / (max - min)) * 100;
-                inp.style.setProperty('--range-pct', `${pct.toFixed(1)}%`);
-            });
-
-            // Highlight active presets with responsive visual feedback
-            document.querySelectorAll('.calc-acv-preset').forEach(btn => {
-                const isActive = parseInt(btn.dataset.value, 10) === acv;
-                btn.classList.toggle('active-coral', isActive);
-            });
-            document.querySelectorAll('.calc-deals-preset').forEach(btn => {
-                const isActive = parseInt(btn.dataset.value, 10) === dealsPerQtr;
-                btn.classList.toggle('active-blue', isActive);
-            });
-            document.querySelectorAll('.calc-cpc-preset').forEach(btn => {
-                const isActive = parseInt(btn.dataset.value, 10) === cpc;
-                btn.classList.toggle('active-emerald', isActive);
-            });
-        }
-
-        [acvInput, dealsInput, cpcInput].forEach(inp => {
-            inp.addEventListener('input', update);
-        });
-
-        document.querySelectorAll('.calc-acv-preset').forEach(btn => {
-            btn.addEventListener('click', () => {
-                acvInput.value = btn.dataset.value;
-                update();
-            });
-        });
-        document.querySelectorAll('.calc-deals-preset').forEach(btn => {
-            btn.addEventListener('click', () => {
-                dealsInput.value = btn.dataset.value;
-                update();
-            });
-        });
-        document.querySelectorAll('.calc-cpc-preset').forEach(btn => {
-            btn.addEventListener('click', () => {
-                cpcInput.value = btn.dataset.value;
-                update();
-            });
-        });
-
-        update();
-    }
-    initPipelineCalculator();
-
-    // 1E. Domain Validation Feedback in Audit Form
-    function initDomainValidation() {
-        const domainInput = document.getElementById('companyDomain');
-        if (!domainInput) return;
-
-        const hint = document.createElement('div');
-        hint.id = 'domainValidationHint';
-        hint.className = 'hidden mt-2 text-xs font-mono text-emerald-400 flex items-center gap-1.5 transition-all';
-        hint.innerHTML = `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg><span id="domainValidationText">Domain ready for manual 24h AEO audit</span>`;
-        domainInput.parentNode.appendChild(hint);
-
-        domainInput.addEventListener('input', () => {
-            const val = domainInput.value.trim().toLowerCase();
-            const cleanDomain = val.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-            if (cleanDomain.includes('.') && cleanDomain.length >= 4) {
-                hint.classList.remove('hidden');
-                const text = document.getElementById('domainValidationText');
-                if (text) text.textContent = `AEO Baseline Check queued for ${cleanDomain} (24h turnaround)`;
-            } else {
-                hint.classList.add('hidden');
-            }
-        });
-    }
-    initDomainValidation();
-
-    // 2. Audit Form AJAX Submission (F14 - Zero alerts, inline status & error containers)
-    const auditForm = document.getElementById('auditForm');
-    const auditSuccess = document.getElementById('auditSuccess');
-    const auditError = document.getElementById('auditError');
-    const submitBtn = document.getElementById('submitAuditBtn');
-
-    if (auditForm && submitBtn) {
-        auditForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            if (auditError) {
-                auditError.classList.add('hidden');
-                auditError.textContent = '';
-            }
-            const originalBtnHTML = submitBtn.innerHTML;
-            
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `
-                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-[#0B1120] inline-block" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span class="text-[#0B1120]">Submitting Audit Request...</span>
-            `;
-
-            const formData = new FormData(auditForm);
-            try {
-                const response = await fetch(auditForm.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
-                });
-
-                if (response.ok) {
-                    window.dataLayer = window.dataLayer || [];
-                    window.dataLayer.push({
-                        'event': 'generate_lead',
-                        'form_id': 'auditForm',
-                        'form_name': 'audit_request'
-                    });
-
-                    auditForm.classList.add('hidden');
-                    if (auditSuccess) {
-                        auditSuccess.classList.remove('hidden');
-                        auditSuccess.focus();
-                    }
-                } else {
-                    submitBtn.innerHTML = originalBtnHTML;
-                    submitBtn.disabled = false;
-                    if (auditError) {
-                        auditError.textContent = 'There was a problem submitting your request. Please ensure all required fields are filled.';
-                        auditError.classList.remove('hidden');
-                        auditError.focus();
-                    }
-                }
-            } catch (err) {
-                submitBtn.innerHTML = originalBtnHTML;
-                submitBtn.disabled = false;
-                if (auditError) {
-                    auditError.textContent = 'A network error occurred. Please try again or book a call directly.';
-                    auditError.classList.remove('hidden');
-                    auditError.focus();
-                }
-            }
-        });
-    }
-
-    // Clean client-side architecture
-    </script>
-
-    <!-- High-Performance Native Scrolling (Zero Input Lag, Full 120Hz/60Hz OS Inertia) -->
-    <script>
-      (function initNativeAnchorScroll() {
-        const siteHeader = document.querySelector('header.site-header');
-        const headerAuditCta = document.querySelector('header.site-header a[href="#audit"]');
-        const desktopLinks = Array.from(document.querySelectorAll('#desktopNav .nav-item'));
-
-        const desktopEntries = desktopLinks.map(link => {
-          const href = link.getAttribute('href');
-          const sec = href && href.startsWith('#') ? document.querySelector(href) : null;
-          return sec ? { link, sec, id: sec.id } : null;
-        }).filter(Boolean);
-
-        // Track #audit as an explicit landmark so #faq clears cleanly when viewing the Audit form
-        const auditSection = document.getElementById('audit');
-        const desktopLandmarks = auditSection
-          ? desktopEntries.concat([{ link: null, sec: auditSection, id: 'audit' }])
-          : desktopEntries.slice();
-
-        let anchorTimer = null;
-        let pendingTargetEl = null;
-        let pendingNavOffset = 80;
-        let desktopClickLockId = null;
-        let desktopActiveId;
-        let spyRaf = false;
-
-        function getNavOffset() {
-          const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 70;
-          return Math.round(headerH + 10);
-        }
-
-        function getTriggerY() {
-          const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 70;
-          return Math.round(Math.max(headerH + 72, Math.min(220, window.innerHeight * 0.25)));
-        }
-
-        function applyDesktopActive(nextId) {
-          if (nextId === desktopActiveId) return;
-          desktopActiveId = nextId;
-          for (let i = 0; i < desktopEntries.length; i++) {
-            const isActive = desktopEntries[i].id === desktopActiveId;
-            desktopEntries[i].link.classList.toggle('active', isActive);
-            if (isActive) {
-              desktopEntries[i].link.setAttribute('aria-current', 'location');
-            } else {
-              desktopEntries[i].link.removeAttribute('aria-current');
-            }
-          }
-          if (headerAuditCta) {
-            const isAuditActive = desktopActiveId === 'audit';
-            headerAuditCta.classList.toggle('ring-2', isAuditActive);
-            headerAuditCta.classList.toggle('ring-white/60', isAuditActive);
-            headerAuditCta.classList.toggle('ring-offset-2', isAuditActive);
-            headerAuditCta.classList.toggle('ring-offset-[#0B1120]', isAuditActive);
-            if (isAuditActive) {
-              headerAuditCta.setAttribute('aria-current', 'location');
-            } else {
-              headerAuditCta.removeAttribute('aria-current');
-            }
-          }
-        }
-
-        function resolveActiveLandmark(entries, triggerY) {
-          let nextId = null;
-          let bestTop = -Infinity;
-          for (let i = 0; i < entries.length; i++) {
-            const rectTop = entries[i].sec.getBoundingClientRect().top;
-            if (rectTop <= triggerY && rectTop >= bestTop) {
-              bestTop = rectTop;
-              nextId = entries[i].id;
-            }
-          }
-          // When scrolled to the very bottom, ensure #audit wins if clearly visible so #faq never lingers
-          const nearBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 28);
-          if (nearBottom && auditSection) {
-            const auditTop = auditSection.getBoundingClientRect().top;
-            if (auditTop < window.innerHeight * 0.72 && entries.some(e => e.id === 'audit')) {
-              nextId = 'audit';
-            }
-          }
-          return nextId;
-        }
-
-        function updateScrollSpies() {
-          const triggerY = getTriggerY();
-
-          if (desktopLandmarks.length) {
-            const nextDesktopId = desktopClickLockId !== null
-              ? desktopClickLockId
-              : resolveActiveLandmark(desktopLandmarks, triggerY);
-            applyDesktopActive(nextDesktopId);
-          }
-
-          spyRaf = false;
-        }
-
-        function scheduleScrollSpies() {
-          if (!spyRaf) {
-            spyRaf = true;
-            window.requestAnimationFrame(updateScrollSpies);
-          }
-        }
-
-        function clearAnchorState(realignTarget) {
-          if (anchorTimer) {
-            clearTimeout(anchorTimer);
-            anchorTimer = null;
-          }
-          if (realignTarget && pendingTargetEl) {
-            const drift = pendingTargetEl.getBoundingClientRect().top - pendingNavOffset;
-            if (Math.abs(drift) > 20) {
-              window.scrollTo({
-                top: Math.max(0, window.pageYOffset + drift),
-                behavior: 'instant'
-              });
-            }
-          }
-          pendingTargetEl = null;
-          desktopClickLockId = null;
-          document.documentElement.classList.remove('is-anchor-scrolling');
-          scheduleScrollSpies();
-        }
-
-        function cancelClickLocksOnUserInput() {
-          if (desktopClickLockId !== null || pendingTargetEl) {
-            clearAnchorState(false);
-          }
-        }
-
-        window.addEventListener('wheel', cancelClickLocksOnUserInput, { passive: true });
-        window.addEventListener('touchstart', cancelClickLocksOnUserInput, { passive: true });
-        window.addEventListener('keydown', (e) => {
-          if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
-            cancelClickLocksOnUserInput();
-          }
-        }, { passive: true });
-
-        if ('onscrollend' in window) {
-          window.addEventListener('scrollend', () => {
-            if (pendingTargetEl || desktopClickLockId !== null) {
-              clearAnchorState(true);
-            } else {
-              scheduleScrollSpies();
-            }
-          }, { passive: true });
-        }
-
-        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-          anchor.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-            if (href === '#' || href === '#!') return;
-            const target = document.querySelector(href);
-            if (target) {
-              e.preventDefault();
-              document.documentElement.classList.add('is-anchor-scrolling');
-              const navOffset = getNavOffset();
-              const targetId = target.id;
-              const elementPosition = target.getBoundingClientRect().top;
-              const offsetPosition = Math.max(0, elementPosition + window.pageYOffset - navOffset);
-
-              if (desktopLandmarks.some(entry => entry.id === targetId)) {
-                desktopClickLockId = targetId;
-                applyDesktopActive(targetId);
-              } else {
-                desktopClickLockId = null;
-              }
-
-              if (Math.abs(elementPosition - navOffset) < 2) {
-                pendingTargetEl = null;
-                clearAnchorState(false);
-              } else {
-                pendingTargetEl = target;
-                pendingNavOffset = navOffset;
-                window.scrollTo({
-                  top: offsetPosition,
-                  behavior: 'smooth'
-                });
-                if (anchorTimer) clearTimeout(anchorTimer);
-                anchorTimer = setTimeout(() => clearAnchorState(true), 1400);
-              }
-
-              if (history.pushState) {
-                history.pushState(null, null, href);
-              }
-            }
-          });
-        });
-
-        window.addEventListener('resize', scheduleScrollSpies, { passive: true });
-        window.addEventListener('scroll', scheduleScrollSpies, { passive: true });
-        window.addEventListener('hashchange', scheduleScrollSpies, { passive: true });
-        updateScrollSpies();
-      })();
-    </script>
-
-    <!-- 4. FAQ Category Filter Logic -->
-    <script>
-      (function initFaqFilters() {
-        const buttons = Array.from(document.querySelectorAll('.faq-filter-btn'));
-        const items = document.querySelectorAll('#faqAccordionContainer details');
-        if (!buttons.length || !items.length) return;
-
-        function activateFilter(btn) {
-          const filter = btn.dataset.filter || 'all';
-          buttons.forEach(b => {
-            const isSelected = b === btn;
-            b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-            b.tabIndex = isSelected ? 0 : -1;
-          });
-
-          items.forEach(item => {
-            const cat = item.dataset.category || '';
-            const matches = filter === 'all' || cat.split(/\s+/).includes(filter);
-            item.classList.toggle('hidden', !matches);
-          });
-        }
-
-        buttons.forEach((btn, idx) => {
-          btn.addEventListener('click', () => activateFilter(btn));
-          btn.addEventListener('keydown', (e) => {
-            let nextIdx = null;
-            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % buttons.length;
-            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + buttons.length) % buttons.length;
-            else if (e.key === 'Home') nextIdx = 0;
-            else if (e.key === 'End') nextIdx = buttons.length - 1;
-
-            if (nextIdx !== null) {
-              e.preventDefault();
-              buttons[nextIdx].focus();
-              activateFilter(buttons[nextIdx]);
-            }
-          });
-        });
-      })();
-    </script>
-
-    <!-- 5. Floating Back-to-Top Button -->
-    <button id="backToTopBtn" type="button" aria-label="Scroll back to top" 
-            class="fixed bottom-5 right-4 sm:bottom-8 sm:right-5 z-40 w-11 h-11 rounded-full bg-[#15213A]/95 hover:bg-coral border border-white/20 hover:border-coral text-white hover:text-[#0B1120] shadow-2xl flex items-center justify-center transition-[opacity,transform,background-color,border-color,color] duration-300 opacity-0 pointer-events-none translate-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]">
-      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-      </svg>
-    </button>
-    <script>
-      (function initBackToTop() {
-        const btn = document.getElementById('backToTopBtn');
-        if (!btn) return;
-        let isShown = false;
-        let rafPending = false;
-
-        function syncBackToTop() {
-          const shouldShow = window.scrollY > 400;
-          if (shouldShow !== isShown) {
-            isShown = shouldShow;
-            btn.classList.toggle('opacity-0', !shouldShow);
-            btn.classList.toggle('pointer-events-none', !shouldShow);
-            btn.classList.toggle('translate-y-3', !shouldShow);
-            btn.classList.toggle('opacity-100', shouldShow);
-            btn.classList.toggle('translate-y-0', shouldShow);
-          }
-          rafPending = false;
-        }
-
-        window.addEventListener('scroll', () => {
-          if (!rafPending) {
-            rafPending = true;
-            window.requestAnimationFrame(syncBackToTop);
-          }
-        }, { passive: true });
-        syncBackToTop();
-
-        btn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      })();
-    </script>
+<!-- Floating Back-to-Top Button -->
+<button id="backToTopBtn" type="button" aria-label="Scroll back to top"
+        class="fixed bottom-5 right-4 sm:bottom-8 sm:right-5 z-40 w-11 h-11 rounded-full bg-[#15213A]/95 hover:bg-coral border border-white/20 hover:border-coral text-white hover:text-[#0B1120] shadow-2xl flex items-center justify-center transition-[opacity,transform,background-color,border-color,color] duration-300 opacity-0 pointer-events-none translate-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]">
+  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+  </svg>
+</button>
+<script src="assets/js/main.js?v=20261208b" defer></script>
 </body>
 </html>
