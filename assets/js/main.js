@@ -1007,6 +1007,67 @@
     });
   }
 
+  // 14. Mobile Horizontal Snap Carousel Pagination Dots (<640px only)
+  function initMobileCarousels() {
+    const carousels = document.querySelectorAll('[data-mobile-carousel]');
+    if (!carousels.length) return;
+
+    carousels.forEach((track) => {
+      const id = track.getAttribute('data-mobile-carousel');
+      const dotsWrap = document.querySelector(`[data-carousel-dots="${id}"]`);
+      if (!dotsWrap) return;
+
+      const dots = Array.from(dotsWrap.querySelectorAll('.mobile-carousel-dot'));
+      const slides = Array.from(track.children);
+      if (!dots.length || !slides.length) return;
+
+      let activeIdx = 0;
+      let rafPending = false;
+
+      function setActiveDot(idx) {
+        if (idx === activeIdx) return;
+        activeIdx = idx;
+        dots.forEach((dot, i) => {
+          dot.setAttribute('aria-current', i === idx ? 'true' : 'false');
+        });
+      }
+
+      function syncOnScroll() {
+        rafPending = false;
+        if (track.scrollWidth <= track.clientWidth + 4) return;
+        const trackCenter = track.scrollLeft + track.clientWidth / 2;
+        let closest = 0;
+        let minDist = Infinity;
+        slides.forEach((slide, i) => {
+          const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+          const dist = Math.abs(slideCenter - trackCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = i;
+          }
+        });
+        setActiveDot(closest);
+      }
+
+      track.addEventListener('scroll', () => {
+        if (!rafPending) {
+          rafPending = true;
+          window.requestAnimationFrame(syncOnScroll);
+        }
+      }, { passive: true });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          const target = slides[i];
+          if (!target) return;
+          const left = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
+          track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+          setActiveDot(i);
+        });
+      });
+    });
+  }
+
   // Bootstrap all interactive modules
   function init() {
     applyRedGrowthConfig();
@@ -1023,6 +1084,7 @@
     initNativeAnchorScroll();
     initFaqFilters();
     initBackToTop();
+    initMobileCarousels();
   }
 
   if (document.readyState === 'loading') {

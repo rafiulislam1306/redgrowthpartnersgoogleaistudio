@@ -386,6 +386,12 @@
   .is-anchor-scrolling .perf-section {
     content-visibility: visible;
   }
+  @media (max-width: 639px) {
+    .perf-section {
+      content-visibility: visible;
+      contain-intrinsic-size: auto;
+    }
+  }
 
   /* Isolated GPU compositing layer for continuous marquees */
   .marquee-stage {
@@ -513,6 +519,62 @@
     background: linear-gradient(90deg, #ff5700, #ff7e33);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+  @media (max-width: 639px) {
+    .mobile-snap-row {
+      display: flex !important;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      gap: 0.875rem !important;
+      margin-left: -1rem;
+      margin-right: -1rem;
+      padding: 0.25rem 1rem 0.625rem;
+      align-items: stretch;
+    }
+    .mobile-snap-row::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .mobile-snap-row-pricing {
+      padding-top: 1.125rem;
+    }
+    .mobile-snap-row > * {
+      flex: 0 0 84vw;
+      max-width: 332px;
+      scroll-snap-align: center;
+      margin-top: 0 !important;
+    }
+    .mobile-carousel-dot {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      min-height: 40px;
+      padding: 0 3px;
+      background-color: transparent;
+      touch-action: manipulation;
+    }
+    .mobile-carousel-dot::after {
+      content: '';
+      display: block;
+      height: 6px;
+      width: 6px;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.24);
+      transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
+    }
+    .mobile-carousel-dot[aria-current="true"]::after {
+      width: 20px;
+      background-color: #FF6441;
+    }
   }
 }
 
