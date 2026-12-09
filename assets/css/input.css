@@ -466,9 +466,9 @@
     z-index: -1;
   }
   .hero-headline {
-    font-size: clamp(1.875rem, 7.7vw, 2.375rem);
-    line-height: 1.14;
-    letter-spacing: -0.025em;
+    font-size: clamp(2.25rem, 9.8vw, 2.625rem);
+    line-height: 1.09;
+    letter-spacing: -0.028em;
     font-weight: 700;
     color: #ffffff;
     margin-bottom: 1rem;
@@ -477,6 +477,7 @@
     .hero-headline {
       font-size: clamp(2.5rem, 5.6vw, 3rem);
       line-height: 1.12;
+      letter-spacing: -0.025em;
       margin-bottom: 1.25rem;
     }
     .hero-trust-row {
