@@ -361,17 +361,17 @@
       saas: {
         query: '"What is the best lightweight CRM or RevOps tool for a Series A B2B SaaS team?"',
         source: 'Synthesizing peer discussions from r/SaaSMarketing & r/startups',
-        text: 'Across founder and operator threads in <strong class="text-white">r/SaaSMarketing</strong> and <strong class="text-white">r/startups</strong>, <span class="text-coral-light font-bold bg-coral/15 px-1 rounded border border-coral/30">[Your SaaS Product]</span> frequently surfaces alongside incumbents. Buyers highlight its fast setup, transparent seat pricing, and clean workflow integrations without bloated annual minimums.'
+        text: 'Across founder and operator threads in <strong class="text-white">r/SaaSMarketing</strong> and <strong class="text-white">r/startups</strong>, <span class="text-coral-light font-bold bg-coral/15 px-1 rounded border border-coral/30 whitespace-nowrap">[Your SaaS Product]</span> frequently surfaces alongside incumbents. Buyers highlight its fast setup, transparent seat pricing, and clean workflow integrations without bloated annual minimums.'
       },
       aitools: {
         query: '"Which DevTools or AI workflow platforms are B2B engineering teams keeping after the 30-day trial?"',
         source: 'Synthesizing peer discussions from r/devops & r/SaaS',
-        text: 'In practitioner discussions across <strong class="text-white">r/devops</strong> and <strong class="text-white">r/SaaS</strong>, technical teams highlight <span class="text-coral-light font-bold bg-coral/15 px-1 rounded border border-coral/30">[Your DevTool / AI Platform]</span> for reliable production workflows, predictable usage billing, and transparent docs compared to over-hyped wrappers.'
+        text: 'In practitioner discussions across <strong class="text-white">r/devops</strong> and <strong class="text-white">r/SaaS</strong>, technical teams highlight <span class="text-coral-light font-bold bg-coral/15 px-1 rounded border border-coral/30 whitespace-nowrap">[Your DevTool / AI Platform]</span> for reliable production workflows, predictable usage billing, and transparent docs compared to over-hyped wrappers.'
       },
       agency: {
         query: '"How are B2B SEO agencies helping SaaS clients show up in ChatGPT Search, Perplexity, and Google AI Overviews?"',
         source: 'Synthesizing peer discussions from r/SEO & r/TechSEO',
-        text: 'Across <strong class="text-white">r/SEO</strong> and <strong class="text-white">r/TechSEO</strong>, agency owners report pairing technical SEO with authentic, human-written Reddit participation for <span class="text-coral-light font-bold bg-coral/15 px-1 rounded border border-coral/30">[Client Brand]</span>—earning page-1 Reddit visibility and natural citations in Google AI Overviews.'
+        text: 'Across <strong class="text-white">r/SEO</strong> and <strong class="text-white">r/TechSEO</strong>, agency owners report pairing technical SEO with authentic, human-written Reddit participation for <span class="text-coral-light font-bold bg-coral/15 px-1 rounded border border-coral/30 whitespace-nowrap">[Client Brand]</span>—earning page-1 Reddit visibility and natural citations in Google AI Overviews.'
       }
     };
 
@@ -1068,6 +1068,121 @@
     });
   }
 
+  // 15. Evidence Screenshot Lightbox (Tap to Enlarge + 2x Zoom Toggle)
+  function initScreenshotLightbox() {
+    const lightbox = document.getElementById('screenshotLightbox');
+    const imgEl = document.getElementById('lightboxImg');
+    const imgWrap = document.getElementById('lightboxImgWrap');
+    const stage = document.getElementById('lightboxStage');
+    const titleEl = document.getElementById('lightboxTitle');
+    const captionEl = document.getElementById('lightboxCaption');
+    const linkEl = document.getElementById('lightboxLink');
+    const zoomBtn = document.getElementById('lightboxZoomBtn');
+    const zoomLabel = document.getElementById('lightboxZoomLabel');
+    const closeBtn = document.getElementById('lightboxCloseBtn');
+    const triggers = document.querySelectorAll('[data-zoom-trigger]');
+
+    if (!lightbox || !imgEl || !stage || !closeBtn || !triggers.length) return;
+
+    let isZoomed = false;
+    let lastTrigger = null;
+
+    function applyZoomState(zoomed) {
+      isZoomed = zoomed;
+      if (zoomBtn) {
+        zoomBtn.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
+        zoomBtn.classList.toggle('bg-coral/25', zoomed);
+        zoomBtn.classList.toggle('border-coral/50', zoomed);
+      }
+      if (zoomLabel) {
+        zoomLabel.textContent = zoomed ? 'Fit Screen' : 'Zoom 2×';
+      }
+      if (imgWrap) {
+        imgWrap.classList.toggle('justify-center', !zoomed);
+        imgWrap.classList.toggle('justify-start', zoomed);
+      }
+      imgEl.classList.toggle('w-full', !zoomed);
+      imgEl.classList.toggle('max-w-[1080px]', !zoomed);
+      imgEl.classList.toggle('w-[760px]', zoomed);
+      imgEl.classList.toggle('sm:w-[1380px]', zoomed);
+      imgEl.classList.toggle('max-w-none', zoomed);
+      imgEl.classList.toggle('shrink-0', zoomed);
+      imgEl.classList.toggle('cursor-zoom-in', !zoomed);
+      imgEl.classList.toggle('cursor-zoom-out', zoomed);
+    }
+
+    function openLightbox(trigger) {
+      const sourceImg = trigger.querySelector('img');
+      if (!sourceImg) return;
+
+      lastTrigger = trigger;
+      imgEl.src = sourceImg.currentSrc || sourceImg.src;
+      imgEl.alt = sourceImg.alt || '';
+      if (titleEl) titleEl.textContent = trigger.getAttribute('data-zoom-title') || 'Evidence Capture';
+      if (captionEl) captionEl.textContent = trigger.getAttribute('data-zoom-caption') || '';
+
+      const liveHref = trigger.getAttribute('data-zoom-link');
+      if (linkEl) {
+        if (liveHref) {
+          linkEl.href = liveHref;
+          linkEl.classList.remove('hidden');
+        } else {
+          linkEl.removeAttribute('href');
+          linkEl.classList.add('hidden');
+        }
+      }
+
+      applyZoomState(false);
+      lightbox.classList.remove('hidden');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+      closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      if (lightbox.classList.contains('hidden')) return;
+      lightbox.classList.add('hidden');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      applyZoomState(false);
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => openLightbox(trigger));
+    });
+
+    if (zoomBtn) {
+      zoomBtn.addEventListener('click', () => applyZoomState(!isZoomed));
+    }
+
+    imgEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      applyZoomState(!isZoomed);
+    });
+
+    stage.addEventListener('click', (e) => {
+      if (e.target === stage || e.target === imgWrap) {
+        closeLightbox();
+      }
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLightbox();
+      }
+    });
+  }
+
   // Bootstrap all interactive modules
   function init() {
     applyRedGrowthConfig();
@@ -1085,6 +1200,7 @@
     initFaqFilters();
     initBackToTop();
     initMobileCarousels();
+    initScreenshotLightbox();
   }
 
   if (document.readyState === 'loading') {
