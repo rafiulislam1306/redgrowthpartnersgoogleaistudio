@@ -42,9 +42,9 @@
       rows: [
         ['Primary Focus', 'Generic blogs & guest links', 'Human Reddit & AI Visibility', 'text-white'],
         ['AI Search Tracking', 'Keyword rank PDFs only', 'Monthly SERP, AIO & ChatGPT Checks', 'text-emerald-400'],
-        ['Brand Safety', 'No community presence', 'Manual · Rule-Audited · Pre-Approved', 'text-emerald-400'],
+        ['Brand Safety', 'No community presence', 'Manual · Rule&#8209;Audited · Pre&#8209;Approved', 'text-emerald-400'],
         ['Reporting & Proof', 'Static monthly slide deck', 'Live Permalink Log (Every URL)', 'text-white'],
-        ['Terms & Investment', '$5k–$12k/mo · 6–12 mo lock-in', '$750 Pilot · $1,200/mo Rolling', 'text-coral-light']
+        ['Terms & Investment', '$5k–$12k/mo · 6–12&nbsp;mo lock&#8209;in', '$750 Pilot · $1,200/mo Rolling', 'text-coral-light']
       ]
     },
     offshore: {
@@ -53,7 +53,7 @@
       rows: [
         ['Primary Focus', 'AI comment blasts & fake votes', 'Human Reddit & AI Visibility', 'text-white'],
         ['AI Search Tracking', 'Filtered out by AI models', 'Monthly SERP, AIO & ChatGPT Checks', 'text-emerald-400'],
-        ['Brand Safety', 'High risk of mod & domain bans', 'Manual · Rule-Audited · Pre-Approved', 'text-emerald-400'],
+        ['Brand Safety', 'High risk of mod & domain bans', 'Manual · Rule&#8209;Audited · Pre&#8209;Approved', 'text-emerald-400'],
         ['Reporting & Proof', 'Deleted links, zero accountability', 'Live Permalink Log (Every URL)', 'text-white'],
         ['Terms & Investment', '$500–$1.5k/mo (burned)', '$750 Pilot · $1,200/mo Rolling', 'text-coral-light']
       ]
@@ -64,7 +64,7 @@
       rows: [
         ['Primary Focus', 'Split across all channels', 'Human Reddit & AI Visibility', 'text-white'],
         ['AI Search Tracking', 'Ad-hoc spot checks', 'Monthly SERP, AIO & ChatGPT Checks', 'text-emerald-400'],
-        ['Brand Safety', 'Unstructured & inconsistent', 'Manual · Rule-Audited · Pre-Approved', 'text-emerald-400'],
+        ['Brand Safety', 'Unstructured & inconsistent', 'Manual · Rule&#8209;Audited · Pre&#8209;Approved', 'text-emerald-400'],
         ['Reporting & Proof', 'Manual internal docs', 'Live Permalink Log (Every URL)', 'text-white'],
         ['Terms & Investment', '$8k+/mo salary + ramp', '$750 Pilot · $1,200/mo Rolling', 'text-coral-light']
       ]
@@ -89,16 +89,27 @@
     const container = document.getElementById('mobileCompareContainer');
     const data = COMPARE_DATA[key];
     if (!container || !data) return;
-    const altBox = data.danger ? 'bg-red-950/20 border-red-500/20' : 'bg-white/[0.03] border-white/5';
-    const altLbl = data.danger ? 'text-red-400' : 'text-slate-500';
+    const altBg = data.danger ? 'bg-red-950/20' : 'bg-transparent';
+    const altLbl = data.danger ? 'text-red-400/90' : 'text-slate-400';
     const altTxt = data.danger ? 'text-red-300' : 'text-slate-300';
-    container.innerHTML = data.rows.map(function (row) {
-      return '<div class="p-3.5 rounded-xl bg-gradient-to-br from-[#0c1322] to-[#070B14] border border-white/10 shadow-sm">' +
-        '<div class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">' + row[0] + '</div>' +
-        '<div class="grid grid-cols-2 gap-2 text-xs">' +
-          '<div class="p-2.5 rounded-lg border ' + altBox + '"><div class="text-[11px] uppercase font-mono ' + altLbl + ' mb-1">' + data.label + '</div><div class="' + altTxt + ' font-medium leading-snug">' + row[1] + '</div></div>' +
-          '<div class="p-2.5 rounded-lg bg-coral/10 border border-coral/30"><div class="text-[11px] uppercase font-mono text-coral font-bold mb-1">RedGrowth</div><div class="' + row[3] + ' font-bold leading-snug">' + row[2] + '</div></div>' +
-        '</div></div>';
+    container.innerHTML = data.rows.map(function (row, idx) {
+      const num = '0' + (idx + 1);
+      return '<div class="rounded-xl bg-[#080D1A]/95 border border-white/[0.09] overflow-hidden shadow-[0_6px_18px_-10px_rgba(0,0,0,0.65)]">' +
+        '<div class="flex items-center justify-between gap-2 px-3 py-2 bg-white/[0.03] border-b border-white/[0.07]">' +
+          '<span class="text-[10px] font-mono font-semibold uppercase tracking-[0.11em] text-slate-300">' + row[0] + '</span>' +
+          '<span class="text-[10px] font-mono text-slate-500 tabular-nums" aria-hidden="true">' + num + '</span>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 divide-x divide-white/[0.07]">' +
+          '<div class="p-3 ' + altBg + '">' +
+            '<div class="text-[9.5px] font-mono uppercase tracking-[0.06em] ' + altLbl + ' whitespace-nowrap leading-none mb-1.5">' + data.label + '</div>' +
+            '<div class="text-[12px] leading-[1.42] ' + altTxt + ' font-medium">' + row[1] + '</div>' +
+          '</div>' +
+          '<div class="p-3 bg-coral/[0.07]">' +
+            '<div class="text-[9.5px] font-mono uppercase tracking-[0.08em] text-coral font-bold whitespace-nowrap leading-none mb-1.5">RedGrowth</div>' +
+            '<div class="text-[12px] leading-[1.42] ' + row[3] + ' font-bold">' + row[2] + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
     }).join('');
   }
 
@@ -398,30 +409,45 @@
 
   // 5. Independent Category Teardowns & Inner Evidence Tabs (#results)
   function initCaseBreakdownTabs() {
+    function preserveTabPosition(tab, updateFn) {
+      const prevTop = tab.getBoundingClientRect().top;
+      updateFn();
+      const adjust = () => {
+        const delta = tab.getBoundingClientRect().top - prevTop;
+        if (Math.abs(delta) >= 0.5) {
+          window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: 'instant' });
+        }
+      };
+      adjust();
+      requestAnimationFrame(adjust);
+    }
+
     const tabs = Array.from(document.querySelectorAll('[data-case-tab]'));
     const panels = Array.from(document.querySelectorAll('[data-case-panel]'));
     if (tabs.length && panels.length) {
       function selectCaseTab(selectedTab) {
         const targetKey = selectedTab.getAttribute('data-case-tab');
-        tabs.forEach(tab => {
-          const isSelected = tab === selectedTab;
-          const isCoral = tab.getAttribute('data-case-tab') === 'crm-aio';
-          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          tab.classList.toggle('bg-blue-500/20', isSelected && !isCoral);
-          tab.classList.toggle('text-blue-200', isSelected && !isCoral);
-          tab.classList.toggle('border-blue-400/35', isSelected && !isCoral);
-          tab.classList.toggle('bg-coral/20', isSelected && isCoral);
-          tab.classList.toggle('text-coral-light', isSelected && isCoral);
-          tab.classList.toggle('border-coral/40', isSelected && isCoral);
-          tab.classList.toggle('shadow-sm', isSelected);
-          tab.classList.toggle('font-semibold', isSelected);
-          tab.classList.toggle('text-slate-400', !isSelected);
-          tab.classList.toggle('hover:text-white', !isSelected);
-          tab.classList.toggle('border-transparent', !isSelected);
-          tab.classList.toggle('font-medium', !isSelected);
-        });
-        panels.forEach(panel => {
-          panel.classList.toggle('hidden', panel.getAttribute('data-case-panel') !== targetKey);
+        preserveTabPosition(selectedTab, () => {
+          tabs.forEach(tab => {
+            const isSelected = tab === selectedTab;
+            const isCoral = tab.getAttribute('data-case-tab') === 'crm-aio';
+            tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            tab.classList.toggle('bg-blue-500/20', isSelected && !isCoral);
+            tab.classList.toggle('text-blue-200', isSelected && !isCoral);
+            tab.classList.toggle('border-blue-400/35', isSelected && !isCoral);
+            tab.classList.toggle('bg-coral/20', isSelected && isCoral);
+            tab.classList.toggle('text-coral-light', isSelected && isCoral);
+            tab.classList.toggle('border-coral/40', isSelected && isCoral);
+            tab.classList.toggle('shadow-sm', isSelected);
+            tab.classList.toggle('font-semibold', isSelected);
+            tab.classList.toggle('text-slate-400', !isSelected);
+            tab.classList.toggle('hover:text-white', !isSelected);
+            tab.classList.toggle('border-transparent', !isSelected);
+            tab.classList.toggle('font-medium', !isSelected);
+          });
+          panels.forEach(panel => {
+            panel.classList.toggle('hidden', panel.getAttribute('data-case-panel') !== targetKey);
+          });
         });
       }
 
@@ -432,7 +458,7 @@
             e.preventDefault();
             const step = (e.key === 'ArrowRight') ? 1 : -1;
             const nextIdx = (idx + step + tabs.length) % tabs.length;
-            tabs[nextIdx].focus();
+            tabs[nextIdx].focus({ preventScroll: true });
             selectCaseTab(tabs[nextIdx]);
           }
         });
@@ -446,19 +472,21 @@
 
       function selectBreakdownTab(selectedTab) {
         const targetId = selectedTab.getAttribute('data-target');
-        innerTabs.forEach(tab => {
-          const isSelected = (tab === selectedTab);
-          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          if (isSelected) {
-            tab.classList.add('bg-white/15', 'text-white', 'shadow-sm', 'font-semibold');
-            tab.classList.remove('text-slate-400', 'font-medium');
-          } else {
-            tab.classList.remove('bg-white/15', 'text-white', 'shadow-sm', 'font-semibold');
-            tab.classList.add('text-slate-400', 'font-medium');
-          }
-        });
-        innerPanels.forEach(panel => {
-          panel.classList.toggle('hidden', panel.id !== targetId);
+        preserveTabPosition(selectedTab, () => {
+          innerTabs.forEach(tab => {
+            const isSelected = (tab === selectedTab);
+            tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              tab.classList.add('bg-white/15', 'text-white', 'shadow-sm', 'font-semibold');
+              tab.classList.remove('text-slate-400', 'font-medium');
+            } else {
+              tab.classList.remove('bg-white/15', 'text-white', 'shadow-sm', 'font-semibold');
+              tab.classList.add('text-slate-400', 'font-medium');
+            }
+          });
+          innerPanels.forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== targetId);
+          });
         });
       }
 
@@ -469,7 +497,7 @@
             e.preventDefault();
             const step = (e.key === 'ArrowRight') ? 1 : -1;
             const nextIdx = (idx + step + innerTabs.length) % innerTabs.length;
-            innerTabs[nextIdx].focus();
+            innerTabs[nextIdx].focus({ preventScroll: true });
             selectBreakdownTab(innerTabs[nextIdx]);
           }
         });
@@ -481,9 +509,72 @@
   function initDeliverableTabs() {
     const tabs = Array.from(document.querySelectorAll('[data-deliverable-tab]'));
     const panels = Array.from(document.querySelectorAll('[data-deliverable-panel]'));
+    const sheets = Array.from(document.querySelectorAll('[data-deliverable-scroll]'));
+
+    function syncDeliverableSheet(sheet) {
+      const scroller = sheet.querySelector('[data-deliverable-scroller]');
+      if (!scroller) return;
+      const clientW = scroller.clientWidth;
+      const scrollW = scroller.scrollWidth;
+      if (clientW <= 0 || scrollW <= 0) return;
+
+      const maxScroll = Math.max(0, scrollW - clientW);
+      const left = scroller.scrollLeft;
+      const isScrolled = left > 2;
+      const isAtEnd = maxScroll <= 2 || left >= maxScroll - 4;
+
+      sheet.setAttribute('data-scrolled', isScrolled ? 'true' : 'false');
+      sheet.setAttribute('data-at-end', isAtEnd ? 'true' : 'false');
+
+      const thumb = sheet.querySelector('[data-sheet-thumb]');
+      if (thumb) {
+        const trackW = thumb.parentElement ? thumb.parentElement.clientWidth : clientW;
+        const ratio = Math.min(1, clientW / scrollW);
+        const thumbW = Math.max(36, Math.round(trackW * ratio));
+        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, left / maxScroll)) : 0;
+        const offsetX = Math.round(progress * Math.max(0, trackW - thumbW));
+        thumb.style.width = `${thumbW}px`;
+        thumb.style.transform = `translateX(${offsetX}px)`;
+      }
+
+      const hint = sheet.querySelector('[data-sheet-hint]');
+      if (hint) {
+        const accent = hint.getAttribute('data-hint-accent') || 'text-emerald-400';
+        if (isAtEnd && isScrolled) {
+          hint.innerHTML = `<span aria-hidden="true" class="${accent}">&larr;</span><span>Swipe</span>`;
+        } else if (isScrolled) {
+          hint.innerHTML = `<span aria-hidden="true" class="${accent}">&larr;</span><span>Swipe</span><span aria-hidden="true" class="${accent}">&rarr;</span>`;
+        } else {
+          hint.innerHTML = `<span>Swipe</span><span aria-hidden="true" class="${accent}">&rarr;</span>`;
+        }
+      }
+    }
+
+    function syncAllDeliverableSheets() {
+      sheets.forEach(syncDeliverableSheet);
+    }
+
+    sheets.forEach(sheet => {
+      const scroller = sheet.querySelector('[data-deliverable-scroller]');
+      if (!scroller) return;
+      scroller.addEventListener('scroll', () => syncDeliverableSheet(sheet), { passive: true });
+    });
+
+    const deliverablesDetails = document.getElementById('deliverables');
+    if (deliverablesDetails) {
+      deliverablesDetails.addEventListener('toggle', () => {
+        if (deliverablesDetails.open) {
+          requestAnimationFrame(syncAllDeliverableSheets);
+        }
+      });
+    }
+    window.addEventListener('resize', syncAllDeliverableSheets, { passive: true });
+    requestAnimationFrame(syncAllDeliverableSheets);
+
     if (tabs.length && panels.length) {
       function selectDeliverableTab(selectedTab) {
         const targetKey = selectedTab.getAttribute('data-deliverable-tab');
+        const prevTop = selectedTab.getBoundingClientRect().top;
         tabs.forEach(tab => {
           const isSelected = tab === selectedTab;
           tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
@@ -500,6 +591,15 @@
         panels.forEach(panel => {
           panel.classList.toggle('hidden', panel.getAttribute('data-deliverable-panel') !== targetKey);
         });
+        const adjust = () => {
+          const delta = selectedTab.getBoundingClientRect().top - prevTop;
+          if (Math.abs(delta) >= 0.5) {
+            window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: 'instant' });
+          }
+          syncAllDeliverableSheets();
+        };
+        adjust();
+        requestAnimationFrame(adjust);
       }
 
       tabs.forEach((tab, idx) => {
@@ -509,7 +609,7 @@
             e.preventDefault();
             const step = e.key === 'ArrowRight' ? 1 : -1;
             const nextIdx = (idx + step + tabs.length) % tabs.length;
-            tabs[nextIdx].focus();
+            tabs[nextIdx].focus({ preventScroll: true });
             selectDeliverableTab(tabs[nextIdx]);
           }
         });

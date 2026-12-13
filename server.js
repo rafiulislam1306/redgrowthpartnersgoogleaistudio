@@ -58,6 +58,15 @@ ensureFreshTailwindCss();
 // Compress HTML, CSS, JS, JSON, and SVG payloads over the wire
 app.use(compression({ threshold: 1024 }));
 
+// Serve static assets from public/ (uploaded media) and workspace root
+app.use(express.static(path.join(rootDir, 'public'), {
+  setHeaders: (res, filePath) => {
+    if (/\.(?:webp|png|jpg|jpeg|svg|ico)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+    }
+  }
+}));
+
 // Serve static assets with HTML extension resolution, cache control, and index fallback
 app.use(express.static(rootDir, {
   extensions: ['html'],
