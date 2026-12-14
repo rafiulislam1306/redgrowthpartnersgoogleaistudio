@@ -38,10 +38,10 @@ RedGrowth.partners/
 - **`test_credible_social_proof_no_dummy_logos`**: Verifies dummy placeholder logos (`TECHCO`, `FASTAPP`, `STACKIFY`, `GLOBALX`) are absent, and enterprise client profiles are present.
 - **`test_client_testimonials_and_no_bracket_placeholders`**: Verifies authentic client testimonials (Sarah Chen, Marcus Torres, Elena Rostova) and absence of unreplaced `[Competitor]`.
 - **`test_enterprise_pricing_structure`**: Verifies enterprise tiers (Audit & Pilot, Retainer, Enterprise Authority) and eliminates low-barrier dissonance ($97/kw, $247/mo, "Competitor Brand Dilution").
-- **`test_founder_leadership_section_presence`**: Verifies dedicated Founder section featuring Eric Coleman, `assets/images/eric-coleman.webp`, and verified LinkedIn profile.
+- **`test_founder_leadership_section_presence`**: Verifies dedicated Founder section featuring Rafiul Islam, initials monogram card, and booking link.
 - **`test_comprehensive_faq_accordion_presence`**: Verifies `#faq` accordion addressing Reddit ban safety, AI citation tracking, and FTC compliance.
 - **`test_navigation_header_links_presence`**: Verifies primary navigation links (#framework, #compliance, #results, #pricing, #audit).
-- **`test_clickable_contact_info`**: Verifies email (`eric@redgrowth.partners`) is a clickable `mailto:` link and phone (`+1 (916) 907-6120`) is a clickable `tel:` link.
+- **`test_clickable_contact_info`**: Verifies email (`hello@redgrowth.partners`) is a clickable `mailto:` link.
 - **`test_audit_form_fields_and_status_elements`**: Verifies audit form contains domain, email, and full name (`name="name"`) inputs plus `#auditSuccess` and `#auditError` status containers.
 - **`test_privacy_page_branding_and_content`**: Verifies `privacy.html` references "RedGrowth.partners" (zero "Reddit Growth Partners").
 - **`test_privacy_page_navigation_and_assets`**: Verifies `privacy.html` navigation links, stylesheet links, and HTTP 200.
@@ -89,7 +89,7 @@ RedGrowth.partners/
   2. Inspects Hero value proposition and compliance badges.
   3. Scrolls through Framework and inspects Section 3 visual proof.
   4. Reviews case studies, client quotes, and verified testimonials.
-  5. Verifies Founder Eric Coleman's profile, image, and LinkedIn link.
+  5. Verifies Founder Rafiul Islam's profile, monogram identity card, and booking link.
   6. Evaluates Enterprise Pricing tiers and deliverables.
   7. Checks FAQ accordion for Reddit safety and FTC compliance objection handling.
   8. Interacts with the Audit form, fills details, submits, and verifies inline confirmation.

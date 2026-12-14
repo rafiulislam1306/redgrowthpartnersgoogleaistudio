@@ -3,7 +3,7 @@
 
   // 0. Centralized Editable Site Configuration (Booking URL, Form Endpoint & Pricing)
   const REDGROWTH_CONFIG = {
-    bookingUrl: 'https://calendly.com/dmericcoleman/30min',
+    bookingUrl: 'https://calendly.com/hello-redgrowth/30min',
     formEndpoint: 'https://formspree.io/f/mqazkzgq',
     pricing: {
       pilot: { price: '$750', period: '/ one-time' },

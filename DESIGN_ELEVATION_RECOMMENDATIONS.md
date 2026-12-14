@@ -409,7 +409,7 @@ Having established the benchmark criteria, we conduct an exhaustive forensic aud
 │   [08] Results (#results)         3 problem cards, 2 metrics, 3 text quotes │
 │   [09] Pricing (#pricing)         3 transparent tiers ($2.5k, $4.5k, $7.5k) │
 │   [10] Anti-Agency Fit (#fit)     2 columns: Disqualifiers vs Retainer card │
-│   [11] Founder Section (#founder) Eric Coleman portrait, quote, Calendly    │
+│   [11] Founder Section (#founder) Rafiul Islam monogram, bio, Calendly      │
 │   [12] FAQ Accordion (#faq)       5 native <details><summary> accordions    │
 │   [13] Audit Form (#audit)        2-column AJAX Formspree lead capture      │
 │   [14] Global Footer              Single-row copyright and legal subpage links│
@@ -458,7 +458,7 @@ Having established the benchmark criteria, we conduct an exhaustive forensic aud
 10. **Anti-Agency Disqualification (`index.html:1023–1055`)**:
     - 2-column card layout: Left column lists "Who We Are NOT A Fit For" (4 disqualifier checkmarks); right column details "Earn the Next Month" rolling month-to-month contracts.
 11. **Founder Section (`index.html:1057–1120`)**:
-    - Large card featuring Eric Coleman portrait (`assets/images/founder.webp`), founder quote on community integrity, LinkedIn profile button, and Calendly link.
+    - Large card featuring Rafiul Islam monogram card, founder bio on community integrity, and Calendly link.
 12. **FAQ Accordion (`index.html:1122–1202`)**:
     - 5 native `<details><summary>` accordions with CSS slide-down animation handling common questions (AEO mechanics, FTC safety, contract duration, timelines).
 13. **Lead Capture / Audit Form (`index.html:1204–1252`)**:
@@ -520,8 +520,8 @@ The following matrix maps every section of `RedGrowth.partners` against the corr
 | **08** | **Results & Case Studies** | 3 problem/method cards, 2 impact metric cards (6x trials, $34k revenue), 3 text quote cards with initials avatars. | Real client founder video testimonials that play on hover with audio toggles, brand logos, 5-star rating badges. | Initials avatars ("SC", "MT", "ER") appear synthetic compared to real founder video reels. Lack interactive depth or visual proof charts. | Add visual citation uplift charts (sparklines over 90 days), verified LinkedIn connection indicators, and deep dive case study modal triggers. |
 | **09** | **Pricing & Retainers** | 3 transparent pricing cards ($2.5k pilot, $4.5k retainer, $7.5k authority) with Calendly links. | Comprehensive Comparison Matrix directly contrasting agency vs in-house vs freelancers across 5 core dimensions. | Already clear and transparent, but lacks a comparative economic justification explaining why an AEO retainer replaces a $15k/mo SEO agency. | Keep the transparent 3-tier cards, but introduce an **"AEO Economics: RedGrowth vs Traditional SEO Agency vs In-House Team"** comparison matrix directly inspired by Design Monks. |
 | **10** | **Anti-Agency Positioning** | 2-column layout: "Who We Are NOT A Fit For" (4 bullet points) vs "Earn the Next Month" rolling retainer card. | "Unmatched Benefits" bento layout with interactive billing toggles, stacked 3D cards, candidate radar graphs. | Bold and punchy copy, but rendered as basic bulleted lists inside standard containers. | Re-frame into a high-contrast **Anti-Agency Bento Box**: Card 1: "No 12-Month Hostage Contracts" (30-day sprint visual); Card 2: "Zero Bot Farm Tolerance" (FTC seal); Card 3: "Disqualifier Checklist". |
-| **11** | **Founder Section** | Single large card with Eric Coleman portrait, quote block, LinkedIn and Calendly buttons. | Personal founder stories with video reels, interactive team avatar cloud, regional location tags. | Static portrait and long text block. Misses the personal multimedia storytelling that top agencies employ. | Add a personal founder audio memo / video intro ("Why we built RedGrowth"), interactive LinkedIn direct message trigger, and key track record credentials. |
-| **12** | **FAQ Accordion** | 5 `<details><summary>` native accordions with custom slide-down animation and WCAG compliance. | Smooth spring physics accordions with subtle active background highlight and category filtering. | Functionally sound, but visually plain dark cards with basic 10% white borders. | Add active border glow on expanded state, category filter tabs ("AEO Mechanics", "Safety & Compliance", "Contracts & ROI"), and a direct "Still have questions? Chat with Eric" card. |
+| **11** | **Founder Section** | Single large card with Rafiul Islam monogram card, operator bio, and Calendly button. | Personal founder stories with video reels, interactive team avatar cloud, regional location tags. | Static identity card and text block. Misses the personal multimedia storytelling that top agencies employ. | Add a personal founder audio memo / video intro ("Why we built RedGrowth"), direct contact trigger, and key track record credentials. |
+| **12** | **FAQ Accordion** | 5 `<details><summary>` native accordions with custom slide-down animation and WCAG compliance. | Smooth spring physics accordions with subtle active background highlight and category filtering. | Functionally sound, but visually plain dark cards with basic 10% white borders. | Add active border glow on expanded state, category filter tabs ("AEO Mechanics", "Safety & Compliance", "Contracts & ROI"), and a direct "Still have questions? Chat with Rafi" card. |
 | **13** | **Lead Capture / Audit Form** | 2-column layout: left value checklist, right 4-input AJAX form with loading spinner and status feedback. | Floating project scope selectors, multi-step interactive wizards, dynamic calendar integrations. | Form is functional and accessible, but feels like an old-fashioned static lead capture form. | Transform into an interactive **"Instant AI Visibility Diagnostic"**: Step 1: Input Domain & Target Category; Step 2: Animated simulated crawler audit; Step 3: Enter email to unlock the 15-page diagnostic report. |
 | **14** | **Global Footer** | Minimal single-row footer: logo + copyright + 4 text links. | Immersive brand footer with massive typography mark, newsletter capture, global office locations, social badges, and back-to-top button. | Abrupt and minimal. Lacks brand grandeur, back-to-top navigation, and secondary conversion touchpoints. | Add an impactful pre-footer CTA band ("Ready to Own Your Category Consensus?"), a floating Back-to-Top smooth-scroll button, and expanded site navigation. |
 
@@ -889,11 +889,11 @@ To bridge the gap between high-level benchmarking observations in Section 4.1 an
 
 #### E. Section 11: Founder Section (#founder)
 - **Audio Memo / Video Intro Player ("Why We Built RedGrowth")**:
-  - An interactive 60-second audio memo player featuring founder Eric Coleman explaining the core thesis: *"Why Reddit is the only authentic consensus layer left on the internet."*
+  - An interactive 60-second audio memo player featuring founder Rafiul Islam explaining the core thesis: *"Why Reddit is the only authentic consensus layer left on the internet."*
   - Includes custom pure-CSS animated soundwave equalizer bars that dance when playing.
-  - Zero-video asset fallback: Operates flawlessly with a static portrait and a 120 KB optimized MP3/OGG audio stream.
-- **Direct LinkedIn Connect Trigger**:
-  - Replaces the generic link with an interactive high-contrast badge: *"Connect Directly with Eric on LinkedIn"* with live status dot (`text-emerald-400 bg-emerald-500/20`), opening a pre-populated LinkedIn message template.
+  - Zero-video asset fallback: Operates flawlessly with a monogram identity card and a 120 KB optimized MP3/OGG audio stream.
+- **Direct Booking Connect Trigger**:
+  - Replaces the generic link with an interactive high-contrast badge: *"Book Directly with Rafi"* with live status dot (`text-emerald-400 bg-emerald-500/20`), opening the Calendly scheduler.
 
 #### F. Section 12: FAQ Accordion (#faq)
 - **Active Border Glow & Elevation Transition**:
@@ -906,7 +906,7 @@ To bridge the gap between high-level benchmarking observations in Section 4.1 an
     3. *FTC Compliance & Safety*
     4. *Contracts & ROI*
   - Accessible via standard keyboard arrow keys and ARIA `role="tab"` controls.
-- **Direct "Chat with Eric" Help Card**:
+- **Direct "Chat with Rafi" Help Card**:
   - Persistent mini-card alongside the FAQ: *"Have a unique edge case? Get an answer directly from our founder within 2 hours."*
 
 ---
