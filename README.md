@@ -16,7 +16,7 @@ This codebase has been strictly optimized to achieve top 1% performance on Googl
 * **Styling:** Tailwind CSS v3.4 (Locally Compiled & Minified)
 * **Interactivity:** Vanilla JavaScript
 * **Icons:** Lucide Icons (Deferred)
-* **Hosting/Deployment:** Cloudflare Pages (Continuous Deployment)
+* **Hosting/Deployment:** Cloudflare Workers static assets (auto-deploy from GitHub main)
 
 ## 📂 Architecture
 Standard professional flat-to-asset directory structure:
