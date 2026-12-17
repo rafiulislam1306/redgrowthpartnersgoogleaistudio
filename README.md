@@ -16,7 +16,7 @@ This codebase has been strictly optimized to achieve top 1% performance on Googl
 * **Styling:** Tailwind CSS v3.4 (Locally Compiled & Minified)
 * **Interactivity:** Vanilla JavaScript
 * **Icons:** Lucide Icons (Deferred)
-* **Hosting/Deployment:** Netlify (Continuous Deployment)
+* **Hosting/Deployment:** Cloudflare Pages (Continuous Deployment)
 
 ## 📂 Architecture
 Standard professional flat-to-asset directory structure:
@@ -26,7 +26,6 @@ RedGrowth.partners/
 │   ├── css/
 │   │   ├── input.css        # Tailwind core and custom global classes
 │   │   └── style.css        # Compiled & minified production stylesheet
-│   └── images/              # Highly compressed .webp images & responsive srcsets
 ├── index.html               # Main landing page
 ├── 404.html                 # Custom error page
 ├── privacy.html             # Legal: Privacy Policy (noindex)

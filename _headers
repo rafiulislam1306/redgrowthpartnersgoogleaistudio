@@ -17,5 +17,3 @@
 /public/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-/assets/images/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
