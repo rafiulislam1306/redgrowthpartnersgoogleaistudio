@@ -4,7 +4,8 @@
   // 0. Centralized Editable Site Configuration (Booking URL, Form Endpoint & Pricing)
   const REDGROWTH_CONFIG = {
     bookingUrl: 'https://calendly.com/hello-redgrowth/30min',
-    formEndpoint: 'https://formspree.io/f/mqazkzgq',
+    formEndpoint: '', // No Formspree form exists yet; empty = email compose fallback to contactEmail
+    contactEmail: 'hello@redgrowth.partners',
     pricing: {
       pilot: { price: '$750', period: '/ one-time' },
       growth: { price: '$1,200', period: '/ month', monthlyNumeric: 1200 },
@@ -802,6 +803,24 @@
       `;
 
       const formData = new FormData(auditForm);
+      if (!REDGROWTH_CONFIG.formEndpoint) {
+        const subject = encodeURIComponent('Free AI Visibility Check Request — ' + (formData.get('domain') || ''));
+        const body = encodeURIComponent(
+          'Account type: ' + (formData.get('account_type') || '') + '\n' +
+          'Name: ' + (formData.get('name') || '') + '\n' +
+          'Domain: ' + (formData.get('domain') || '') + '\n' +
+          'Work email: ' + (formData.get('email') || '') + '\n' +
+          'Notes: ' + (formData.get('notes') || '')
+        );
+        window.location.href = 'mailto:' + REDGROWTH_CONFIG.contactEmail + '?subject=' + subject + '&body=' + body;
+        submitBtn.innerHTML = originalBtnHTML;
+        submitBtn.disabled = false;
+        if (auditError) {
+          auditError.textContent = 'Your email app should open with your request pre-filled — just press send. If it did not open, email hello@redgrowth.partners directly.';
+          auditError.classList.remove('hidden');
+        }
+        return;
+      }
       try {
         const response = await fetch(auditForm.action, {
           method: 'POST',
@@ -826,7 +845,9 @@
           submitBtn.innerHTML = originalBtnHTML;
           submitBtn.disabled = false;
           if (auditError) {
-            auditError.textContent = 'There was a problem submitting your request. Please ensure all required fields are filled.';
+            let msg = 'There was a problem submitting your request. Please email hello@redgrowth.partners directly.';
+            try { const data = await response.clone().json(); if (data && data.errors && data.errors[0]) msg = data.errors[0].message || msg; } catch (_) {}
+            auditError.textContent = msg;
             auditError.classList.remove('hidden');
             auditError.focus();
           }
