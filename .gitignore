@@ -19,3 +19,5 @@ test_screenshots/
 # Generated at build time by scripts/generate-icons.js
 apple-touch-icon.png
 favicon.ico
+og-image.png
+dist/

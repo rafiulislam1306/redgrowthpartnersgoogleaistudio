@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "B2B Community Marketing & AI Search Visibility Agency",
   "scripts": {
-    "build": "node scripts/generate-icons.js && tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --minify",
+    "build": "node scripts/generate-icons.js && node -e \"require('sharp')('og-image.svg').png().toFile('og-image.png')\" && tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --minify && node scripts/build-dist.js",
     "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --minify",
     "dev": "node server.js",
     "lint": "echo 'No lint errors'",
@@ -14,5 +14,8 @@
     "compression": "^1.8.2",
     "express": "^5.3.0",
     "tailwindcss": "^3.4.19"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
