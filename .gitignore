@@ -15,3 +15,7 @@ Thumbs.db
 designmonks_raw.html
 test_screenshots/
 .playwright-cli/
+
+# Generated at build time by scripts/generate-icons.js
+apple-touch-icon.png
+favicon.ico
