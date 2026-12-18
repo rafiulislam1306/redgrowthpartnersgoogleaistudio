@@ -62,7 +62,7 @@ export default {
     } catch (err) {
       console.error('audit email failed', err && err.code, err && err.message);
       return json(
-        { error: 'Could not send right now. Please email hello@redgrowth.partners directly.' },
+        { error: 'Could not send right now. Please email hello@redgrowth.partners directly.', code: (err && err.code) || 'unknown' },
         502
       );
     }
