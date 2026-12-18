@@ -1,10 +1,20 @@
 {
-  // Cloudflare Worker (static assets). Only dist/ is deployed,
-  // so repo source files are not publicly served.
+  // Cloudflare Worker: static assets from dist/ + /api/audit form endpoint.
+  // Only dist/ is deployed as assets, so repo source files are not served.
   "name": "redgrowthpartnersgoogleaistudio",
+  "main": "worker.js",
   "compatibility_date": "2026-12-18",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Email Sending: only ever sends to the verified destination below.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": ["hello@redgrowth.partners"]
+    }
+  ]
 }
