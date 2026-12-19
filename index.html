@@ -53,7 +53,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:ital,wght@1,400;1,600;1,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <!-- Production Stylesheet -->
-<link href="assets/css/style.css?v=20261213d" rel="stylesheet"/>
+<link href="assets/css/style.css?v=20261220a" rel="stylesheet"/>
 </head>
 <body class="font-sans bg-[#0B1120] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-coral selection:text-[#0B1120]">
 <!-- Top Navigation Bar -->
@@ -2803,8 +2803,8 @@ RedGrowth
 </section>
 <!-- Section 9: Footer / Run Visibility Check -->
 <section class="perf-section py-[48px] sm:py-[68px] lg:py-[76px] bg-[#0B1120] text-white scroll-mt-0 border-t border-white/[0.08]" id="audit">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-<div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+<div class="order-2 lg:order-1">
 <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-4 sm:mb-5 select-none">
   <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-coral whitespace-nowrap leading-none">
     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
@@ -2877,71 +2877,81 @@ RedGrowth
   </div>
 </div>
 </div>
-<div class="relative overflow-hidden bg-[#0C1322]/95 bg-gradient-to-b from-[#131F36]/95 to-[#0A101E]/98 p-6 sm:p-8 md:p-9 rounded-2xl border border-white/[0.11] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75),inset_0_1px_0_0_rgba(255,255,255,0.07)] text-white">
+<div class="order-1 lg:order-2 relative overflow-hidden bg-[#0C1322]/95 bg-gradient-to-b from-[#131F36]/95 to-[#0A101E]/98 p-5 sm:p-8 md:p-9 rounded-2xl border border-white/[0.11] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75),inset_0_1px_0_0_rgba(255,255,255,0.07)] text-white">
 <span class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-coral/55 to-transparent" aria-hidden="true"></span>
-<div class="flex items-center justify-between gap-3 pb-4 mb-6 border-b border-white/[0.08]">
-  <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-300">Audit &amp; Agency Intake</span>
-  <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-400/25 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-emerald-400 shrink-0">
-    <span>Complimentary</span>
-  </span>
+<div id="auditCardHeader" class="pb-5 mb-6 border-b border-white/[0.08]">
+  <div class="flex items-start justify-between gap-3">
+    <h3 class="text-xl sm:text-2xl font-bold text-white tracking-[-0.02em] leading-tight">Request your free check</h3>
+    <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-400/25 text-[11px] font-semibold uppercase tracking-[0.06em] text-emerald-300 shrink-0 mt-0.5">Free</span>
+  </div>
+  <p class="mt-2 text-sm leading-relaxed text-slate-300/90">Takes under a minute. Rafi reviews it personally and replies by email within 24 hours &mdash; no call required.</p>
 </div>
 <form action="/api/audit" id="auditForm" method="POST">
 <input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-<div id="auditError" class="hidden text-red-300 bg-red-950/60 p-3.5 rounded-xl text-sm mb-5 border border-red-500/35" role="alert" tabindex="-1"></div>
-<fieldset class="mb-4 sm:mb-5">
-  <legend class="block font-mono text-[11px] font-semibold text-slate-300 uppercase tracking-[0.1em] mb-2">I am a... <span class="text-coral" aria-hidden="true">*</span></legend>
+<div id="auditError" class="hidden text-red-200 bg-red-950/60 p-3.5 rounded-xl text-sm leading-relaxed mb-5 border border-red-500/35 focus:outline-none focus:ring-2 focus:ring-red-400/50" role="alert" tabindex="-1"></div>
+<fieldset class="mb-5">
+  <legend class="block text-[13px] font-semibold text-slate-200 mb-2">I am a&hellip;</legend>
   <div class="grid grid-cols-2 gap-2.5">
     <label class="cursor-pointer">
       <input type="radio" name="account_type" value="founder" id="accountTypeFounder" checked class="peer sr-only" />
-      <span class="flex items-center justify-center gap-2 min-h-[44px] px-2 sm:px-3 py-2.5 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-slate-300 font-semibold text-[11.5px] min-[375px]:text-xs sm:text-[13px] whitespace-nowrap peer-checked:bg-coral/15 peer-checked:border-coral peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-coral transition-all text-center">
-        <span>Founder / B2B Brand</span>
+      <span class="relative flex flex-col justify-center gap-0.5 min-h-[58px] px-3.5 py-2.5 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-slate-300 peer-checked:bg-coral/[0.13] peer-checked:border-coral peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-coral peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0B1120] hover:border-white/[0.3] transition-all">
+        <span class="text-[13px] sm:text-sm font-semibold leading-snug pr-4">Founder / B2B Brand</span>
+        <span class="text-xs text-slate-400 leading-snug">Check my brand</span>
+        <svg class="account-check absolute top-2.5 right-2.5 w-4 h-4 text-coral opacity-0 transition-opacity" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </span>
     </label>
     <label class="cursor-pointer">
       <input type="radio" name="account_type" value="agency" id="accountTypeAgency" class="peer sr-only" />
-      <span class="flex items-center justify-center gap-2 min-h-[44px] px-2 sm:px-3 py-2.5 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-slate-300 font-semibold text-[11.5px] min-[375px]:text-xs sm:text-[13px] whitespace-nowrap peer-checked:bg-blue-500/20 peer-checked:border-blue-400 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400 transition-all text-center">
-        <span>SEO / Growth Agency</span>
+      <span class="relative flex flex-col justify-center gap-0.5 min-h-[58px] px-3.5 py-2.5 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-slate-300 peer-checked:bg-blue-500/[0.16] peer-checked:border-blue-400 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0B1120] hover:border-white/[0.3] transition-all">
+        <span class="text-[13px] sm:text-sm font-semibold leading-snug pr-4">SEO / Growth Agency</span>
+        <span class="text-xs text-slate-400 leading-snug">White-label for clients</span>
+        <svg class="account-check absolute top-2.5 right-2.5 w-4 h-4 text-blue-400 opacity-0 transition-opacity" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </span>
     </label>
   </div>
 </fieldset>
-<div class="mb-4 sm:mb-5">
-<label class="block font-mono text-[11px] font-semibold text-slate-300 uppercase tracking-[0.1em] mb-2" for="fullName">Full Name <span class="text-coral" aria-hidden="true">*</span></label>
-<input class="w-full px-4 py-3 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-white placeholder:text-slate-500 hover:border-white/[0.28] focus:bg-[#050811] focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] transition-all duration-200 text-[15px] touch-manipulation min-h-[48px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]" id="fullName" name="name" placeholder="Alex Morgan" required="" autocomplete="name" type="text"/>
+<div class="mb-5">
+<label class="block text-[13px] font-semibold text-slate-200 mb-2" for="fullName">Full name <span class="text-coral" aria-hidden="true">*</span></label>
+<input class="w-full px-4 py-3 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-white text-base placeholder:text-slate-400 hover:border-white/[0.28] focus:bg-[#050811] focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/25 transition-all duration-200 touch-manipulation min-h-[50px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] aria-[invalid=true]:border-red-400/70 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500/20" id="fullName" name="name" placeholder="Alex Morgan" required autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="120" aria-describedby="fullNameError" type="text"/>
+<p class="hidden mt-2 text-[13px] leading-snug text-red-300" id="fullNameError"></p>
 </div>
-<div class="mb-4 sm:mb-5">
-<label class="block font-mono text-[11px] font-semibold text-slate-300 uppercase tracking-[0.1em] mb-2" for="companyDomain">Company or Agency Domain <span class="text-coral" aria-hidden="true">*</span></label>
-<input class="w-full px-4 py-3 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-white placeholder:text-slate-500 hover:border-white/[0.28] focus:bg-[#050811] focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] transition-all duration-200 text-[15px] touch-manipulation min-h-[48px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]" id="companyDomain" name="domain" placeholder="https://yourbrand.com" required="" autocomplete="url" inputmode="url" type="text"/>
+<div class="mb-5">
+<label class="block text-[13px] font-semibold text-slate-200 mb-2" for="workEmail">Work email <span class="text-coral" aria-hidden="true">*</span></label>
+<input class="w-full px-4 py-3 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-white text-base placeholder:text-slate-400 hover:border-white/[0.28] focus:bg-[#050811] focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/25 transition-all duration-200 touch-manipulation min-h-[50px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] aria-[invalid=true]:border-red-400/70 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500/20" id="workEmail" name="email" placeholder="name@company.com" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="254" aria-describedby="workEmailHelp workEmailError" type="email"/>
+<p class="mt-2 text-[13px] leading-snug text-slate-400" id="workEmailHelp">Where Rafi sends your check. No spam, no list.</p>
+<p class="hidden mt-2 text-[13px] leading-snug text-red-300" id="workEmailError"></p>
 </div>
-<div class="mb-4 sm:mb-5">
-<label class="block font-mono text-[11px] font-semibold text-slate-300 uppercase tracking-[0.1em] mb-2" for="workEmail">Work Email <span class="text-coral" aria-hidden="true">*</span></label>
-<input class="w-full px-4 py-3 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-white placeholder:text-slate-500 hover:border-white/[0.28] focus:bg-[#050811] focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] transition-all duration-200 text-[15px] touch-manipulation min-h-[48px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]" id="workEmail" name="email" placeholder="name@company.com" required="" autocomplete="email" inputmode="email" type="email"/>
+<div class="mb-5">
+<label class="block text-[13px] font-semibold text-slate-200 mb-2" for="companyDomain">Company or agency domain <span class="text-coral" aria-hidden="true">*</span></label>
+<input class="w-full px-4 py-3 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-white text-base placeholder:text-slate-400 hover:border-white/[0.28] focus:bg-[#050811] focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/25 transition-all duration-200 touch-manipulation min-h-[50px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] aria-[invalid=true]:border-red-400/70 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500/20" id="companyDomain" name="domain" placeholder="yourbrand.com" required autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="200" aria-describedby="companyDomainHelp companyDomainError" type="text"/>
+<p class="mt-2 text-[13px] leading-snug text-slate-400" id="companyDomainHelp">The site buyers should find you on.</p>
+<p class="hidden mt-2 text-[13px] leading-snug text-red-300" id="companyDomainError"></p>
 </div>
 <div class="mb-6">
 <div class="flex items-center justify-between gap-2 mb-2">
-  <label class="block font-mono text-[11px] font-semibold text-slate-300 uppercase tracking-[0.1em]" for="brandNotes">Notes / Number of Clients or &ldquo;No-Go&rdquo; Claims</label>
-  <span class="text-[11px] font-mono text-slate-400 uppercase tracking-[0.08em] bg-white/[0.04] px-2 py-0.5 rounded-md border border-white/[0.09] shrink-0">Optional</span>
+  <label class="block text-[13px] font-semibold text-slate-200" for="brandNotes">Anything we should know?</label>
+  <span class="text-[11px] font-medium text-slate-400 bg-white/[0.04] px-2 py-0.5 rounded-md border border-white/[0.09] shrink-0">Optional</span>
 </div>
-<textarea class="w-full px-4 py-3 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-white placeholder:text-slate-500 hover:border-white/[0.28] focus:bg-[#050811] focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] transition-all duration-200 text-[15px] leading-relaxed touch-manipulation min-h-[96px] resize-none shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]" id="brandNotes" name="notes" placeholder="e.g., Target subreddits, brand guardrails, or # of agency client accounts"></textarea>
+<textarea class="w-full px-4 py-3 rounded-xl border border-white/[0.14] bg-[#060A14]/90 text-white text-base placeholder:text-slate-400 hover:border-white/[0.28] focus:bg-[#050811] focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/25 transition-all duration-200 touch-manipulation min-h-[50px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] aria-[invalid=true]:border-red-400/70 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500/20 leading-relaxed min-h-[96px] resize-y" id="brandNotes" name="notes" rows="3" maxlength="3000" enterkeyhint="done" placeholder="e.g., Target subreddits, brand guardrails, or &ldquo;no-go&rdquo; claims"></textarea>
 </div>
-<button class="w-full min-h-[52px] py-3.5 px-6 rounded-full bg-gradient-to-r from-coral to-[#FF5024] hover:from-[#FF7654] hover:to-coral text-white font-bold mb-4 shadow-[0_12px_28px_-6px_rgba(255,100,65,0.5),inset_0_1px_0_rgba(255,255,255,0.28)] border border-white/20 flex items-center justify-center gap-2 btn-interactive hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(255,100,65,0.65)] disabled:opacity-75 disabled:cursor-not-allowed touch-manipulation text-[15px] transition-all duration-200" id="submitAuditBtn" type="submit">
-<span id="submitAuditBtnText">Get Free AI Visibility Check</span>
-<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<button class="w-full min-h-[54px] py-3.5 px-4 sm:px-6 rounded-full whitespace-nowrap bg-gradient-to-r from-coral to-[#FF5024] hover:from-[#FF7654] hover:to-coral text-[#0B1120] font-bold mb-3 shadow-[0_12px_28px_-6px_rgba(255,100,65,0.5),inset_0_1px_0_rgba(255,255,255,0.28)] border border-white/20 flex items-center justify-center gap-2 btn-interactive hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(255,100,65,0.65)] disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 touch-manipulation text-[15px] sm:text-base leading-snug transition-all duration-200" id="submitAuditBtn" type="submit">
+<span id="submitAuditBtnText">Get my free visibility check</span>
+<svg id="submitAuditBtnArrow" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 </button>
-<p class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[13px] leading-relaxed text-slate-400">
-  <span>Prefer a live walkthrough?</span>
-  <a class="group inline-flex items-center gap-1.5 py-1 text-coral-light hover:text-white font-semibold underline underline-offset-4 decoration-coral/45 hover:decoration-white/80 transition-colors duration-200 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120] rounded-sm" href="mailto:hello@redgrowth.partners" rel="noopener noreferrer" target="_blank">
-    <span>Start by email</span>
-    <svg class="w-3.5 h-3.5 text-coral group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-  </a>
-</p>
+<p class="text-center text-[13px] leading-relaxed text-slate-400">Free and no obligation. Prefer email? <a class="font-semibold text-coral-light hover:text-white underline underline-offset-4 decoration-coral/45 hover:decoration-white/80 transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral" href="mailto:hello@redgrowth.partners">hello@redgrowth.partners</a></p>
 </form>
-<div class="hidden text-center py-8 animate-fade-in" id="auditSuccess" role="status" aria-live="polite" tabindex="-1">
-<div class="w-14 h-14 bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-5">
+<div class="hidden animate-fade-in focus:outline-none" id="auditSuccess" role="status" tabindex="-1">
+<div class="w-14 h-14 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 rounded-2xl flex items-center justify-center mb-5">
 <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 </div>
-<h3 class="text-2xl font-bold text-white tracking-[-0.02em] mb-2">Request Received</h3>
-<p class="text-slate-300/90 text-sm max-w-sm mx-auto leading-relaxed">Thank you. Rafi will personally review your domain across Google Organic Search, Google AI Overviews, and ChatGPT Search and reply within 24 hours.</p>
+<h3 class="text-2xl font-bold text-white tracking-[-0.02em] mb-2">Request received</h3>
+<p class="text-slate-300/90 text-[15px] leading-relaxed mb-6" id="auditSuccessText">Thank you. Rafi will personally check your domain across Google Search, Google AI Overviews, and ChatGPT Search.</p>
+<ol class="space-y-3 mb-6">
+  <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-coral/15 border border-coral/35 text-coral-light text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">1</span><p class="text-sm leading-relaxed text-slate-300"><span class="font-semibold text-white">Manual check</span> &mdash; real buyer prompts, subreddit rules, and where competitors show up instead.</p></li>
+  <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-coral/15 border border-coral/35 text-coral-light text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">2</span><p class="text-sm leading-relaxed text-slate-300"><span class="font-semibold text-white">Reply by email within 24 hours</span> &mdash; from hello@redgrowth.partners. Add it to your contacts so it doesn&rsquo;t land in spam.</p></li>
+  <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-coral/15 border border-coral/35 text-coral-light text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">3</span><p class="text-sm leading-relaxed text-slate-300"><span class="font-semibold text-white">You decide next</span> &mdash; no call, no obligation. Reply to the email if you want to go further.</p></li>
+</ol>
+<p class="pt-5 border-t border-white/[0.08] text-sm text-slate-400">Need to add something? <a class="font-semibold text-coral-light hover:text-white underline underline-offset-4 decoration-coral/45 hover:decoration-white/80 transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral" href="mailto:hello@redgrowth.partners">Email hello@redgrowth.partners</a></p>
 </div>
 </div>
 </div>
@@ -3010,6 +3020,6 @@ RedGrowth
   </div>
 </div>
 
-<script src="assets/js/main.js?v=20261218b" defer></script>
+<script src="assets/js/main.js?v=20261220a" defer></script>
 </body>
 </html>

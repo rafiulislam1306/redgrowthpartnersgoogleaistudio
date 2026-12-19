@@ -215,13 +215,13 @@
     function syncCopy(type) {
       if (submitText) {
         submitText.textContent = type === 'agency'
-          ? 'Request White-Label Agency Rates'
-          : 'Get Free AI Visibility Check';
+          ? 'Request white-label agency rates'
+          : 'Get my free visibility check';
       }
       if (notesField) {
         notesField.placeholder = type === 'agency'
-          ? 'e.g., Managing 5 B2B SaaS SEO clients looking for white-label Reddit & AI visibility'
-          : 'e.g., Target subreddits, brand guardrails, or "no-go" claims (leave blank to discuss live)';
+          ? 'e.g., Managing 5 B2B SaaS clients; want white-label Reddit & AI visibility'
+          : 'e.g., Target subreddits, brand guardrails, or "no-go" claims';
       }
     }
 
@@ -758,56 +758,128 @@
 
   // 9. Domain Validation & AJAX Audit Form Submission
   function initAuditForm() {
-    const domainInput = document.getElementById('companyDomain');
-    if (domainInput) {
-      const hint = document.createElement('div');
-      hint.id = 'domainValidationHint';
-      hint.className = 'hidden mt-2 text-xs font-mono text-emerald-400 flex items-center gap-1.5 transition-all';
-      hint.innerHTML = `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg><span id="domainValidationText">Domain ready for manual 24h AEO audit</span>`;
-      domainInput.parentNode.appendChild(hint);
-
-      domainInput.addEventListener('input', () => {
-        const val = domainInput.value.trim().toLowerCase();
-        const cleanDomain = val.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-        if (cleanDomain.includes('.') && cleanDomain.length >= 4) {
-          hint.classList.remove('hidden');
-          const text = document.getElementById('domainValidationText');
-          if (text) text.textContent = `AEO Baseline Check queued for ${cleanDomain} (24h turnaround)`;
-        } else {
-          hint.classList.add('hidden');
-        }
-      });
-    }
-
     const auditForm = document.getElementById('auditForm');
     const auditSuccess = document.getElementById('auditSuccess');
     const auditError = document.getElementById('auditError');
     const submitBtn = document.getElementById('submitAuditBtn');
     if (!auditForm || !submitBtn) return;
+    // Custom inline validation replaces native bubbles (no-JS keeps native).
+    auditForm.noValidate = true;
 
+    const fields = {
+      name: {
+        el: document.getElementById('fullName'),
+        validate: v => v.trim() ? '' : 'Please enter your name.'
+      },
+      email: {
+        el: document.getElementById('workEmail'),
+        validate: v => {
+          const value = v.trim();
+          if (!value) return 'Please enter your work email.';
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return 'That email looks incomplete \u2014 check for a typo.';
+          return '';
+        }
+      },
+      domain: {
+        el: document.getElementById('companyDomain'),
+        validate: v => {
+          const value = cleanDomain(v);
+          if (!value) return 'Please enter your company or agency domain.';
+          if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(value)) {
+            return 'Enter a domain like yourbrand.com \u2014 no need for https://.';
+          }
+          return '';
+        }
+      }
+    };
+
+    function cleanDomain(v) {
+      return String(v || '').trim().toLowerCase()
+        .replace(/^https?:\/\//, '').replace(/^www\./, '')
+        .replace(/[\/?#].*$/, '').replace(/\.$/, '');
+    }
+
+    function setFieldError(key, message) {
+      const field = fields[key];
+      const errorEl = document.getElementById(field.el.id + 'Error');
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.toggle('hidden', !message);
+      }
+      if (message) field.el.setAttribute('aria-invalid', 'true');
+      else field.el.removeAttribute('aria-invalid');
+      return !message;
+    }
+
+    function validateField(key) {
+      return setFieldError(key, fields[key].validate(fields[key].el.value));
+    }
+
+    Object.keys(fields).forEach(key => {
+      const el = fields[key].el;
+      // Validate on blur once the user has interacted; clear as they fix it.
+      el.addEventListener('blur', () => { if (el.value.trim()) validateField(key); });
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') validateField(key);
+      });
+    });
+
+    // Friendly confirmation of exactly what will be checked.
+    const domainInput = fields.domain.el;
+    const domainHelp = document.getElementById('companyDomainHelp');
+    const domainHelpDefault = domainHelp ? domainHelp.textContent : '';
+    domainInput.addEventListener('input', () => {
+      if (!domainHelp) return;
+      const value = cleanDomain(domainInput.value);
+      const looksValid = value.includes('.') && !fields.domain.validate(domainInput.value);
+      domainHelp.textContent = looksValid
+        ? 'We\u2019ll check ' + value + ' across Google and ChatGPT Search.'
+        : domainHelpDefault;
+    });
+
+    let submitting = false;
     auditForm.addEventListener('submit', async function (e) {
       e.preventDefault();
+      if (submitting) return;
       if (auditError) {
         auditError.classList.add('hidden');
         auditError.textContent = '';
       }
-      const originalBtnHTML = submitBtn.innerHTML;
 
+      const keys = Object.keys(fields);
+      const invalid = keys.filter(key => !validateField(key));
+      const firstInvalid = invalid[0];
+      if (firstInvalid) {
+        fields[firstInvalid].el.focus();
+        return;
+      }
+
+      submitting = true;
+      const originalBtnHTML = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-[#0B1120] inline-block" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
-        <span class="text-[#0B1120]">Submitting Audit Request...</span>
-      `;
+      submitBtn.setAttribute('aria-busy', 'true');
+      submitBtn.innerHTML =
+        '<svg class="animate-spin h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">' +
+          '<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>' +
+          '<path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>' +
+        '</svg><span>Sending your request\u2026</span>';
 
       const formData = new FormData(auditForm);
+      const payload = Object.fromEntries(formData.entries());
+      payload.name = String(payload.name || '').trim();
+      payload.email = String(payload.email || '').trim();
+      payload.domain = cleanDomain(payload.domain);
+      payload.notes = String(payload.notes || '').trim();
+
+      const controller = ('AbortController' in window) ? new AbortController() : null;
+      const timeout = controller ? setTimeout(() => controller.abort(), 20000) : null;
+
       try {
         const response = await fetch(REDGROWTH_CONFIG.formEndpoint, {
           method: 'POST',
-          body: JSON.stringify(Object.fromEntries(formData.entries())),
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
+          body: JSON.stringify(payload),
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: controller ? controller.signal : undefined
         });
 
         if (response.ok) {
@@ -817,31 +889,49 @@
             form_id: 'auditForm',
             form_name: 'audit_request'
           });
-
+          const successText = document.getElementById('auditSuccessText');
+          if (successText) {
+            successText.textContent = 'Thank you, ' + payload.name.split(' ')[0] +
+              '. Rafi will personally check ' + payload.domain +
+              ' across Google Search, Google AI Overviews, and ChatGPT Search.';
+          }
+          const cardHeader = document.getElementById('auditCardHeader');
+          if (cardHeader) cardHeader.classList.add('hidden');
           auditForm.classList.add('hidden');
           if (auditSuccess) {
             auditSuccess.classList.remove('hidden');
             auditSuccess.focus();
           }
         } else {
-          submitBtn.innerHTML = originalBtnHTML;
-          submitBtn.disabled = false;
-          if (auditError) {
-            let msg = 'There was a problem submitting your request. Please email hello@redgrowth.partners directly.';
-            try { const data = await response.clone().json(); if (data && data.error) msg = data.error; } catch (_) {}
-            auditError.textContent = msg;
-            auditError.classList.remove('hidden');
-            auditError.focus();
-          }
+          let msg = 'Your request didn\u2019t go through. Please try again, or email hello@redgrowth.partners directly.';
+          try {
+            const data = await response.clone().json();
+            if (data && data.error && response.status === 400) {
+              msg = 'Please check the highlighted fields and try again.';
+              keys.forEach(key => validateField(key));
+            }
+          } catch (_) {}
+          showError(msg);
         }
       } catch (err) {
-        submitBtn.innerHTML = originalBtnHTML;
-        submitBtn.disabled = false;
-        if (auditError) {
-          auditError.textContent = 'A network error occurred. Please try again or email hello@redgrowth.partners directly.';
-          auditError.classList.remove('hidden');
-          auditError.focus();
+        showError(err && err.name === 'AbortError'
+          ? 'That took too long. Check your connection and try again, or email hello@redgrowth.partners directly.'
+          : 'A network error occurred. Please try again, or email hello@redgrowth.partners directly.');
+      } finally {
+        if (timeout) clearTimeout(timeout);
+        submitting = false;
+        if (!auditForm.classList.contains('hidden')) {
+          submitBtn.innerHTML = originalBtnHTML;
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
         }
+      }
+
+      function showError(msg) {
+        if (!auditError) return;
+        auditError.textContent = msg;
+        auditError.classList.remove('hidden');
+        auditError.focus();
       }
     });
   }

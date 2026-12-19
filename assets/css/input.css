@@ -664,3 +664,8 @@
     animation: none !important;
   }
 }
+
+/* Audit form: selected account-type check mark */
+#auditForm input[name="account_type"]:checked + span .account-check {
+  opacity: 1;
+}
